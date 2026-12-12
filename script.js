@@ -1,122 +1,89 @@
 
-/* ========================================
-   FIRDAOUS EL BALLOUTY - PORTFOLIO
-   Bilingual System: English / French
-======================================== */
-
-// 1. TRANSLATIONS
-
 const translations = {
+    fr: {
+        home: "Accueil",
+        about: "À propos",
+        skills: "Compétences",
+        projects: "Projets",
+        experience: "Expériences",
+        education: "Formation",
+        certifications: "Certifications",
+        contact: "Contact",
+
+        welcome: "PORTFOLIO PROFESSIONNEL & ACADÉMIQUE",
+        subtitle: "Génie Industriel | Systèmes d'Information & Consulting",
+        introduction: "Je m'intéresse à la transformation digitale, aux systèmes d'information et à l'analyse des données.",
+        discover: "Découvrir mes projets",
+
+        aboutTitle: "À propos de moi",
+        aboutText: "Étudiante en dernière année du cycle ingénieur en Génie Industriel et Logistique, option Systèmes d'Information et Consulting à l'ENSA Tanger. Je m'intéresse aux ERP, à l'optimisation des processus et à la transformation digitale des organisations.",
+
+        skillsTitle: "Compétences",
+        projectsTitle: "Projets académiques",
+        experienceTitle: "Expériences professionnelles",
+        educationTitle: "Formation académique",
+        certificationsTitle: "Certifications",
+        contactTitle: "Me contacter",
+        contactText: "N'hésitez pas à me contacter pour échanger sur des opportunités académiques et professionnelles.",
+
+        footer: "© 2026 Firdaous EL BALLOUTY. Tous droits réservés."
+    },
 
     en: {
         home: "Home",
         about: "About",
+        skills: "Skills",
         projects: "Projects",
+        experience: "Experience",
+        education: "Education",
+        certifications: "Certifications",
         contact: "Contact",
 
+        welcome: "PROFESSIONAL & ACADEMIC PORTFOLIO",
         subtitle: "Industrial Engineering | Information Systems & Consulting",
-
-        introduction:
-            "Welcome to my professional and academic portfolio.",
+        introduction: "I am interested in digital transformation, information systems and data analytics.",
+        discover: "Explore my projects",
 
         aboutTitle: "About Me",
-        projectsTitle: "My Projects",
-        contactTitle: "Contact",
+        aboutText: "Final-year Industrial Engineering and Logistics student, specializing in Information Systems and Consulting at ENSA Tangier. My interests include ERP systems, business process optimization and organizational digital transformation.",
+
+        skillsTitle: "Skills",
+        projectsTitle: "Academic Projects",
+        experienceTitle: "Professional Experience",
+        educationTitle: "Education",
+        certificationsTitle: "Certifications",
+        contactTitle: "Contact Me",
+        contactText: "Feel free to contact me to discuss academic and professional opportunities.",
 
         footer: "© 2026 Firdaous EL BALLOUTY. All rights reserved."
-    },
-
-    fr: {
-        home: "Accueil",
-        about: "À propos",
-        projects: "Projets",
-        contact: "Contact",
-
-        subtitle: "Génie Industriel | Systèmes d'Information & Consulting",
-
-        introduction:
-            "Bienvenue sur mon portfolio professionnel et académique.",
-
-        aboutTitle: "À propos de moi",
-        projectsTitle: "Mes projets",
-        contactTitle: "Contact",
-
-        footer: "© 2026 Firdaous EL BALLOUTY. Tous droits réservés."
     }
 };
 
-
-// 2. CURRENT LANGUAGE
-
 let currentLanguage = "fr";
-
-
-// 3. LANGUAGE ELEMENTS
 
 const languageButton = document.getElementById("language-toggle");
 
-
-// 4. APPLY TRANSLATIONS
-
 function updateLanguage(language) {
-
-    if (!translations[language]) {
-        return;
-    }
+    if (!translations[language]) return;
 
     currentLanguage = language;
 
-    const text = translations[language];
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
 
-    // Navigation menu
-    const navLinks = document.querySelectorAll(".nav-links a");
+        if (translations[language][key]) {
+            element.textContent = translations[language][key];
+        }
+    });
 
-    navLinks[0].textContent = text.home;
-    navLinks[1].textContent = text.about;
-    navLinks[2].textContent = text.projects;
-    navLinks[3].textContent = text.contact;
-
-    // Home section
-    document.querySelector("#home h2").textContent = text.subtitle;
-
-    document.querySelector("#home p").textContent =
-        text.introduction;
-
-    // Other sections
-    document.querySelector("#about h2").textContent =
-        text.aboutTitle;
-
-    document.querySelector("#projects h2").textContent =
-        text.projectsTitle;
-
-    document.querySelector("#contact h2").textContent =
-        text.contactTitle;
-
-    // Footer
-    document.querySelector("footer p").textContent =
-        text.footer;
-
-    // HTML language attribute
     document.documentElement.lang = language;
 
-    // Button label
-    languageButton.textContent =
-        language === "en" ? "FR" : "EN";
+    languageButton.textContent = language === "fr" ? "EN" : "FR";
 }
 
-
-// 5. LANGUAGE BUTTON EVENT
-
 languageButton.addEventListener("click", function () {
-
-    const newLanguage =
-        currentLanguage === "en" ? "fr" : "en";
-
+    const newLanguage = currentLanguage === "fr" ? "en" : "fr";
     updateLanguage(newLanguage);
-
 });
-
-
-// 6. INITIALIZE WEBSITE
 
 updateLanguage("fr");
