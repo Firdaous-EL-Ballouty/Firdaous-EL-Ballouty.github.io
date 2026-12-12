@@ -4,12 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="author" content="Firdaous EL BALLOUTY">
     <meta name="description" content="Portfolio professionnel et académique de Firdaous EL BALLOUTY.">
-
     <title>Firdaous EL BALLOUTY | Portfolio</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -17,50 +14,110 @@
 
     <header>
         <nav>
-            <a href="index.html" class="logo">FEB.</a>
+            <a href="#home" class="logo">FEB.</a>
 
             <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
+                <a href="#home" data-i18n="home">Accueil</a>
+                <a href="#about" data-i18n="about">À propos</a>
+                <a href="#skills" data-i18n="skills">Compétences</a>
+                <a href="#projects" data-i18n="projects">Projets</a>
+                <a href="#experience" data-i18n="experience">Expériences</a>
+                <a href="#education" data-i18n="education">Formation</a>
+                <a href="#certifications" data-i18n="certifications">Certifications</a>
+                <a href="#contact" data-i18n="contact">Contact</a>
             </div>
 
-            <button id="language-toggle">FR / EN</button>
+            <button id="language-toggle">EN</button>
         </nav>
     </header>
 
     <main>
 
+        <!-- ACCUEIL -->
         <section id="home">
+            <p data-i18n="welcome">PORTFOLIO PROFESSIONNEL & ACADÉMIQUE</p>
+
             <h1>Firdaous EL BALLOUTY</h1>
 
-            <h2>
-                Industrial Engineering |
-                Information Systems & Consulting
+            <h2 data-i18n="subtitle">
+                Génie Industriel | Systèmes d'Information & Consulting
             </h2>
 
-            <p>
-                Welcome to my professional and academic portfolio.
+            <p data-i18n="introduction">
+                Je m'intéresse à la transformation digitale,
+                aux systèmes d'information et à l'analyse des données.
+            </p>
+
+            <a href="#projects" class="main-button" data-i18n="discover">
+                Découvrir mes projets
+            </a>
+        </section>
+
+        <!-- À PROPOS -->
+        <section id="about">
+            <h2 data-i18n="aboutTitle">À propos de moi</h2>
+            <p data-i18n="aboutText">
+                Étudiante en dernière année du cycle ingénieur
+                en Génie Industriel et Logistique, option
+                Systèmes d'Information et Consulting à l'ENSA Tanger.
+                Je m'intéresse aux ERP, à l'optimisation des processus
+                et à la transformation digitale des organisations.
             </p>
         </section>
 
-        <section id="about">
-            <h2>About Me</h2>
+        <!-- COMPÉTENCES -->
+        <section id="skills">
+            <h2 data-i18n="skillsTitle">Compétences</h2>
+            <div id="skills-content"></div>
         </section>
 
+        <!-- PROJETS -->
         <section id="projects">
-            <h2>My Projects</h2>
+            <h2 data-i18n="projectsTitle">Projets académiques</h2>
+            <div id="projects-content"></div>
         </section>
 
+        <!-- EXPÉRIENCES -->
+        <section id="experience">
+            <h2 data-i18n="experienceTitle">Expériences professionnelles</h2>
+            <div id="experience-content"></div>
+        </section>
+
+        <!-- FORMATION -->
+        <section id="education">
+            <h2 data-i18n="educationTitle">Formation académique</h2>
+            <div id="education-content"></div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications">
+            <h2 data-i18n="certificationsTitle">Certifications</h2>
+            <div id="certifications-content"></div>
+        </section>
+
+        <!-- CONTACT -->
         <section id="contact">
-            <h2>Contact</h2>
+            <h2 data-i18n="contactTitle">Me contacter</h2>
+            <p data-i18n="contactText">
+                N'hésitez pas à me contacter pour échanger
+                sur des opportunités académiques et professionnelles.
+            </p>
+            <a href="mailto:elballouty.firdaous@gmail.com">
+                elballouty.firdaous@gmail.com
+            </a>
+            <p>
+                <a href="https://www.linkedin.com/in/firdaous-el-ballouty-a5a5a0362/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                |
+                <a href="https://github.com/Firdaous-EL-Ballouty" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 Firdaous EL BALLOUTY</p>
+        <p data-i18n="footer">
+            © 2026 Firdaous EL BALLOUTY. Tous droits réservés.
+        </p>
     </footer>
 
     <script src="script.js"></script>
