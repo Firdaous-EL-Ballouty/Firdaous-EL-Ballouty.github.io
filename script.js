@@ -1,7 +1,10 @@
 
+// ==========================================
+// TRADUCTIONS
+// ==========================================
+
 const translations = {
     fr: {
-        // Navigation
         home: "Accueil",
         about: "À propos",
         skills: "Compétences",
@@ -11,25 +14,23 @@ const translations = {
         certifications: "Certifications",
         contact: "Contact",
 
-        // Accueil
         welcome: "PORTFOLIO PROFESSIONNEL & ACADÉMIQUE",
         subtitle: "Génie Industriel | Systèmes d'Information & Consulting",
         introduction: "Je m'intéresse à la transformation digitale, aux systèmes d'information et à l'analyse des données.",
         discover: "Découvrir mes projets",
 
-        // À propos
         aboutTitle: "À propos de moi",
         aboutText: "Étudiante en dernière année du cycle ingénieur en Génie Industriel et Logistique, option Systèmes d'Information et Consulting à l'ENSA Tanger. En parallèle, je poursuis un cursus de cinq ans en Commerce International à l'ENCG Tanger. Cette double formation me permet d'aborder les problématiques des organisations sous un angle à la fois technique et business. Je m'intéresse particulièrement aux systèmes d'information, aux solutions ERP, à la transformation digitale, à l'analyse des données et à l'optimisation des processus métier.",
 
-        // Titres des rubriques
         skillsTitle: "Compétences",
         projectsTitle: "Projets académiques",
         experienceTitle: "Expériences professionnelles",
         educationTitle: "Formation académique",
         certificationsTitle: "Certifications",
         contactTitle: "Me contacter",
+        contactText: "N'hésitez pas à me contacter pour échanger sur des opportunités académiques et professionnelles.",
+        footer: "© 2026 Firdaous EL BALLOUTY. Tous droits réservés.",
 
-        // Formation
         educationENSA: "École Nationale des Sciences Appliquées de Tanger (ENSA Tanger)",
         educationENSADegree: "Diplôme d'ingénieur d'État en Génie Industriel et Logistique",
         educationENSAOption: "Option : Systèmes d'Information et Consulting",
@@ -37,13 +38,24 @@ const translations = {
         educationENCGDegree: "Programme Grande École - Commerce International",
         educationENCGLevel: "Programme de cinq ans. Niveau actuel : Bac+3.",
 
-        // Contact et pied de page
-        contactText: "N'hésitez pas à me contacter pour échanger sur des opportunités académiques et professionnelles.",
-        footer: "© 2026 Firdaous EL BALLOUTY. Tous droits réservés."
+        allProjects: "Tous",
+        erp: "ERP et systèmes d'information",
+        data: "Data et intelligence artificielle",
+        optimization: "Optimisation et aide à la décision",
+        industrial: "Génie industriel et simulation",
+        business: "Business et marketing",
+        mainProject: "Projet principal",
+        secondaryProject: "Autre projet",
+        description: "Description",
+        objective: "Objectif",
+        work: "Travaux réalisés",
+        results: "Résultats",
+        technologies: "Technologies et méthodes",
+        viewDetails: "Voir le projet",
+        closeDetails: "Fermer"
     },
 
     en: {
-        // Navigation
         home: "Home",
         about: "About",
         skills: "Skills",
@@ -53,25 +65,23 @@ const translations = {
         certifications: "Certifications",
         contact: "Contact",
 
-        // Home
         welcome: "PROFESSIONAL & ACADEMIC PORTFOLIO",
         subtitle: "Industrial Engineering | Information Systems & Consulting",
         introduction: "I am interested in digital transformation, information systems and data analytics.",
         discover: "Explore my projects",
 
-        // About
         aboutTitle: "About Me",
         aboutText: "I am a final-year Industrial Engineering and Logistics student, specializing in Information Systems and Consulting at ENSA Tangier. Alongside this, I am pursuing a five-year degree program in International Business at ENCG Tangier. This dual academic background allows me to approach organizational challenges from both technical and business perspectives. My main interests include information systems, ERP solutions, digital transformation, data analytics and business process optimization.",
 
-        // Section titles
         skillsTitle: "Skills",
         projectsTitle: "Academic Projects",
         experienceTitle: "Professional Experience",
         educationTitle: "Education",
         certificationsTitle: "Certifications",
         contactTitle: "Contact Me",
+        contactText: "Feel free to contact me to discuss academic and professional opportunities.",
+        footer: "© 2026 Firdaous EL BALLOUTY. All rights reserved.",
 
-        // Education
         educationENSA: "National School of Applied Sciences of Tangier (ENSA Tangier)",
         educationENSADegree: "State Engineering Degree in Industrial Engineering and Logistics",
         educationENSAOption: "Specialization: Information Systems and Consulting",
@@ -79,9 +89,21 @@ const translations = {
         educationENCGDegree: "Grande École Program - International Business",
         educationENCGLevel: "Five-year program. Current academic level: Bac+3.",
 
-        // Contact and footer
-        contactText: "Feel free to contact me to discuss academic and professional opportunities.",
-        footer: "© 2026 Firdaous EL BALLOUTY. All rights reserved."
+        allProjects: "All",
+        erp: "ERP & Information Systems",
+        data: "Data & Artificial Intelligence",
+        optimization: "Optimization & Decision Support",
+        industrial: "Industrial Engineering & Simulation",
+        business: "Business & Marketing",
+        mainProject: "Main project",
+        secondaryProject: "Additional project",
+        description: "Description",
+        objective: "Objective",
+        work: "Work carried out",
+        results: "Results",
+        technologies: "Technologies & Methods",
+        viewDetails: "View project",
+        closeDetails: "Close"
     }
 };
 
@@ -226,13 +248,656 @@ const skillsData = {
 
 
 // ==========================================
+// DONNÉES DES PROJETS
+// ==========================================
+
+// Pour chaque projet :
+// image = chemin de l'image dans assets/images
+// github = lien du code source
+// report = lien du rapport PDF
+// video = lien de démonstration
+// Laisser "" si la ressource n'est pas encore disponible.
+
+const projectsData = [
+
+    // --------------------------------------
+    // PROJETS PRINCIPAUX
+    // --------------------------------------
+
+    {
+        id: "odoo-erp",
+        main: true,
+        category: ["erp"],
+        title: {
+            fr: "ERP Odoo 18 Community - Gestion intégrée d'une entreprise agroalimentaire B2B",
+            en: "Odoo 18 Community ERP - Integrated Management of a B2B Agri-food Company"
+        },
+        description: {
+            fr: "Conception académique d'une solution ERP pour une entreprise agroalimentaire B2B, avec gestion des activités commerciales, logistiques et de production.",
+            en: "Academic design of an ERP solution for a B2B agri-food company, covering sales, logistics and production activities."
+        },
+        objective: {
+            fr: "Centraliser les opérations de l'entreprise et harmoniser les processus métiers dans un environnement ERP intégré.",
+            en: "Centralize company operations and harmonize business processes within an integrated ERP environment."
+        },
+        work: {
+            fr: [
+                "Analyse des besoins métiers et étude Fit-Gap entre les processus opérationnels et les fonctionnalités d'Odoo.",
+                "Configuration des modules Achats, Ventes, Stocks, Fabrication et Facturation.",
+                "Modélisation des processus métiers et organisation des flux opérationnels.",
+                "Mise en place de la traçabilité des lots et de la gestion des dates de péremption.",
+                "Étude et intégration de modules Odoo Community Association (OCA) et de développements spécifiques.",
+                "Configuration de scénarios opérationnels : réception partielle, transformations de produits, pertes et sous-produits.",
+                "Réalisation de scénarios de test pour vérifier le fonctionnement de la solution et valider les processus configurés."
+            ],
+            en: [
+                "Business requirements analysis and Fit-Gap study between operational processes and Odoo functionalities.",
+                "Configuration of Purchase, Sales, Inventory, Manufacturing and Invoicing modules.",
+                "Business process modeling and organization of operational flows.",
+                "Implementation of lot traceability and expiry date management.",
+                "Study and integration of Odoo Community Association (OCA) modules and custom developments.",
+                "Configuration of operational scenarios: partial receipts, product transformations, losses and by-products.",
+                "Execution of test scenarios to verify the solution and validate configured processes."
+            ]
+        },
+        result: {
+            fr: "Conception d'une solution ERP intégrée permettant de centraliser la gestion des activités, d'harmoniser les processus métiers et de renforcer la traçabilité des opérations.",
+            en: "Design of an integrated ERP solution to centralize business activities, harmonize business processes and improve operational traceability."
+        },
+        technologies: ["Odoo 18 Community", "Modules OCA", "BPMN"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "odoo-chatbot",
+        main: true,
+        category: ["erp", "data"],
+        title: {
+            fr: "Chatbot intelligent intégré à Odoo 18",
+            en: "Intelligent Chatbot Integrated into Odoo 18"
+        },
+        description: {
+            fr: "Développement d'un assistant conversationnel intégré à Odoo 18 Community pour faciliter l'accès aux données ERP et l'interaction avec les fonctionnalités du système.",
+            en: "Development of a conversational assistant integrated into Odoo 18 Community to facilitate access to ERP data and system features."
+        },
+        objective: {
+            fr: "Concevoir une interface conversationnelle permettant d'interroger les données métiers et de faciliter certaines opérations dans l'ERP.",
+            en: "Design a conversational interface to query business data and facilitate selected ERP operations."
+        },
+        work: {
+            fr: [
+                "Conception d'un chatbot intégré à Odoo 18 Community.",
+                "Étude de deux architectures : orchestration n8n avec MCP et connexion directe à un modèle de langage.",
+                "Configuration des échanges de données entre Odoo et le modèle d'intelligence artificielle.",
+                "Gestion des messages et de l'historique des conversations.",
+                "Mise en place de scénarios d'interaction avec les données et fonctionnalités ERP.",
+                "Test de requêtes sur les stocks, les commandes et les informations de synthèse.",
+                "Mise en place de l'exécution d'actions dans Odoo après confirmation de l'utilisateur."
+            ],
+            en: [
+                "Design of a chatbot integrated into Odoo 18 Community.",
+                "Study of two architectures: n8n orchestration with MCP and direct connection to a language model.",
+                "Configuration of data exchanges between Odoo and the AI model.",
+                "Management of messages and conversation history.",
+                "Implementation of interaction scenarios with ERP data and features.",
+                "Testing queries related to inventory, orders and summary information.",
+                "Implementation of Odoo actions after user confirmation."
+            ]
+        },
+        result: {
+            fr: "Développement d'un chatbot fonctionnel facilitant l'accès aux informations ERP et l'exécution des opérations courantes.",
+            en: "Development of a functional chatbot facilitating access to ERP information and execution of routine operations."
+        },
+        technologies: ["Python", "Odoo 18 Community", "n8n", "MCP", "API LLM"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "sap-processes",
+        main: true,
+        category: ["erp"],
+        title: {
+            fr: "Modélisation des processus métiers et études de systèmes ERP",
+            en: "Business Process Modeling and ERP Systems Studies"
+        },
+        description: {
+            fr: "Étude et modélisation de processus métiers et de stratégies de production, complétées par des travaux pratiques sur SAP S/4HANA, SAP Fiori et SAP GUI.",
+            en: "Study and modeling of business processes and production strategies, supported by practical work with SAP S/4HANA, SAP Fiori and SAP GUI."
+        },
+        objective: {
+            fr: "Analyser et modéliser les processus métiers et les stratégies de production, puis étudier leur mise en œuvre dans un environnement ERP.",
+            en: "Analyze and model business processes and production strategies, then study their implementation in an ERP environment."
+        },
+        work: {
+            fr: [
+                "Modélisation des processus Purchase-to-Pay (P2P) et Order-to-Cash (O2C) avec BPMN.",
+                "Modélisation et étude des stratégies de production Make-to-Stock (MTS) et Make-to-Order (MTO).",
+                "Réalisation de cas pratiques sur SAP S/4HANA autour des modules MM, SD, PP et FI.",
+                "Manipulation de SAP Fiori et SAP GUI à travers différents scénarios métiers.",
+                "Étude des échanges de données entre systèmes ERP via IDoc.",
+                "Étude des opérations d'extraction, d'importation, de migration et de reprise de données.",
+                "Mise en pratique des stratégies MTS et MTO dans SAP GUI."
+            ],
+            en: [
+                "Modeling of Purchase-to-Pay (P2P) and Order-to-Cash (O2C) processes using BPMN.",
+                "Modeling and study of Make-to-Stock (MTS) and Make-to-Order (MTO) production strategies.",
+                "Practical exercises with SAP S/4HANA MM, SD, PP and FI modules.",
+                "Use of SAP Fiori and SAP GUI through business scenarios.",
+                "Study of data exchanges between ERP systems using IDoc.",
+                "Study of data extraction, import, migration and loading operations.",
+                "Practical application of MTS and MTO strategies in SAP GUI."
+            ]
+        },
+        result: {
+            fr: "Modélisation des processus métiers et des stratégies de production, accompagnée de leur mise en pratique dans SAP, renforçant la compréhension des flux opérationnels et de leur intégration dans un ERP.",
+            en: "Modeling of business processes and production strategies, combined with practical exercises in SAP, strengthening understanding of operational flows and their integration into an ERP."
+        },
+        technologies: ["SAP S/4HANA", "SAP Fiori", "SAP GUI", "BPMN", "IDoc"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "mes-productys",
+        main: true,
+        category: ["erp", "industrial"],
+        title: {
+            fr: "Configuration et paramétrage d'un système MES - Productys Manager",
+            en: "MES Configuration and Setup - Productys Manager"
+        },
+        description: {
+            fr: "Mise en place académique et paramétrage d'un système MES (Manufacturing Execution System) pour structurer les données et les opérations d'un environnement de production.",
+            en: "Academic setup and configuration of a Manufacturing Execution System (MES) to structure data and operations in a production environment."
+        },
+        objective: {
+            fr: "Configurer un environnement de production et structurer les équipements, les données et les opérations nécessaires au suivi de fabrication.",
+            en: "Configure a production environment and structure the equipment, data and operations required for manufacturing management."
+        },
+        work: {
+            fr: [
+                "Modélisation du site, du bâtiment, de l'atelier et de trois lignes de production.",
+                "Configuration des équipements, paramètres de suivi, micro-arrêts et causes d'arrêt.",
+                "Définition du produit fini, des unités de conditionnement, des packs et des palettes.",
+                "Configuration du flux d'assemblage, de sa cadence cible et de la gestion des lots.",
+                "Structuration des opérations de préparation des matières, d'assemblage et de contrôle.",
+                "Création, planification et lancement d'un ordre de fabrication jusqu'au démarrage de la production."
+            ],
+            en: [
+                "Modeling of the site, building, workshop and three production lines.",
+                "Configuration of equipment, monitoring parameters, micro-stoppages and stoppage causes.",
+                "Definition of the finished product, packaging units, packs and pallets.",
+                "Configuration of the assembly flow, target rate and lot management.",
+                "Structuring of material preparation, assembly and inspection operations.",
+                "Creation, planning and launch of a manufacturing order up to production start."
+            ]
+        },
+        result: {
+            fr: "Mise en place d'un environnement MES structuré permettant de formaliser les données de production, d'organiser les opérations de fabrication et de préparer le lancement des ordres de fabrication.",
+            en: "Setup of a structured MES environment to formalize production data, organize manufacturing operations and prepare the launch of manufacturing orders."
+        },
+        technologies: ["Productys Manager", "MES", "TRS/OEE"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "samp",
+        main: true,
+        category: ["data", "industrial"],
+        title: {
+            fr: "SAMP - Maintenance prédictive et estimation de la durée de vie restante",
+            en: "SAMP - Predictive Maintenance and Remaining Useful Life Estimation"
+        },
+        description: {
+            fr: "Projet de maintenance prédictive basé sur l'analyse du jeu de données NASA C-MAPSS FD004, comprenant des données de fonctionnement de moteurs et plusieurs régimes opérationnels.",
+            en: "Predictive maintenance project based on the NASA C-MAPSS FD004 dataset, containing engine operating data under multiple operating conditions."
+        },
+        objective: {
+            fr: "Analyser les données issues des capteurs afin de détecter les anomalies et d'estimer la durée de vie restante des équipements.",
+            en: "Analyze sensor data to detect anomalies and estimate the remaining useful life of equipment."
+        },
+        work: {
+            fr: [
+                "Exploration et préparation du jeu de données NASA C-MAPSS FD004.",
+                "Analyse de 21 capteurs et de 6 régimes opérationnels.",
+                "Création de variables temporelles et analyse des corrélations.",
+                "Détection des anomalies avec Isolation Forest.",
+                "Comparaison de modèles de classification et estimation de la durée de vie restante.",
+                "Évaluation des modèles à l'aide d'indicateurs de performance.",
+                "Présentation des résultats et indicateurs dans Excel et Power BI."
+            ],
+            en: [
+                "Exploration and preparation of the NASA C-MAPSS FD004 dataset.",
+                "Analysis of 21 sensors and 6 operating conditions.",
+                "Creation of time-based features and correlation analysis.",
+                "Anomaly detection using Isolation Forest.",
+                "Comparison of classification models and remaining useful life estimation.",
+                "Model evaluation using performance indicators.",
+                "Presentation of results and indicators in Excel and Power BI."
+            ]
+        },
+        result: {
+            fr: "Obtention d'un indice de concordance de 0,685 et d'une MAE de 64 cycles.",
+            en: "Achieved a concordance index of 0.685 and an MAE of 64 cycles."
+        },
+        technologies: ["Python", "Pandas", "Scikit-learn", "Excel", "Power BI"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "sisa",
+        main: true,
+        category: ["data"],
+        title: {
+            fr: "SISA - Système intelligent de suivi et d'analyse des présences",
+            en: "SISA - Intelligent Attendance Monitoring and Analysis System"
+        },
+        description: {
+            fr: "Développement d'une solution intelligente de supervision académique basée sur l'analyse de flux vidéo, combinant vision par ordinateur et Machine Learning pour suivre les présences, évaluer la concentration et détecter les fraudes.",
+            en: "Development of an intelligent academic monitoring solution based on video stream analysis, combining computer vision and Machine Learning to track attendance, assess concentration and detect fraud."
+        },
+        objective: {
+            fr: "Concevoir une application permettant d'automatiser le suivi des présences, de calculer des indicateurs de concentration et de détecter les fraudes à partir de l'analyse des flux vidéo.",
+            en: "Design an application to automate attendance tracking, calculate concentration indicators and detect fraud through video stream analysis."
+        },
+        work: {
+            fr: [
+                "Développement d'une application desktop avec Python et PyQt6.",
+                "Traitement des flux vidéo avec OpenCV et MediaPipe.",
+                "Mise en place d'une chaîne d'analyse combinant YOLOv8, LSTM et Isolation Forest.",
+                "Développement de fonctionnalités de suivi des présences et de calcul des taux de concentration.",
+                "Analyse et détection des fraudes, avec signalement des événements nécessitant une vérification humaine.",
+                "Conception d'une base de données SQLite.",
+                "Création de tableaux de bord Power BI pour visualiser les présences, les indicateurs de concentration et les événements signalés."
+            ],
+            en: [
+                "Development of a desktop application using Python and PyQt6.",
+                "Video stream processing with OpenCV and MediaPipe.",
+                "Implementation of an analysis pipeline combining YOLOv8, LSTM and Isolation Forest.",
+                "Development of attendance tracking and concentration rate calculation features.",
+                "Fraud analysis and detection, with events flagged for human review.",
+                "Design of an SQLite database.",
+                "Creation of Power BI dashboards to visualize attendance, concentration indicators and flagged events."
+            ]
+        },
+        result: {
+            fr: "Obtention de 90,2 % de précision en validation (157/174) et d'une vitesse de traitement de 20 à 30 images par seconde sur processeur. Réalisation d'un prototype intégrant le suivi des présences, le calcul des taux de concentration et la détection des fraudes.",
+            en: "Achieved 90.2% validation accuracy (157/174) and processing speed of 20 to 30 frames per second on CPU. Developed a prototype integrating attendance tracking, concentration rate calculation and fraud detection."
+        },
+        technologies: ["Python", "PyQt6", "YOLOv8", "LSTM", "MediaPipe", "OpenCV", "Isolation Forest", "SQLite", "Power BI"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "mmkp",
+        main: true,
+        category: ["optimization", "data"],
+        title: {
+            fr: "MMKP - Optimisation du chargement de plusieurs camions",
+            en: "MMKP - Multi-Truck Loading Optimization"
+        },
+        description: {
+            fr: "Résolution d'un problème d'affectation de produits à plusieurs camions sous contraintes de capacité, de poids, de volume et de disponibilité des stocks.",
+            en: "Solving a product allocation problem across multiple trucks under capacity, weight, volume and stock availability constraints."
+        },
+        objective: {
+            fr: "Maximiser la valeur des produits transportés tout en respectant les contraintes logistiques.",
+            en: "Maximize the value of transported products while respecting logistical constraints."
+        },
+        work: {
+            fr: [
+                "Modélisation d'un problème portant sur 24 références de produits et 5 camions.",
+                "Prise en compte des contraintes de stock, poids, volume et capacité en palettes.",
+                "Comparaison de méthodes manuelles, heuristiques gloutonnes, programmation dynamique et algorithmes génétiques.",
+                "Résolution exacte par programmation linéaire en nombres entiers avec PuLP et CBC.",
+                "Développement d'une interface Streamlit pour l'importation, la comparaison et la visualisation des résultats."
+            ],
+            en: [
+                "Modeling of a problem involving 24 product references and 5 trucks.",
+                "Consideration of stock, weight, volume and pallet capacity constraints.",
+                "Comparison of manual methods, greedy heuristics, dynamic programming and genetic algorithms.",
+                "Exact solution using integer linear programming with PuLP and CBC.",
+                "Development of a Streamlit interface for importing, comparing and visualizing results."
+            ]
+        },
+        result: {
+            fr: "Obtention d'une valeur transportée de 469 200 DH sur un potentiel de 514 200 DH, soit 91,25 %. L'application permet de comparer les approches et de préparer des plans de chargement.",
+            en: "Achieved a transported value of MAD 469,200 out of a potential MAD 514,200, representing 91.25%. The application enables comparison of approaches and preparation of loading plans."
+        },
+        technologies: ["Python", "PuLP", "CBC", "Streamlit"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "f1",
+        main: true,
+        category: ["optimization", "business"],
+        title: {
+            fr: "Aide à la décision multicritère pour les stratégies de Formule 1",
+            en: "Multi-Criteria Decision Support for Formula 1 Strategies"
+        },
+        description: {
+            fr: "Étude comparative de stratégies de Formule 1 à l'aide de méthodes d'analyse multicritère et de pondération des critères.",
+            en: "Comparative study of Formula 1 strategies using multi-criteria analysis and weighted decision criteria."
+        },
+        objective: {
+            fr: "Comparer et classer différentes stratégies selon plusieurs critères pondérés.",
+            en: "Compare and rank different strategies according to several weighted criteria."
+        },
+        work: {
+            fr: [
+                "Étude de 6 stratégies selon 7 critères.",
+                "Détermination des pondérations avec la méthode AHP.",
+                "Application des méthodes WSM, TOPSIS et PROMETHEE.",
+                "Analyse de sensibilité et simulations Monte Carlo avec Python.",
+                "Création de visualisations comparatives et d'un tableau de bord Excel."
+            ],
+            en: [
+                "Study of 6 strategies based on 7 criteria.",
+                "Determination of criteria weights using the AHP method.",
+                "Application of WSM, TOPSIS and PROMETHEE methods.",
+                "Sensitivity analysis and Monte Carlo simulations with Python.",
+                "Creation of comparative visualizations and an Excel dashboard."
+            ]
+        },
+        result: {
+            fr: "Développement d'un outil d'aide à la décision permettant de comparer les classements des stratégies et d'étudier leur sensibilité aux pondérations.",
+            en: "Development of a decision-support tool to compare strategy rankings and analyze their sensitivity to criteria weights."
+        },
+        technologies: ["Python", "Excel", "AHP", "TOPSIS", "PROMETHEE"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    {
+        id: "nbta",
+        main: true,
+        category: ["optimization", "business"],
+        title: {
+            fr: "NBTA - Next-generation Botanical Technology Assistant",
+            en: "NBTA - Next-generation Botanical Technology Assistant"
+        },
+        description: {
+            fr: "Concept de solution intelligente dédiée à l'entretien et au suivi des plantes, structuré autour de l'analyse fonctionnelle et de l'ingénierie de la valeur.",
+            en: "Smart plant care and monitoring solution concept structured around functional analysis and value engineering."
+        },
+        objective: {
+            fr: "Concevoir un système intelligent proposant l'arrosage, le suivi et l'assistance à l'entretien des plantes.",
+            en: "Design an intelligent system providing watering, monitoring and plant care assistance."
+        },
+        work: {
+            fr: [
+                "Analyse fonctionnelle des besoins, fonctions et contraintes.",
+                "Étude des fonctions d'arrosage intelligent, de détection et d'alerte.",
+                "Étude de l'analyse de la structure des plantes et du guidage Safe Cut.",
+                "Analyse de faisabilité et benchmarking.",
+                "Analyse SWOT et priorisation des fonctions et contraintes.",
+                "Application des principes de l'ingénierie de la valeur."
+            ],
+            en: [
+                "Functional analysis of needs, functions and constraints.",
+                "Study of smart watering, detection and alert functions.",
+                "Study of plant structure analysis and Safe Cut guidance.",
+                "Feasibility analysis and benchmarking.",
+                "SWOT analysis and prioritization of functions and constraints.",
+                "Application of value engineering principles."
+            ]
+        },
+        result: {
+            fr: "Élaboration d'un concept de solution structuré autour des fonctions, des contraintes, de la faisabilité et de l'analyse de la valeur.",
+            en: "Development of a solution concept structured around functions, constraints, feasibility and value analysis."
+        },
+        technologies: ["Analyse fonctionnelle", "SWOT", "Benchmarking", "Ingénierie de la valeur"],
+        image: "",
+        github: "",
+        report: "",
+        video: ""
+    },
+
+    // --------------------------------------
+    // AUTRES PROJETS
+    // --------------------------------------
+
+    {
+        id: "jira-scrum",
+        main: false,
+        category: ["industrial"],
+        title: {
+            fr: "Suivi en temps réel des arrêts de ligne de production",
+            en: "Real-Time Monitoring of Production Line Downtime"
+        },
+        description: {
+            fr: "Étude de gestion de projet en équipe de cinq personnes, avec huit User Stories, deux sprints de deux semaines et simulation du premier sprint.",
+            en: "Team project management study involving five members, eight user stories, two two-week sprints and a simulation of the first sprint."
+        },
+        result: {
+            fr: "Structuration d'un backlog de huit User Stories et d'un plan en deux sprints. Le premier sprint a été simulé à 13 Story Points.",
+            en: "Structured an eight-user-story backlog and a two-sprint plan. The first sprint was simulated at 13 Story Points."
+        },
+        technologies: ["Jira", "Scrum", "Agile", "User Stories", "Planning Poker"]
+    },
+
+    {
+        id: "problem-solving",
+        main: false,
+        category: ["industrial", "optimization"],
+        title: {
+            fr: "Étude comparative des méthodes de résolution de problèmes",
+            en: "Comparative Study of Problem-Solving Methods"
+        },
+        description: {
+            fr: "Étude comparative des méthodes QRQC, 8D, A3, Kepner-Tregoe et DMAIC, ainsi que d'outils tels que Gemba, SIPOC, MSA et DOE.",
+            en: "Comparative study of QRQC, 8D, A3, Kepner-Tregoe and DMAIC methods, along with tools such as Gemba, SIPOC, MSA and DOE."
+        },
+        result: {
+            fr: "Élaboration d'une analyse comparative des forces, limites et domaines d'application afin de faciliter le choix d'une méthode adaptée à chaque situation.",
+            en: "Development of a comparative analysis of strengths, limitations and application areas to help select an appropriate method for each situation."
+        },
+        technologies: ["QRQC", "8D", "A3", "DMAIC", "SIPOC", "MSA", "DOE"]
+    },
+
+    {
+        id: "optimization-algorithms",
+        main: false,
+        category: ["optimization", "data"],
+        title: {
+            fr: "Étude comparative d'algorithmes d'optimisation",
+            en: "Comparative Study of Optimization Algorithms"
+        },
+        description: {
+            fr: "Étude de méthodes de Newton, de gradient à pas fixe et variable, de gradient projeté et de pénalisation, avec une interface interactive sous Mathematica.",
+            en: "Study of Newton, fixed- and variable-step gradient, projected gradient and penalty methods, with an interactive Mathematica interface."
+        },
+        result: {
+            fr: "Comparaison des méthodes selon le temps de convergence, la sensibilité et leur applicabilité aux problèmes avec contraintes.",
+            en: "Comparison of methods based on convergence time, sensitivity and applicability to constrained problems."
+        },
+        technologies: ["Mathematica", "Optimisation numérique", "Méthodes de gradient"]
+    },
+
+    {
+        id: "arena",
+        main: false,
+        category: ["industrial", "optimization"],
+        title: {
+            fr: "Simulation d'une ligne de production et conception d'un tableau de bord",
+            en: "Production Line Simulation and Dashboard Design"
+        },
+        description: {
+            fr: "Simulation d'une ligne de production avec Arena et conception d'un tableau de bord de performance à partir des données de simulation.",
+            en: "Simulation of a production line using Arena and design of a performance dashboard based on simulation data."
+        },
+        result: {
+            fr: "Conception d'un tableau de bord interactif pour visualiser le Takt Time, Lead Time, WIP, les activités à valeur ajoutée et sans valeur ajoutée, ainsi que l'utilisation des ressources.",
+            en: "Design of an interactive dashboard to visualize Takt Time, Lead Time, WIP, value-added and non-value-added activities, and resource utilization."
+        },
+        technologies: ["Arena", "Excel", "Power Query", "Power BI"]
+    },
+
+    {
+        id: "iiot",
+        main: false,
+        category: ["data", "industrial"],
+        title: {
+            fr: "Conception d'une architecture IIoT pour la maintenance prédictive",
+            en: "IIoT Architecture Design for Predictive Maintenance"
+        },
+        description: {
+            fr: "Étude et conception d'une architecture IIoT dédiée à la maintenance prédictive de convoyeurs industriels. Identification de capteurs de vibration, température, courant, pression et émissions acoustiques, ainsi que des moyens de communication et de traitement.",
+            en: "Study and design of an IIoT architecture for predictive maintenance of industrial conveyors. Identification of vibration, temperature, current, pressure and acoustic sensors, as well as communication and data processing components."
+        },
+        result: {
+            fr: "Proposition d'une architecture structurée intégrant collecte et traitement des données, apprentissage automatique, tableau de bord de supervision et alertes vers la GMAO.",
+            en: "Proposal of a structured architecture integrating data collection and processing, machine learning, a monitoring dashboard and alerts to the CMMS."
+        },
+        technologies: ["IIoT", "IoT Edge", "Azure", "MQTT", "OPC-UA", "Modbus TCP", "LoRaWAN"]
+    },
+
+    {
+        id: "scor",
+        main: false,
+        category: ["business", "industrial"],
+        title: {
+            fr: "Analyse des processus Supply Chain et conception d'un tableau de bord",
+            en: "Supply Chain Process Analysis and Dashboard Design"
+        },
+        description: {
+            fr: "Étude de cas portant sur une entreprise d'assemblage automobile, avec analyse des processus Supply Chain selon le modèle SCOR et définition d'indicateurs clés de performance.",
+            en: "Case study of an automotive assembly company, analyzing Supply Chain processes using the SCOR model and defining key performance indicators."
+        },
+        result: {
+            fr: "Élaboration d'une Balanced Scorecard et conception d'un tableau de bord Excel permettant de suivre et d'analyser les indicateurs des différents processus Supply Chain.",
+            en: "Development of a Balanced Scorecard and an Excel dashboard to monitor and analyze indicators across Supply Chain processes."
+        },
+        technologies: ["SCOR", "Balanced Scorecard", "Excel"]
+    },
+
+    {
+        id: "gnn",
+        main: false,
+        category: ["data"],
+        title: {
+            fr: "Étude comparative des réseaux de neurones sur graphes",
+            en: "Comparative Study of Graph Neural Networks"
+        },
+        description: {
+            fr: "Étude comparative de plusieurs architectures de réseaux de neurones sur graphes : GCN, GraphSAGE, GAT et GGNN, sur différents jeux de données de référence.",
+            en: "Comparative study of several graph neural network architectures: GCN, GraphSAGE, GAT and GGNN, using benchmark datasets."
+        },
+        result: {
+            fr: "Obtention de 83,1 % de précision en test avec GAT sur Cora. Étude de GraphSAGE pour la prédiction de résultats de matchs de football de La Liga.",
+            en: "Achieved 83.1% test accuracy with GAT on Cora. Studied GraphSAGE for predicting La Liga football match outcomes."
+        },
+        technologies: ["Python", "PyTorch Geometric", "GCN", "GraphSAGE", "GAT", "GGNN"]
+    },
+
+    {
+        id: "carwash",
+        main: false,
+        category: ["industrial"],
+        title: {
+            fr: "Automatisation d'une station de lavage automobile",
+            en: "Car Wash Station Automation"
+        },
+        description: {
+            fr: "Étude et automatisation d'une station de lavage à l'aide d'un automate Siemens S7-1200, avec modélisation des étapes du cycle et définition de la logique de commande.",
+            en: "Study and automation of a car wash station using a Siemens S7-1200 PLC, including cycle modeling and control logic definition."
+        },
+        result: {
+            fr: "Modélisation du cycle avec GRAFCET et programmation LADDER simulée dans TIA Portal afin de formaliser et tester la séquence automatisée.",
+            en: "Modeled the cycle using GRAFCET and programmed LADDER logic simulated in TIA Portal to formalize and test the automated sequence."
+        },
+        technologies: ["Siemens TIA Portal", "S7-1200", "GRAFCET", "LADDER"]
+    },
+
+    {
+        id: "freefall",
+        main: false,
+        category: ["industrial", "data"],
+        title: {
+            fr: "Simulation numérique de la chute libre",
+            en: "Numerical Free-Fall Simulation"
+        },
+        description: {
+            fr: "Modélisation numérique de la chute libre à partir d'équations différentielles et comparaison entre la solution analytique et l'approximation numérique d'Euler.",
+            en: "Numerical modeling of free fall using differential equations and comparison between the analytical solution and Euler's numerical approximation."
+        },
+        result: {
+            fr: "Développement d'une application Python permettant de calculer et visualiser le mouvement, avec une interface graphique pour explorer la simulation.",
+            en: "Development of a Python application to calculate and visualize motion, with a graphical interface to explore the simulation."
+        },
+        technologies: ["Python", "NumPy", "Matplotlib", "Tkinter", "Euler method"]
+    },
+
+    {
+        id: "ecodea",
+        main: false,
+        category: ["business"],
+        title: {
+            fr: "ECODEA - Projet entrepreneurial de fournitures écologiques",
+            en: "ECODEA - Eco-friendly School Supplies Business Project"
+        },
+        description: {
+            fr: "Projet entrepreneurial autour d'une entreprise marocaine fictive proposant des fournitures scolaires écologiques fabriquées à partir de papier recyclé, avec collecte de papier et ateliers de sensibilisation.",
+            en: "Entrepreneurial project based on a fictional Moroccan company offering eco-friendly school supplies made from recycled paper, with paper collection and awareness workshops."
+        },
+        result: {
+            fr: "Structuration d'un projet entrepreneurial comprenant une étude de marché, une analyse SWOT, un positionnement, un plan marketing 4P et un budget prévisionnel de lancement.",
+            en: "Structured an entrepreneurial project including market research, SWOT analysis, positioning, a 4Ps marketing plan and a launch budget forecast."
+        },
+        technologies: ["Étude de marché", "SWOT", "Marketing mix 4P", "Entrepreneuriat", "Économie circulaire"]
+    },
+
+    {
+        id: "genxz",
+        main: false,
+        category: ["business"],
+        title: {
+            fr: "Étude du comportement d'achat : générations X et Z au Maroc",
+            en: "Consumer Buying Behavior Study: Generations X and Z in Morocco"
+        },
+        description: {
+            fr: "Étude comparative des habitudes d'achat des générations X et Z au Maroc : facteurs d'achat, canaux de distribution, moyens de paiement, comportements digitaux et fidélité.",
+            en: "Comparative study of purchasing habits among Generations X and Z in Morocco, including purchase factors, distribution channels, payment methods, digital behavior and loyalty."
+        },
+        result: {
+            fr: "Exploitation et analyse des données d'enquête afin d'identifier les différences générationnelles et de formuler des recommandations marketing.",
+            en: "Analysis of survey data to identify generational differences and develop marketing recommendations."
+        },
+        technologies: ["Étude de marché", "Comportement du consommateur", "Excel", "SPSS"]
+    }
+];
+
+
+// ==========================================
 // AFFICHAGE DES COMPÉTENCES
 // ==========================================
 
 function displaySkills(language) {
-    const skillsContent = document.getElementById("skills-content");
+    const container = document.getElementById("skills-content");
 
-    skillsContent.innerHTML = skillsData[language].map(category => `
+    container.innerHTML = skillsData[language].map(category => `
         <div class="skill-card">
             <h3>${category.title}</h3>
             <ul>
@@ -248,32 +913,242 @@ function displaySkills(language) {
 // ==========================================
 
 function displayEducation(language) {
-    const educationContent = document.getElementById("education-content");
+    const t = translations[language];
+    const container = document.getElementById("education-content");
 
-    educationContent.innerHTML = `
+    container.innerHTML = `
         <div class="education-card">
-            <h3>${translations[language].educationENSA}</h3>
+            <h3>${t.educationENSA}</h3>
             <p class="education-date">2021 - 2027</p>
-            <p>${translations[language].educationENSADegree}</p>
-            <p>${translations[language].educationENSAOption}</p>
+            <p>${t.educationENSADegree}</p>
+            <p>${t.educationENSAOption}</p>
         </div>
 
         <div class="education-card">
-            <h3>${translations[language].educationENCG}</h3>
+            <h3>${t.educationENCG}</h3>
             <p class="education-date">2022 - 2028</p>
-            <p>${translations[language].educationENCGDegree}</p>
-            <p>${translations[language].educationENCGLevel}</p>
+            <p>${t.educationENCGDegree}</p>
+            <p>${t.educationENCGLevel}</p>
         </div>
     `;
 }
 
 
 // ==========================================
-// GESTION DE LA LANGUE
+// FILTRES DES PROJETS
+// ==========================================
+
+const projectCategories = ["all", "erp", "data", "optimization", "industrial", "business"];
+
+function displayProjectFilters(language, activeFilter = "all") {
+    const container = document.getElementById("project-filters");
+    const t = translations[language];
+
+    const labels = {
+        all: t.allProjects,
+        erp: t.erp,
+        data: t.data,
+        optimization: t.optimization,
+        industrial: t.industrial,
+        business: t.business
+    };
+
+    container.innerHTML = projectCategories.map(category => `
+        <button
+            class="project-filter ${activeFilter === category ? "active" : ""}"
+            data-filter="${category}"
+            type="button">
+            ${labels[category]}
+        </button>
+    `).join("");
+
+    container.querySelectorAll(".project-filter").forEach(button => {
+        button.addEventListener("click", () => {
+            displayProjectFilters(language, button.dataset.filter);
+            displayProjects(language, button.dataset.filter);
+        });
+    });
+}
+
+
+// ==========================================
+// AFFICHAGE DES CARTES PROJETS
+// ==========================================
+
+function displayProjects(language, filter = "all") {
+    const container = document.getElementById("projects-content");
+    const t = translations[language];
+
+    const filteredProjects = projectsData.filter(project =>
+        filter === "all" || project.category.includes(filter)
+    );
+
+    container.innerHTML = `
+        <div class="projects-grid">
+            ${filteredProjects.map(project => {
+                const title = project.title[language];
+                const description = project.description[language];
+                const technologies = project.technologies || [];
+                const image = project.image || "";
+
+                return `
+                    <article class="project-card ${project.main ? "main-project" : "secondary-project"}">
+
+                        ${image ? `
+                            <img class="project-image"
+                                 src="${image}"
+                                 alt="${title}"
+                                 loading="lazy">
+                        ` : `
+                            <div class="project-image-placeholder">
+                                <span>${project.main ? "PROJECT" : "ACADEMIC WORK"}</span>
+                            </div>
+                        `}
+
+                        <div class="project-card-content">
+
+                            <span class="project-type">
+                                ${project.main ? t.mainProject : t.secondaryProject}
+                            </span>
+
+                            <h3>${title}</h3>
+
+                            <p>${description}</p>
+
+                            <div class="project-tags">
+                                ${technologies.map(tech => `<span>${tech}</span>`).join("")}
+                            </div>
+
+                            ${project.main ? `
+                                <button class="project-details-button"
+                                        type="button"
+                                        data-project="${project.id}">
+                                    ${t.viewDetails}
+                                </button>
+                            ` : `
+                                <div class="project-result">
+                                    <strong>${t.results}</strong>
+                                    <p>${project.result[language]}</p>
+                                </div>
+                            `}
+
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+    `;
+
+    // Événements des boutons de détails
+    container.querySelectorAll(".project-details-button").forEach(button => {
+        button.addEventListener("click", () => {
+            const project = projectsData.find(item => item.id === button.dataset.project);
+            if (project) openProjectDetails(project, language);
+        });
+    });
+}
+
+
+// ==========================================
+// FICHE DÉTAILLÉE D'UN PROJET
+// ==========================================
+
+function openProjectDetails(project, language) {
+    const t = translations[language];
+
+    const oldModal = document.getElementById("project-modal");
+    if (oldModal) oldModal.remove();
+
+    const resources = [];
+
+    if (project.github) {
+        resources.push(`<a href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub - Code source</a>`);
+    }
+
+    if (project.report) {
+        resources.push(`<a href="${project.report}" target="_blank" rel="noopener noreferrer">PDF - ${language === "fr" ? "Rapport" : "Report"}</a>`);
+    }
+
+    if (project.video) {
+        resources.push(`<a href="${project.video}" target="_blank" rel="noopener noreferrer">${language === "fr" ? "Voir la démonstration" : "Watch demonstration"}</a>`);
+    }
+
+    const modal = document.createElement("div");
+    modal.id = "project-modal";
+    modal.className = "project-modal";
+
+    modal.innerHTML = `
+        <div class="project-modal-content">
+
+            <button class="modal-close" type="button" aria-label="Close">&times;</button>
+
+            <span class="project-type">${t.mainProject}</span>
+
+            <h2>${project.title[language]}</h2>
+
+            ${project.image ? `
+                <img class="modal-project-image"
+                     src="${project.image}"
+                     alt="${project.title[language]}">
+            ` : ""}
+
+            <h3>${t.description}</h3>
+            <p>${project.description[language]}</p>
+
+            <h3>${t.objective}</h3>
+            <p>${project.objective[language]}</p>
+
+            <h3>${t.work}</h3>
+            <ul>
+                ${project.work[language].map(item => `<li>${item}</li>`).join("")}
+            </ul>
+
+            <h3>${t.results}</h3>
+            <p>${project.result[language]}</p>
+
+            <h3>${t.technologies}</h3>
+            <div class="project-tags">
+                ${project.technologies.map(tech => `<span>${tech}</span>`).join("")}
+            </div>
+
+            ${resources.length ? `
+                <div class="project-resources">
+                    <h3>${language === "fr" ? "Ressources du projet" : "Project resources"}</h3>
+                    ${resources.join("")}
+                </div>
+            ` : ""}
+
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    document.body.classList.add("modal-open");
+
+    function closeModal() {
+        modal.remove();
+        document.body.classList.remove("modal-open");
+    }
+
+    modal.querySelector(".modal-close").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function escapeModal(event) {
+        if (event.key === "Escape") {
+            closeModal();
+            document.removeEventListener("keydown", escapeModal);
+        }
+    });
+}
+
+
+// ==========================================
+// LANGUE ET INITIALISATION
 // ==========================================
 
 let currentLanguage = "fr";
-
 const languageButton = document.getElementById("language-toggle");
 
 function updateLanguage(language) {
@@ -281,39 +1156,26 @@ function updateLanguage(language) {
 
     currentLanguage = language;
 
-    // Traduction des éléments statiques
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.getAttribute("data-i18n");
 
-        if (translations[language][key]) {
+        if (translations[language][key] !== undefined) {
             element.textContent = translations[language][key];
         }
     });
 
-    // Affichage des contenus dynamiques
     displaySkills(language);
     displayEducation(language);
+    displayProjectFilters(language, "all");
+    displayProjects(language, "all");
 
-    // Mise à jour de la langue du document
     document.documentElement.lang = language;
-
-    // Mise à jour du bouton
     languageButton.textContent = language === "fr" ? "EN" : "FR";
 }
 
-
-// ==========================================
-// ÉVÉNEMENT DU BOUTON DE LANGUE
-// ==========================================
-
-languageButton.addEventListener("click", function () {
+languageButton.addEventListener("click", () => {
     const newLanguage = currentLanguage === "fr" ? "en" : "fr";
     updateLanguage(newLanguage);
 });
-
-
-// ==========================================
-// INITIALISATION DU SITE
-// ==========================================
 
 updateLanguage("fr");
