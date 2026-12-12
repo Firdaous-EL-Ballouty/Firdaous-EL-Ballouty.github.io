@@ -48,7 +48,7 @@ const translations = {
 
 // 2. CURRENT LANGUAGE
 
-let currentLanguage = "en";
+let currentLanguage = "fr";
 
 
 // 3. LANGUAGE ELEMENTS
@@ -119,4 +119,4 @@ languageButton.addEventListener("click", function () {
 
 // 6. INITIALIZE WEBSITE
 
-updateLanguage("en");
+updateLanguage("fr");
