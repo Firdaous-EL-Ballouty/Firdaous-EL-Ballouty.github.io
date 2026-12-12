@@ -1,0 +1,212 @@
+
+/* ========================================
+   FIRDAOUS EL BALLOUTY - PORTFOLIO
+   Academic & Professional Design
+======================================== */
+
+/* 1. GLOBAL SETTINGS */
+
+:root {
+    --navy: #172B4D;
+    --navy-light: #243F66;
+    --gold: #B69A70;
+    --ivory: #F7F7F4;
+    --white: #FFFFFF;
+    --grey: #DCE3EB;
+    --text: #354052;
+    --muted: #718096;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* 2. NAVIGATION */
+
+header {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+#language-toggle {
+    padding: 9px 17px;
+    border: 1px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#language-toggle:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* 3. GENERAL SECTIONS */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+section {
+    padding: 95px 0;
+    border-bottom: 1px solid var(--grey);
+}
+
+section h2 {
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/* 4. HOME SECTION */
+
+#home {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#home h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    letter-spacing: -1.5px;
+}
+
+#home h2 {
+    font-size: 21px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+#home p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 650px;
+}
+
+/* 5. CONTENT SECTIONS */
+
+#about,
+#projects,
+#contact {
+    min-height: 230px;
+}
+
+section p {
+    max-width: 800px;
+    font-size: 16px;
+}
+
+/* 6. FOOTER */
+
+footer {
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13px;
+}
+
+/* 7. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 18px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    main {
+        padding: 0 20px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    #home {
+        min-height: 480px;
+    }
+
+    #home h1 {
+        font-size: 38px;
+    }
+
+    #home h2 {
+        font-size: 17px;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+}
