@@ -33,7 +33,6 @@ const translations = {
         educationENSA: "École Nationale des Sciences Appliquées de Tanger (ENSA Tanger)",
         educationENSADegree: "Diplôme d'ingénieur d'État en Génie Industriel et Logistique",
         educationENSAOption: "Option : Systèmes d'Information et Consulting",
-
         educationENCG: "École Nationale de Commerce et de Gestion de Tanger (ENCG Tanger)",
         educationENCGDegree: "Programme Grande École - Commerce International",
         educationENCGLevel: "Programme de cinq ans. Niveau actuel : Bac+3.",
@@ -76,7 +75,6 @@ const translations = {
         educationENSA: "National School of Applied Sciences of Tangier (ENSA Tangier)",
         educationENSADegree: "State Engineering Degree in Industrial Engineering and Logistics",
         educationENSAOption: "Specialization: Information Systems and Consulting",
-
         educationENCG: "National School of Business and Management of Tangier (ENCG Tangier)",
         educationENCGDegree: "Grande École Program - International Business",
         educationENCGLevel: "Five-year program. Current academic level: Bac+3.",
@@ -88,11 +86,167 @@ const translations = {
 };
 
 
-// Langue initiale
-let currentLanguage = "fr";
+// ==========================================
+// COMPÉTENCES
+// ==========================================
+
+const skillsData = {
+    fr: [
+        {
+            title: "01. Conseil SI et processus métiers",
+            items: [
+                "Analyse des besoins et analyse fonctionnelle",
+                "Étude Fit-Gap",
+                "Modélisation des processus avec BPMN",
+                "Analyse et optimisation des processus",
+                "Processus métiers : Purchase-to-Pay (P2P) et Order-to-Cash (O2C)",
+                "Stratégies de production : Make-to-Order (MTO) et Make-to-Stock (MTS)"
+            ]
+        },
+        {
+            title: "02. ERP et transformation digitale",
+            items: [
+                "Odoo 18 et Odoo 20",
+                "Étude et intégration de modules Odoo Community Association (OCA) et de développements spécifiques",
+                "Intégration d'agents d'intelligence artificielle dans Odoo",
+                "SAP S/4HANA, SAP Fiori et SAP GUI : pratique des modules MM, SD, PP et FI",
+                "Migration et reprise de données",
+                "Échanges de données via IDoc"
+            ]
+        },
+        {
+            title: "03. Data Analytics, programmation et intelligence artificielle",
+            items: [
+                "Programmation : Python et SQL",
+                "Analyse et traitement des données : Pandas, Excel, VBA et SPSS",
+                "Data visualisation et Business Intelligence : Power BI",
+                "Machine Learning et Deep Learning",
+                "Computer Vision et analyse d'images",
+                "Intelligence artificielle générative et agents IA"
+            ]
+        },
+        {
+            title: "04. Génie industriel, optimisation et amélioration continue",
+            items: [
+                "Lean Management et amélioration continue",
+                "Méthodes : 5S, VSM et Kaizen",
+                "Analyse des risques et des défaillances : AMDEC",
+                "Optimisation des processus et des ressources",
+                "Modélisation, simulation et aide à la décision"
+            ]
+        },
+        {
+            title: "05. Gestion de projet et outils collaboratifs",
+            items: [
+                "Planification et suivi de projet",
+                "Méthodes Agile et Scrum",
+                "Gestion des tâches et suivi avec Jira",
+                "Planification avec Microsoft Project",
+                "Coordination des activités et suivi des livrables"
+            ]
+        },
+        {
+            title: "06. Communication, animation et présentation",
+            items: [
+                "Communication professionnelle et interpersonnelle",
+                "Animation d'échanges avec des intervenants et différents publics",
+                "Conduite d'entretiens et de discussions",
+                "Prise de parole en public",
+                "Création de supports de présentation avec PowerPoint et Canva"
+            ]
+        }
+    ],
+
+    en: [
+        {
+            title: "01. Information Systems Consulting & Business Processes",
+            items: [
+                "Requirements gathering and functional analysis",
+                "Fit-Gap analysis",
+                "Business process modeling with BPMN",
+                "Business process analysis and optimization",
+                "Business processes: Purchase-to-Pay (P2P) and Order-to-Cash (O2C)",
+                "Production strategies: Make-to-Order (MTO) and Make-to-Stock (MTS)"
+            ]
+        },
+        {
+            title: "02. ERP & Digital Transformation",
+            items: [
+                "Odoo 18 and Odoo 20",
+                "Study and integration of Odoo Community Association (OCA) modules and custom developments",
+                "Integration of AI agents into Odoo",
+                "SAP S/4HANA, SAP Fiori and SAP GUI: hands-on practice with MM, SD, PP and FI modules",
+                "Data migration and data loading",
+                "Data exchange through IDocs"
+            ]
+        },
+        {
+            title: "03. Data Analytics, Programming & Artificial Intelligence",
+            items: [
+                "Programming: Python and SQL",
+                "Data analysis and processing: Pandas, Excel, VBA and SPSS",
+                "Data visualization and Business Intelligence: Power BI",
+                "Machine Learning and Deep Learning",
+                "Computer Vision and image analysis",
+                "Generative AI and AI agents"
+            ]
+        },
+        {
+            title: "04. Industrial Engineering, Optimization & Continuous Improvement",
+            items: [
+                "Lean Management and continuous improvement",
+                "Methods: 5S, VSM and Kaizen",
+                "Risk and failure analysis: FMEA",
+                "Process and resource optimization",
+                "Modeling, simulation and decision support"
+            ]
+        },
+        {
+            title: "05. Project Management & Collaborative Tools",
+            items: [
+                "Project planning and monitoring",
+                "Agile and Scrum methodologies",
+                "Task management and tracking with Jira",
+                "Project planning with Microsoft Project",
+                "Activity coordination and deliverable tracking"
+            ]
+        },
+        {
+            title: "06. Communication, Event Hosting & Presentation",
+            items: [
+                "Professional and interpersonal communication",
+                "Hosting discussions with speakers and diverse audiences",
+                "Conducting interviews and discussions",
+                "Public speaking",
+                "Presentation design with PowerPoint and Canva"
+            ]
+        }
+    ]
+};
 
 
-// Affichage de la formation
+// ==========================================
+// AFFICHAGE DES COMPÉTENCES
+// ==========================================
+
+function displaySkills(language) {
+    const skillsContent = document.getElementById("skills-content");
+
+    skillsContent.innerHTML = skillsData[language].map(category => `
+        <div class="skill-card">
+            <h3>${category.title}</h3>
+            <ul>
+                ${category.items.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+        </div>
+    `).join("");
+}
+
+
+// ==========================================
+// AFFICHAGE DE LA FORMATION
+// ==========================================
+
 function displayEducation(language) {
     const educationContent = document.getElementById("education-content");
 
@@ -114,7 +268,12 @@ function displayEducation(language) {
 }
 
 
-// Mise à jour de la langue
+// ==========================================
+// GESTION DE LA LANGUE
+// ==========================================
+
+let currentLanguage = "fr";
+
 const languageButton = document.getElementById("language-toggle");
 
 function updateLanguage(language) {
@@ -122,6 +281,7 @@ function updateLanguage(language) {
 
     currentLanguage = language;
 
+    // Traduction des éléments statiques
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.getAttribute("data-i18n");
 
@@ -130,20 +290,30 @@ function updateLanguage(language) {
         }
     });
 
+    // Affichage des contenus dynamiques
+    displaySkills(language);
     displayEducation(language);
 
+    // Mise à jour de la langue du document
     document.documentElement.lang = language;
 
+    // Mise à jour du bouton
     languageButton.textContent = language === "fr" ? "EN" : "FR";
 }
 
 
-// Changement de langue au clic
+// ==========================================
+// ÉVÉNEMENT DU BOUTON DE LANGUE
+// ==========================================
+
 languageButton.addEventListener("click", function () {
     const newLanguage = currentLanguage === "fr" ? "en" : "fr";
     updateLanguage(newLanguage);
 });
 
 
-// Initialisation
+// ==========================================
+// INITIALISATION DU SITE
+// ==========================================
+
 updateLanguage("fr");
