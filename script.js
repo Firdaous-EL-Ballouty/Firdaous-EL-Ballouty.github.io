@@ -894,16 +894,61 @@ const projectsData = [
 // AFFICHAGE DES COMPÉTENCES
 // ==========================================
 
+
+// ==========================================
+// CONFIGURATION ET ÉTAT
+// ==========================================
+
+let currentLanguage = "fr";
+let activeProjectFilter = "all";
+
+const languageButton = document.getElementById("language-toggle");
+
+const projectCategories = [
+    "all",
+    "erp",
+    "data",
+    "optimization",
+    "industrial",
+    "business"
+];
+
+
+// ==========================================
+// OUTILS
+// ==========================================
+
+function getProjectImages(project) {
+    if (!project.image) return [];
+    return Array.isArray(project.image)
+        ? project.image
+        : [project.image];
+}
+
+function getProjectGithub(project) {
+    if (!project.github) return "";
+
+    // Accepte aussi les anciennes URLs écrites en Markdown.
+    const markdownMatch = project.github.match(/\((https?:\/\/[^)]+)\)/);
+    return markdownMatch ? markdownMatch[1] : project.github;
+}
+
+
+// ==========================================
+// AFFICHAGE DES COMPÉTENCES
+// ==========================================
+
 function displaySkills(language) {
     const container = document.getElementById("skills-content");
+    if (!container) return;
 
     container.innerHTML = skillsData[language].map(category => `
-        <div class="skill-card">
+        <article class="skill-card">
             <h3>${category.title}</h3>
             <ul>
                 ${category.items.map(item => `<li>${item}</li>`).join("")}
             </ul>
-        </div>
+        </article>
     `).join("");
 }
 
@@ -915,36 +960,34 @@ function displaySkills(language) {
 function displayEducation(language) {
     const t = translations[language];
     const container = document.getElementById("education-content");
+    if (!container) return;
 
     container.innerHTML = `
-        <div class="education-card">
+        <article class="education-card">
+            <span class="education-date">2021 - 2027</span>
             <h3>${t.educationENSA}</h3>
-            <p class="education-date">2021 - 2027</p>
             <p>${t.educationENSADegree}</p>
             <p>${t.educationENSAOption}</p>
-        </div>
+        </article>
 
-        <div class="education-card">
+        <article class="education-card">
+            <span class="education-date">2022 - 2026</span>
             <h3>${t.educationENCG}</h3>
-            <p class="education-date">2022 - 2028</p>
             <p>${t.educationENCGDegree}</p>
             <p>${t.educationENCGLevel}</p>
-        </div>
+        </article>
     `;
 }
 
 
 // ==========================================
-// FILTRES DES PROJETS
+// LIBELLÉS DES FILTRES
 // ==========================================
 
-const projectCategories = ["all", "erp", "data", "optimization", "industrial", "business"];
-
-function displayProjectFilters(language, activeFilter = "all") {
-    const container = document.getElementById("project-filters");
+function getFilterLabels(language) {
     const t = translations[language];
 
-    const labels = {
+    return {
         all: t.allProjects,
         erp: t.erp,
         data: t.data,
@@ -952,98 +995,251 @@ function displayProjectFilters(language, activeFilter = "all") {
         industrial: t.industrial,
         business: t.business
     };
+}
+
+
+// ==========================================
+// AFFICHAGE DES FILTRES
+// ==========================================
+
+function displayProjectFilters(language) {
+    const container = document.getElementById("project-filters");
+    if (!container) return;
+
+    const labels = getFilterLabels(language);
 
     container.innerHTML = projectCategories.map(category => `
         <button
-            class="project-filter ${activeFilter === category ? "active" : ""}"
+            class="project-filter ${activeProjectFilter === category ? "active" : ""}"
             data-filter="${category}"
-            type="button">
+            type="button"
+            aria-pressed="${activeProjectFilter === category}">
             ${labels[category]}
         </button>
     `).join("");
 
     container.querySelectorAll(".project-filter").forEach(button => {
         button.addEventListener("click", () => {
-            displayProjectFilters(language, button.dataset.filter);
-            displayProjects(language, button.dataset.filter);
+            activeProjectFilter = button.dataset.filter;
+            displayProjectFilters(currentLanguage);
+            displayFeaturedProjects(currentLanguage);
+            displayProjects(currentLanguage);
         });
     });
 }
 
 
 // ==========================================
-// AFFICHAGE DES CARTES PROJETS
+// CARTE D'UN PROJET PRINCIPAL
 // ==========================================
 
-function displayProjects(language, filter = "all") {
-    const container = document.getElementById("projects-content");
+function createFeaturedProjectCard(project, language) {
     const t = translations[language];
+    const images = getProjectImages(project);
+    const image = images[0];
 
-    const filteredProjects = projectsData.filter(project =>
-        filter === "all" || project.category.includes(filter)
+    const title = project.title[language];
+    const description = project.description[language];
+    const technologies = project.technologies || [];
+
+    return `
+        <article class="featured-project-card">
+
+            <div class="featured-project-visual">
+                ${image ? `
+                    <img
+                        src="${image}"
+                        alt="${title}"
+                        loading="lazy">
+                ` : `
+                    <div class="project-placeholder">
+                        <span>ACADEMIC PROJECT</span>
+                        <strong>${project.id.toUpperCase()}</strong>
+                    </div>
+                `}
+
+                <span class="featured-number">
+                    ${String(projectsData.filter(p => p.main).indexOf(project) + 1).padStart(2, "0")}
+                </span>
+            </div>
+
+            <div class="featured-project-content">
+
+                <span class="project-label">
+                    ${language === "fr" ? "PROJET PRINCIPAL" : "FEATURED PROJECT"}
+                </span>
+
+                <h3>${title}</h3>
+
+                <p class="project-description">${description}</p>
+
+                <div class="project-tags">
+                    ${technologies.map(tech => `
+                        <span>${tech}</span>
+                    `).join("")}
+                </div>
+
+                <div class="featured-project-footer">
+                    <span class="project-domain">
+                        ${getFilterLabels(language)[project.category[0]] || ""}
+                    </span>
+
+                    <button
+                        class="project-details-button"
+                        type="button"
+                        data-project="${project.id}">
+                        ${t.viewDetails}
+                        <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+            </div>
+        </article>
+    `;
+}
+
+
+// ==========================================
+// AFFICHAGE DES PROJETS PRINCIPAUX
+// ==========================================
+
+function displayFeaturedProjects(language) {
+    const container = document.getElementById("featured-projects-content");
+    if (!container) return;
+
+    const featuredProjects = projectsData.filter(project =>
+        project.main &&
+        (
+            activeProjectFilter === "all" ||
+            project.category.includes(activeProjectFilter)
+        )
     );
 
+    if (featuredProjects.length === 0) {
+        container.innerHTML = `
+            <p class="no-projects">
+                ${language === "fr"
+                    ? "Aucun projet principal dans cette catégorie."
+                    : "No featured projects in this category."}
+            </p>
+        `;
+        return;
+    }
+
     container.innerHTML = `
-        <div class="projects-grid">
-            ${filteredProjects.map(project => {
-                const title = project.title[language];
-                const description = project.description[language];
-                const technologies = project.technologies || [];
-                const image = project.image || "";
-
-                return `
-                    <article class="project-card ${project.main ? "main-project" : "secondary-project"}">
-
-                        ${image ? `
-                            <img class="project-image"
-                                 src="${image}"
-                                 alt="${title}"
-                                 loading="lazy">
-                        ` : `
-                            <div class="project-image-placeholder">
-                                <span>${project.main ? "PROJECT" : "ACADEMIC WORK"}</span>
-                            </div>
-                        `}
-
-                        <div class="project-card-content">
-
-                            <span class="project-type">
-                                ${project.main ? t.mainProject : t.secondaryProject}
-                            </span>
-
-                            <h3>${title}</h3>
-
-                            <p>${description}</p>
-
-                            <div class="project-tags">
-                                ${technologies.map(tech => `<span>${tech}</span>`).join("")}
-                            </div>
-
-                            ${project.main ? `
-                                <button class="project-details-button"
-                                        type="button"
-                                        data-project="${project.id}">
-                                    ${t.viewDetails}
-                                </button>
-                            ` : `
-                                <div class="project-result">
-                                    <strong>${t.results}</strong>
-                                    <p>${project.result[language]}</p>
-                                </div>
-                            `}
-
-                        </div>
-                    </article>
-                `;
-            }).join("")}
+        <div class="featured-projects-grid">
+            ${featuredProjects.map(project =>
+                createFeaturedProjectCard(project, language)
+            ).join("")}
         </div>
     `;
 
-    // Événements des boutons de détails
+    attachProjectDetailEvents(container, language);
+}
+
+
+// ==========================================
+// CARTE D'UN PROJET COMPLÉMENTAIRE
+// ==========================================
+
+function createSecondaryProjectCard(project, language) {
+    const t = translations[language];
+    const technologies = project.technologies || [];
+    const images = getProjectImages(project);
+    const image = images[0];
+
+    return `
+        <article class="secondary-project-card">
+
+            ${image ? `
+                <div class="secondary-project-image">
+                    <img
+                        src="${image}"
+                        alt="${project.title[language]}"
+                        loading="lazy">
+                </div>
+            ` : ""}
+
+            <div class="secondary-project-content">
+
+                <span class="secondary-project-label">
+                    ${language === "fr" ? "PROJET COMPLÉMENTAIRE" : "ADDITIONAL PROJECT"}
+                </span>
+
+                <h3>${project.title[language]}</h3>
+
+                <p>${project.description[language]}</p>
+
+                ${project.result ? `
+                    <div class="secondary-project-result">
+                        <strong>${t.results}</strong>
+                        <p>${project.result[language]}</p>
+                    </div>
+                ` : ""}
+
+                <div class="project-tags">
+                    ${technologies.map(tech => `
+                        <span>${tech}</span>
+                    `).join("")}
+                </div>
+
+            </div>
+        </article>
+    `;
+}
+
+
+// ==========================================
+// AFFICHAGE DES PROJETS COMPLÉMENTAIRES
+// ==========================================
+
+function displayProjects(language) {
+    const container = document.getElementById("projects-content");
+    if (!container) return;
+
+    const secondaryProjects = projectsData.filter(project =>
+        !project.main &&
+        (
+            activeProjectFilter === "all" ||
+            project.category.includes(activeProjectFilter)
+        )
+    );
+
+    if (secondaryProjects.length === 0) {
+        container.innerHTML = `
+            <p class="no-projects">
+                ${language === "fr"
+                    ? "Aucun projet complémentaire dans cette catégorie."
+                    : "No additional projects in this category."}
+            </p>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="secondary-projects-grid">
+            ${secondaryProjects.map(project =>
+                createSecondaryProjectCard(project, language)
+            ).join("")}
+        </div>
+    `;
+}
+
+
+// ==========================================
+// ÉVÉNEMENTS DES FICHES DÉTAILLÉES
+// ==========================================
+
+function attachProjectDetailEvents(container, language) {
     container.querySelectorAll(".project-details-button").forEach(button => {
         button.addEventListener("click", () => {
-            const project = projectsData.find(item => item.id === button.dataset.project);
-            if (project) openProjectDetails(project, language);
+            const project = projectsData.find(
+                item => item.id === button.dataset.project
+            );
+
+            if (project) {
+                openProjectDetails(project, language);
+            }
         });
     });
 }
@@ -1059,18 +1255,36 @@ function openProjectDetails(project, language) {
     const oldModal = document.getElementById("project-modal");
     if (oldModal) oldModal.remove();
 
+    const images = getProjectImages(project);
+    const github = getProjectGithub(project);
+
     const resources = [];
 
-    if (project.github) {
-        resources.push(`<a href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub - Code source</a>`);
+    if (github) {
+        resources.push(`
+            <a href="${github}" target="_blank" rel="noopener noreferrer">
+                GitHub - ${language === "fr" ? "Code source" : "Source code"}
+                <span aria-hidden="true">↗</span>
+            </a>
+        `);
     }
 
     if (project.report) {
-        resources.push(`<a href="${project.report}" target="_blank" rel="noopener noreferrer">PDF - ${language === "fr" ? "Rapport" : "Report"}</a>`);
+        resources.push(`
+            <a href="${project.report}" target="_blank" rel="noopener noreferrer">
+                PDF - ${language === "fr" ? "Rapport" : "Report"}
+                <span aria-hidden="true">↗</span>
+            </a>
+        `);
     }
 
     if (project.video) {
-        resources.push(`<a href="${project.video}" target="_blank" rel="noopener noreferrer">${language === "fr" ? "Voir la démonstration" : "Watch demonstration"}</a>`);
+        resources.push(`
+            <a href="${project.video}" target="_blank" rel="noopener noreferrer">
+                ${language === "fr" ? "Voir la démonstration" : "Watch demonstration"}
+                <span aria-hidden="true">↗</span>
+            </a>
+        `);
     }
 
     const modal = document.createElement("div");
@@ -1078,44 +1292,73 @@ function openProjectDetails(project, language) {
     modal.className = "project-modal";
 
     modal.innerHTML = `
-        <div class="project-modal-content">
+        <div class="project-modal-content" role="dialog" aria-modal="true">
 
-            <button class="modal-close" type="button" aria-label="Close">&times;</button>
+            <button class="modal-close" type="button"
+                    aria-label="${language === "fr" ? "Fermer" : "Close"}">
+                &times;
+            </button>
 
-            <span class="project-type">${t.mainProject}</span>
-
-            <h2>${project.title[language]}</h2>
-
-            ${project.image ? `
-                <img class="modal-project-image"
-                     src="${project.image}"
-                     alt="${project.title[language]}">
-            ` : ""}
-
-            <h3>${t.description}</h3>
-            <p>${project.description[language]}</p>
-
-            <h3>${t.objective}</h3>
-            <p>${project.objective[language]}</p>
-
-            <h3>${t.work}</h3>
-            <ul>
-                ${project.work[language].map(item => `<li>${item}</li>`).join("")}
-            </ul>
-
-            <h3>${t.results}</h3>
-            <p>${project.result[language]}</p>
-
-            <h3>${t.technologies}</h3>
-            <div class="project-tags">
-                ${project.technologies.map(tech => `<span>${tech}</span>`).join("")}
+            <div class="modal-header">
+                <span class="project-label">
+                    ${language === "fr" ? "PROJET PRINCIPAL" : "FEATURED PROJECT"}
+                </span>
+                <h2>${project.title[language]}</h2>
+                <p>${project.description[language]}</p>
             </div>
 
-            ${resources.length ? `
-                <div class="project-resources">
-                    <h3>${language === "fr" ? "Ressources du projet" : "Project resources"}</h3>
-                    ${resources.join("")}
+            ${images.length ? `
+                <div class="modal-project-gallery">
+                    ${images.map(image => `
+                        <img
+                            src="${image}"
+                            alt="${project.title[language]}"
+                            loading="lazy">
+                    `).join("")}
                 </div>
+            ` : ""}
+
+            ${project.objective ? `
+                <section class="modal-project-section">
+                    <h3>${t.objective}</h3>
+                    <p>${project.objective[language]}</p>
+                </section>
+            ` : ""}
+
+            ${project.work && project.work[language] ? `
+                <section class="modal-project-section">
+                    <h3>${t.work}</h3>
+                    <ul>
+                        ${project.work[language].map(item => `
+                            <li>${item}</li>
+                        `).join("")}
+                    </ul>
+                </section>
+            ` : ""}
+
+            ${project.result ? `
+                <section class="modal-project-section modal-result">
+                    <h3>${t.results}</h3>
+                    <p>${project.result[language]}</p>
+                </section>
+            ` : ""}
+
+            <section class="modal-project-section">
+                <h3>${t.technologies}</h3>
+                <div class="project-tags">
+                    ${(project.technologies || []).map(tech => `
+                        <span>${tech}</span>
+                    `).join("")}
+                </div>
+            </section>
+
+            ${resources.length ? `
+                <section class="modal-project-section">
+                    <h3>${language === "fr" ? "Ressources du projet" : "Project resources"}</h3>
+                    <div class="project-resources">
+                        ${resources.join("")}
+                    </div>
+                </section>
             ` : ""}
 
         </div>
@@ -1124,32 +1367,31 @@ function openProjectDetails(project, language) {
     document.body.appendChild(modal);
     document.body.classList.add("modal-open");
 
+    const closeButton = modal.querySelector(".modal-close");
+
     function closeModal() {
         modal.remove();
         document.body.classList.remove("modal-open");
+        document.removeEventListener("keydown", handleEscape);
     }
 
-    modal.querySelector(".modal-close").addEventListener("click", closeModal);
+    function handleEscape(event) {
+        if (event.key === "Escape") closeModal();
+    }
+
+    closeButton.addEventListener("click", closeModal);
 
     modal.addEventListener("click", event => {
         if (event.target === modal) closeModal();
     });
 
-    document.addEventListener("keydown", function escapeModal(event) {
-        if (event.key === "Escape") {
-            closeModal();
-            document.removeEventListener("keydown", escapeModal);
-        }
-    });
+    document.addEventListener("keydown", handleEscape);
 }
 
 
 // ==========================================
-// LANGUE ET INITIALISATION
+// CHANGEMENT DE LANGUE
 // ==========================================
-
-let currentLanguage = "fr";
-const languageButton = document.getElementById("language-toggle");
 
 function updateLanguage(language) {
     if (!translations[language]) return;
@@ -1166,16 +1408,27 @@ function updateLanguage(language) {
 
     displaySkills(language);
     displayEducation(language);
-    displayProjectFilters(language, "all");
-    displayProjects(language, "all");
+    displayProjectFilters(language);
+    displayFeaturedProjects(language);
+    displayProjects(language);
 
     document.documentElement.lang = language;
-    languageButton.textContent = language === "fr" ? "EN" : "FR";
+
+    if (languageButton) {
+        languageButton.textContent = language === "fr" ? "EN" : "FR";
+    }
 }
 
-languageButton.addEventListener("click", () => {
-    const newLanguage = currentLanguage === "fr" ? "en" : "fr";
-    updateLanguage(newLanguage);
-});
+
+// ==========================================
+// INITIALISATION
+// ==========================================
+
+if (languageButton) {
+    languageButton.addEventListener("click", () => {
+        const newLanguage = currentLanguage === "fr" ? "en" : "fr";
+        updateLanguage(newLanguage);
+    });
+}
 
 updateLanguage("fr");
