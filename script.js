@@ -1757,6 +1757,7 @@ function updateLanguage(language) {
     displayFeaturedProjects(language);
     displayProjects(language);
     displayExperiences(language);
+    displayCertifications(language);
     
     document.documentElement.lang = language;
 
@@ -1765,6 +1766,56 @@ function updateLanguage(language) {
     }
 }
 
+
+const certificationsData = [
+    {
+        id: "sap-activate",
+        title: "SAP Certified - Project Manager - SAP Activate",
+        titleEn: "SAP Certified - Project Manager - SAP Activate",
+        domain: "SAP Activate",
+        domainEn: "SAP Activate",
+        status: "En préparation",
+        statusEn: "In preparation"
+    },
+    {
+        id: "sap-business-processes",
+        title: "SAP Certified - Implementation Consultant - End-to-End Business Processes in SAP",
+        titleEn: "SAP Certified - Implementation Consultant - End-to-End Business Processes in SAP",
+        domain: "SAP S/4HANA - Processus métiers",
+        domainEn: "SAP S/4HANA - Business Processes",
+        status: "En préparation",
+        statusEn: "In preparation"
+    }
+];
+
+function displayCertifications(language = currentLanguage) {
+    const container = document.getElementById("certifications-content");
+
+    if (!container) return;
+
+    container.innerHTML = certificationsData.map(certification => `
+        <article class="certification-card">
+            <div class="certification-icon">
+                <span>SAP</span>
+            </div>
+
+            <div class="certification-info">
+                <span class="certification-domain">
+                    ${language === "fr" ? certification.domain : certification.domainEn}
+                </span>
+
+                <h3>
+                    ${language === "fr" ? certification.title : certification.titleEn}
+                </h3>
+
+                <span class="certification-status">
+                    <span class="status-dot"></span>
+                    ${language === "fr" ? certification.status : certification.statusEn}
+                </span>
+            </div>
+        </article>
+    `).join("");
+}
 
 // ==========================================
 // INITIALISATION
