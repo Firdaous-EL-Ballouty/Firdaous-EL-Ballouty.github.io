@@ -539,7 +539,7 @@ const projectsData = [
         },
         technologies: ["Python", "PyQt6", "YOLOv8", "LSTM", "MediaPipe", "OpenCV", "Isolation Forest", "SQLite", "Power BI"],
         image: "",
-        github: "",
+        github: "https://github.com/Firdaous-EL-Ballouty/SISA",
         report: "",
         video: ""
     },
