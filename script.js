@@ -444,7 +444,7 @@ const projectsData = [
             en: "Setup of a structured MES environment to formalize production data, organize manufacturing operations and prepare the launch of manufacturing orders."
         },
         technologies: ["Productys Manager", "MES", "TRS/OEE"],
-        image: "",
+        image: ["assets/images/mes/1.png","assets/images/mes/2.png","assets/images/mes/3.png","assets/images/mes/4.png","assets/images/mes/5.png","assets/images/mes/6.png","assets/images/mes/7.png","assets/images/mes/8.png","assets/images/mes/9.png"],
         github: "",
         report: "",
         video: ""
