@@ -538,7 +538,7 @@ const projectsData = [
             en: "Achieved 90.2% validation accuracy (157/174) and processing speed of 20 to 30 frames per second on CPU. Developed a prototype integrating attendance tracking, concentration rate calculation and fraud detection."
         },
         technologies: ["Python", "PyQt6", "YOLOv8", "LSTM", "MediaPipe", "OpenCV", "Isolation Forest", "SQLite", "Power BI"],
-        image: "",
+        image: ["assets/images/sisa/SISA.png","assets/images/sisa/Console 1.png","assets/images/sisa/Console 2.png","assets/images/sisa/choix sisa.png","assets/images/sisa/concentration-Alice.jpeg"],
         github: "https://github.com/Firdaous-EL-Ballouty/SISA",
         report: "",
         video: ""
