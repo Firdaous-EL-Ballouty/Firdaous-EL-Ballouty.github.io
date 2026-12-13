@@ -492,7 +492,7 @@ const projectsData = [
         },
         technologies: ["Python", "Pandas", "Scikit-learn", "Excel", "Power BI"],
         image: "",
-        github: "",
+        github: "https://github.com/Firdaous-EL-Ballouty/SAMP",
         report: "",
         video: ""
     },
