@@ -1316,7 +1316,7 @@ function displayEducation(language) {
         </article>
 
         <article class="education-card">
-            <span class="education-date">2022 - 2026</span>
+            <span class="education-date">2022 - 2028</span>
             <h3>${t.educationENCG}</h3>
             <p>${t.educationENCGDegree}</p>
             <p>${t.educationENCGLevel}</p>
