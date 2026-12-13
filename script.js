@@ -305,7 +305,7 @@ const projectsData = [
             en: "Design of an integrated ERP solution to centralize business activities, harmonize business processes and improve operational traceability."
         },
         technologies: ["Odoo 18 Community", "Modules OCA", "BPMN"],
-        image: "",
+        image: ["agro1.png","agro2.png","agro3.png","agro4.png","agro5.png","agro6.png","agro7.png","agro8.png"],
         github: "",
         report: "",
         video: ""
