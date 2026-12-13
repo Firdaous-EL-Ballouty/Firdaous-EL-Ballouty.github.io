@@ -889,6 +889,351 @@ const projectsData = [
     }
 ];
 
+// ==========================================
+// EXPÉRIENCES PROFESSIONNELLES
+// ==========================================
+
+const experiencesData = [
+    {
+        id: "smart-automation",
+        company: "Smart Automation Technologies",
+        location: {
+            fr: "Tanger, Maroc",
+            en: "Tangier, Morocco"
+        },
+        period: {
+            fr: "Juillet - Septembre 2026",
+            en: "July - September 2026"
+        },
+        position: {
+            fr: "Stagiaire en Recherche et Développement - Simulation et analyse",
+            en: "Research and Development Intern - Simulation and Analysis"
+        },
+        category: {
+            fr: "Recherche et Développement",
+            en: "Research and Development"
+        },
+        summary: {
+            fr: "Conception et développement d'un système de simulation et d'analyse de scénarios d'accidents automobiles.",
+            en: "Design and development of a system for simulating and analysing road accident scenarios."
+        },
+        missions: {
+            fr: [
+                "Développement d'un prototype en Python avec PyBullet pour simuler en 3D les trajectoires de véhicules, le freinage, les frottements et les collisions.",
+                "Modélisation de phénomènes physiques à partir de principes de cinématique, de dynamique et de conservation de la quantité de mouvement.",
+                "Développement d'un moteur de règles paramétrable pour estimer la contribution relative de différents facteurs.",
+                "Mise en place d'une analyse probabiliste Monte Carlo pour explorer l'incertitude des estimations.",
+                "Création de visualisations avec Matplotlib et d'une interface interactive d'exploration des scénarios avec Streamlit."
+            ],
+            en: [
+                "Development of a Python prototype using PyBullet to simulate vehicle trajectories, braking, friction and collisions in 3D.",
+                "Modelling of physical phenomena based on kinematics, dynamics and conservation of momentum.",
+                "Development of a configurable rule-based engine to estimate the relative contribution of different factors.",
+                "Implementation of Monte Carlo probabilistic analysis to explore estimation uncertainty.",
+                "Creation of visualisations with Matplotlib and an interactive scenario exploration interface with Streamlit."
+            ]
+        },
+        result: {
+            fr: "Réalisation d'un prototype fonctionnel permettant de simuler plusieurs configurations d'accidents, de comparer les conditions de circulation et d'explorer l'incertitude des estimations.",
+            en: "Delivery of a functional prototype capable of simulating different accident configurations, comparing traffic conditions and exploring estimation uncertainty."
+        },
+        technologies: [
+            "Python",
+            "PyBullet",
+            "Matplotlib",
+            "Streamlit",
+            "Monte Carlo",
+            "Simulation physique"
+        ]
+    },
+
+    {
+        id: "real-estate",
+        company: {
+            fr: "Entreprise immobilière",
+            en: "Real Estate Company"
+        },
+        location: {
+            fr: "Tanger, Maroc",
+            en: "Tangier, Morocco"
+        },
+        period: {
+            fr: "Été 2026",
+            en: "Summer 2026"
+        },
+        position: {
+            fr: "Stagiaire - Commercialisation et marketing immobilier",
+            en: "Intern - Real Estate Marketing and Sales"
+        },
+        category: {
+            fr: "Marketing et commercialisation",
+            en: "Marketing and Sales"
+        },
+        summary: {
+            fr: "Participation aux activités de commercialisation immobilière, de présentation des biens et de relation client.",
+            en: "Participation in real estate marketing activities, property presentation and customer relations."
+        },
+        missions: {
+            fr: [
+                "Participation aux activités liées à la commercialisation des biens immobiliers.",
+                "Contribution aux activités de présentation et de valorisation des offres immobilières.",
+                "Participation aux interactions avec les clients et à la découverte de leurs besoins.",
+                "Découverte des pratiques de communication commerciale et de suivi des prospects.",
+                "Observation des interactions entre les activités marketing et commerciales dans le processus de commercialisation."
+            ],
+            en: [
+                "Participation in activities related to the marketing and sale of real estate properties.",
+                "Contribution to property presentation and the promotion of real estate offers.",
+                "Participation in customer interactions and identification of customer needs.",
+                "Exposure to sales communication practices and prospect follow-up.",
+                "Understanding the interaction between marketing and sales activities throughout the commercialisation process."
+            ]
+        },
+        result: {
+            fr: "Développement d'une meilleure compréhension du processus de commercialisation immobilière et des interactions entre marketing, vente et relation client.",
+            en: "Gained a better understanding of the real estate marketing process and the interactions between marketing, sales and customer relations."
+        },
+        technologies: {
+            fr: [
+                "Commercialisation immobilière",
+                "Marketing",
+                "Relation client",
+                "Communication commerciale",
+                "Suivi des prospects"
+            ],
+            en: [
+                "Real Estate Marketing",
+                "Marketing",
+                "Customer Relations",
+                "Sales Communication",
+                "Prospect Follow-up"
+            ]
+        }
+    },
+
+    {
+        id: "lear",
+        company: "Lear Corporation",
+        location: {
+            fr: "Tanger, Maroc",
+            en: "Tangier, Morocco"
+        },
+        period: {
+            fr: "Août - Septembre 2025",
+            en: "August - September 2025"
+        },
+        position: {
+            fr: "Stagiaire d'observation - Département Engineering",
+            en: "Engineering Department Intern"
+        },
+        category: {
+            fr: "Automatisation et traitement des données",
+            en: "Automation and Data Processing"
+        },
+        summary: {
+            fr: "Automatisation du traitement et de l'analyse des données techniques à travers le développement d'un outil Python intégré à Excel.",
+            en: "Automation of technical data processing and analysis through the development of a Python tool integrated with Excel."
+        },
+        missions: {
+            fr: [
+                "Développement d'un outil Python intégré à Excel sous forme de macro pour convertir des fichiers UCS en Cutting Sheets structurées.",
+                "Extraction, nettoyage, transformation et validation des données techniques.",
+                "Automatisation de la comparaison entre les fichiers UCS, les Cutting Sheets et les références Part Numbers.",
+                "Mise en place de contrôles pour détecter les erreurs et les incohérences dans les données.",
+                "Génération automatique de fichiers Excel de résultats et de rapports synthétiques."
+            ],
+            en: [
+                "Development of a Python tool integrated with Excel as a macro to convert UCS files into structured Cutting Sheets.",
+                "Extraction, cleaning, transformation and validation of technical data.",
+                "Automation of comparisons between UCS files, Cutting Sheets and Part Number references.",
+                "Implementation of checks to detect data errors and inconsistencies.",
+                "Automatic generation of Excel result files and summary reports."
+            ]
+        },
+        result: {
+            fr: "Création d'un outil facilitant le contrôle, la vérification et l'exploitation des données techniques grâce à la génération automatique de fichiers de résultats et de rapports.",
+            en: "Development of a tool that facilitates the checking, verification and use of technical data through automatic generation of result files and reports."
+        },
+        technologies: [
+            "Python",
+            "Pandas",
+            "Excel",
+            "VBA",
+            "Data Processing",
+            "Reporting"
+        ]
+    }
+];
+
+
+// ==========================================
+// AFFICHAGE DES EXPÉRIENCES
+// ==========================================
+
+function displayExperiences(language = currentLanguage) {
+    const container = document.getElementById("experiences-content");
+
+    if (!container) return;
+
+    container.innerHTML = experiencesData.map((experience, index) => {
+        const company = typeof experience.company === "string"
+            ? experience.company
+            : experience.company[language];
+
+        const technologies = Array.isArray(experience.technologies)
+            ? experience.technologies
+            : experience.technologies[language];
+
+        return `
+            <article class="experience-card">
+                <div class="experience-card-top">
+                    <span class="experience-number">
+                        0${index + 1}
+                    </span>
+                    <span class="experience-period">
+                        ${experience.period[language]}
+                    </span>
+                </div>
+
+                <div class="experience-card-content">
+                    <span class="experience-category">
+                        ${experience.category[language]}
+                    </span>
+
+                    <h3>${company}</h3>
+
+                    <p class="experience-position">
+                        ${experience.position[language]}
+                    </p>
+
+                    <p class="experience-summary">
+                        ${experience.summary[language]}
+                    </p>
+
+                    <div class="experience-tags">
+                        ${technologies.slice(0, 4).map(tech => `
+                            <span>${tech}</span>
+                        `).join("")}
+                    </div>
+
+                    <button
+                        class="experience-details-btn"
+                        data-experience-id="${experience.id}"
+                        type="button">
+                        ${language === "fr" ? "Voir les détails" : "View details"}
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    container.querySelectorAll(".experience-details-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            openExperienceDetails(button.dataset.experienceId, language);
+        });
+    });
+}
+
+
+// ==========================================
+// FENÊTRE DÉTAILLÉE D'UNE EXPÉRIENCE
+// ==========================================
+
+function openExperienceDetails(experienceId, language = currentLanguage) {
+    const experience = experiencesData.find(item => item.id === experienceId);
+
+    if (!experience) return;
+
+    const company = typeof experience.company === "string"
+        ? experience.company
+        : experience.company[language];
+
+    const technologies = Array.isArray(experience.technologies)
+        ? experience.technologies
+        : experience.technologies[language];
+
+    const oldModal = document.getElementById("experience-modal");
+    if (oldModal) oldModal.remove();
+
+    const modal = document.createElement("div");
+    modal.id = "experience-modal";
+    modal.className = "experience-modal";
+
+    modal.innerHTML = `
+        <div class="experience-modal-content" role="dialog" aria-modal="true">
+
+            <button class="experience-modal-close" type="button"
+                aria-label="${language === "fr" ? "Fermer" : "Close"}">
+                &times;
+            </button>
+
+            <span class="experience-category">
+                ${experience.category[language]}
+            </span>
+
+            <h2>${company}</h2>
+
+            <p class="experience-modal-position">
+                ${experience.position[language]}
+            </p>
+
+            <div class="experience-modal-meta">
+                <span>📍 ${experience.location[language]}</span>
+                <span>▣ ${experience.period[language]}</span>
+            </div>
+
+            <div class="experience-detail-section">
+                <h3>${language === "fr" ? "Présentation" : "Overview"}</h3>
+                <p>${experience.summary[language]}</p>
+            </div>
+
+            <div class="experience-detail-section">
+                <h3>${language === "fr" ? "Missions et réalisations" : "Responsibilities and achievements"}</h3>
+                <ul>
+                    ${experience.missions[language].map(mission => `
+                        <li>${mission}</li>
+                    `).join("")}
+                </ul>
+            </div>
+
+            <div class="experience-detail-section experience-result">
+                <h3>${language === "fr" ? "Résultat et apport" : "Outcome and contribution"}</h3>
+                <p>${experience.result[language]}</p>
+            </div>
+
+            <div class="experience-detail-section">
+                <h3>${language === "fr" ? "Environnement et compétences" : "Tools and skills"}</h3>
+                <div class="experience-tags">
+                    ${technologies.map(tech => `<span>${tech}</span>`).join("")}
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    document.body.classList.add("modal-open");
+
+    const closeModal = () => {
+        modal.remove();
+        document.body.classList.remove("modal-open");
+        document.removeEventListener("keydown", handleEscape);
+    };
+
+    const handleEscape = (event) => {
+        if (event.key === "Escape") closeModal();
+    };
+
+    modal.querySelector(".experience-modal-close")
+        .addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", handleEscape);
+}
+
 
 // ==========================================
 // AFFICHAGE DES COMPÉTENCES
@@ -1411,7 +1756,8 @@ function updateLanguage(language) {
     displayProjectFilters(language);
     displayFeaturedProjects(language);
     displayProjects(language);
-
+    displayExperiences(language);
+    
     document.documentElement.lang = language;
 
     if (languageButton) {
