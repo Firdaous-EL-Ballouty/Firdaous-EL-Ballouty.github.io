@@ -306,7 +306,7 @@ const projectsData = [
         },
         technologies: ["Odoo 18 Community", "Modules OCA", "BPMN"],
         image: ["assets/images/odoo-erp/agro1.png","assets/images/odoo-erp/agro2.png","assets/images/odoo-erp/agro3.png","assets/images/odoo-erp/agro4.png","assets/images/odoo-erp/agro5.png","assets/images/odoo-erp/agro6.png","assets/images/odoo-erp/agro7.png","assets/images/odoo-erp/agro8.png"],
-        github: "",
+        github: "https://github.com/Firdaous-EL-Ballouty/agro",
         report: "",
         video: ""
     },
