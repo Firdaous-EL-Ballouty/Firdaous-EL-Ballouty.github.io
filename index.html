@@ -27,7 +27,7 @@
                 <a href="#contact" data-i18n="contact">Contact</a>
             </div>
 
-            <button id="language-toggle">EN</button>
+            <button id="language-toggle" type="button">EN</button>
         </nav>
     </header>
 
@@ -37,9 +37,11 @@
             <p data-i18n="welcome">PORTFOLIO PROFESSIONNEL & ACADÉMIQUE</p>
             <h1>Firdaous EL BALLOUTY</h1>
             <h2 data-i18n="subtitle">Génie Industriel | Systèmes d'Information & Consulting</h2>
+
             <p data-i18n="introduction">
                 Je m'intéresse à la transformation digitale, aux systèmes d'information et à l'analyse des données.
             </p>
+
             <a href="#projects" class="main-button" data-i18n="discover">
                 Découvrir mes projets
             </a>
@@ -57,11 +59,37 @@
 
         <!-- PROJETS -->
         <section id="projects">
+
             <h2 data-i18n="projectsTitle">Projets académiques</h2>
 
-            <div id="project-filters" class="project-filters"></div>
+            <!-- Présentation des projets principaux -->
+            <div class="featured-projects-section">
+                <div class="projects-section-heading">
+                    <h3 data-i18n="featuredTitle">Projets principaux</h3>
+                    <p data-i18n="featuredSubtitle">
+                        Une sélection de projets représentatifs de mes compétences.
+                    </p>
+                </div>
 
-            <div id="projects-content"></div>
+                <div id="featured-projects-content"></div>
+            </div>
+
+            <!-- Tous les projets et filtres -->
+            <div class="all-projects-section">
+
+                <div class="projects-section-heading">
+                    <h3 data-i18n="allProjectsTitle">Tous les projets</h3>
+                    <p data-i18n="allProjectsSubtitle">
+                        Découvrez l'ensemble de mes réalisations académiques.
+                    </p>
+                </div>
+
+                <div id="project-filters" class="project-filters"></div>
+
+                <div id="projects-content"></div>
+
+            </div>
+
         </section>
 
         <section id="experience">
@@ -102,7 +130,9 @@
     </main>
 
     <footer>
-        <p data-i18n="footer">© 2026 Firdaous EL BALLOUTY. Tous droits réservés.</p>
+        <p data-i18n="footer">
+            © 2026 Firdaous EL BALLOUTY. Tous droits réservés.
+        </p>
     </footer>
 
     <script src="script.js"></script>
