@@ -624,8 +624,13 @@ const projectsData = [
             en: "Development of a decision-support tool to compare strategy rankings and analyze their sensitivity to criteria weights."
         },
         technologies: ["Python", "Excel", "AHP", "TOPSIS", "PROMETHEE"],
-        image: "",
-        github: "",
+        image: ["assets/images/f1/garde.jpeg","assets/images/f1/f1-000.png","assets/images/f1/00_ahp_weights.png","assets/images/f1/01_promethee.png","assets/images/f1/01_promethee_i.png","assets/images/f1/01_topsis.png",
+                "assets/images/f1/01_wsm.png","assets/images/f1/02_montecarlo.png","assets/images/f1/02_sensitivity_w1.png","assets/images/f1/03_gaia.png","assets/images/f1/03_gaia_labeled.png",
+                "assets/images/f1/03_radar_bottom3.png","assets/images/f1/03_radar_focusS2.png","assets/images/f1/03_radar_panels_1.png","assets/images/f1/03_radar_panels_2.png","assets/images/f1/03_radar_panels_3.png",
+                "assets/images/f1/03_radar_top3.png","assets/images/f1/04_scenarios.png","assets/images/f1/05_heatmap.png","assets/images/f1/06_compensation_table.png","assets/images/f1/06_concept_map.png",
+                "assets/images/f1/06_divergence_4_6.png","assets/images/f1/07_uml_activite.png","assets/images/f1/07_uml_cas_utilisation.png","assets/images/f1/07_uml_composants.png","assets/images/f1/08_rank_frequency.png",
+                "assets/images/f1/08_rankings_side_by_side.png"],
+        github: "https://github.com/Firdaous-EL-Ballouty/F1",
         report: "",
         video: ""
     },
