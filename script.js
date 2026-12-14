@@ -352,8 +352,10 @@ const projectsData = [
             en: "Development of a functional chatbot facilitating access to ERP information and execution of routine operations."
         },
         technologies: ["Python", "Odoo 18 Community", "n8n", "MCP", "API LLM"],
-        image: "",
-        github: "https://github.com/Firdaous-EL-Ballouty/ia-odoo18",
+        image: ["assets/images/chatbot/affichage","assets/images/chatbot/creation","assets/images/chatbot/creation1","assets/images/chatbot/creation2",
+                "assets/images/chatbot/modification1","assets/images/chatbot/modification2","assets/images/chatbot/modification3","assets/images/chatbot/modification4",
+                "assets/images/chatbot/calcul1","assets/images/chatbot/calcul2","assets/images/chatbot/tdb1","assets/images/chatbot/tdb2","assets/images/chatbot/exportation"]",
+        github: "https://github.com/Firdaous-EL-Ballouty/ia-odoo18"],
         report: "",
         video: ""
     },
