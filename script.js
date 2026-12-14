@@ -355,7 +355,7 @@ const projectsData = [
         image: ["assets/images/chatbot/affichage.png","assets/images/chatbot/creation.png","assets/images/chatbot/creation1.png","assets/images/chatbot/creation2.png",
                 "assets/images/chatbot/modification1.png","assets/images/chatbot/modification2.png","assets/images/chatbot/modification3.png","assets/images/chatbot/modification4.png",
                 "assets/images/chatbot/calcul1.png","assets/images/chatbot/calcul2.png","assets/images/chatbot/tdb1.png","assets/images/chatbot/tdb2.png","assets/images/chatbot/exportation.png"],
-        github: "https://github.com/Firdaous-EL-Ballouty/ia-odoo18",
+        github: "hhttps://github.com/Firdaous-EL-Ballouty/ia-odoo18",
         report: "",
         video: ""
     },
@@ -402,7 +402,7 @@ const projectsData = [
         },
         technologies: ["SAP S/4HANA", "SAP Fiori", "SAP GUI", "BPMN", "IDoc"],
         image: "",
-        github: "https://github.com/Firdaous-EL-Ballouty/ia-odoo18",
+        github: "",
         report: "",
         video: ""
     },
