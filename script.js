@@ -583,8 +583,12 @@ const projectsData = [
             en: "Achieved a transported value of MAD 469,200 out of a potential MAD 514,200, representing 91.25%. The application enables comparison of approaches and preparation of loading plans."
         },
         technologies: ["Python", "PuLP", "CBC", "Streamlit"],
-        image: "",
-        github: "",
+        image: ["assets/images/mmkp/garde.jpeg","assets/images/mmkp/08_Figures_comparaison_methodes.png","assets/images/mmkp/08_Figures_strategies_ABC.png","assets/images/mmkp/08_Figures_comparaison_methodes.png",
+                "assets/images/mmkp/08_Figures_convergence_GA.png","assets/images/mmkp/08_Figures_heatmap_scenario3.png","assets/images/mmkp/08_Figures_pareto_produits.png",
+                "assets/images/mmkp/08_Figures_remplissage_camions.png","assets/images/mmkp/08_Figures_scatter_poids_valeur.png","assets/images/mmkp/08_Figures_scenario1_scalabilite.png",
+                "assets/images/mmkp/08_Figures_strategies_ABC.png"],
+
+        github: "https://github.com/Firdaous-EL-Ballouty/mmkp/tree/main",
         report: "",
         video: ""
     },
