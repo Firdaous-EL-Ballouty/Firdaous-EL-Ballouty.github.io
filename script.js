@@ -401,7 +401,7 @@ const projectsData = [
             en: "Modeling of business processes and production strategies, combined with practical exercises in SAP, strengthening understanding of operational flows and their integration into an ERP."
         },
         technologies: ["SAP S/4HANA", "SAP Fiori", "SAP GUI", "BPMN", "IDoc"],
-        image: "",
+        image: ["assets/images/sap/garde.jpeg","assets/images/sap/SD.png"],
         github: "",
         report: "",
         video: ""
