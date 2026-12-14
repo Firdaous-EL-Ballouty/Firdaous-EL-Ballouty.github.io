@@ -353,7 +353,7 @@ const projectsData = [
         },
         technologies: ["Python", "Odoo 18 Community", "n8n", "MCP", "API LLM"],
         image: "",
-        github: "",
+        github: "https://github.com/Firdaous-EL-Ballouty/ia-odoo18",
         report: "",
         video: ""
     },
