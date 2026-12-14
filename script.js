@@ -491,7 +491,7 @@ const projectsData = [
             en: "Achieved a concordance index of 0.685 and an MAE of 64 cycles."
         },
         technologies: ["Python", "Pandas", "Scikit-learn", "Excel", "Power BI"],
-        image: "",
+        image: ["assets/images/samp/samp1.png","assets/images/samp/samp2.png","assets/images/samp/samp3.png","assets/images/samp/samp4.png","assets/images/samp/samp5.png","assets/images/samp/samp6.png","assets/images/samp/samp7.png","assets/images/samp/samp8.png","assets/images/samp/samp9.png"],
         github: "https://github.com/Firdaous-EL-Ballouty/SAMP",
         report: "",
         video: ""
