@@ -955,7 +955,9 @@ const experiencesData = [
             "Streamlit",
             "Monte Carlo",
             "Simulation physique"
-        ]
+        ],
+        
+        github: "https://github.com/Firdaous-EL-Ballouty/SAMP",
     },
 
     {
