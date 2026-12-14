@@ -680,7 +680,7 @@ const projectsData = [
             en: "Development of a solution concept structured around functions, constraints, feasibility and value analysis."
         },
         technologies: ["Analyse fonctionnelle", "SWOT", "Benchmarking", "Ingénierie de la valeur"],
-        image: "",
+        image: "assets/images/nbta/garde.jpeg",
         github: "",
         report: "",
         video: ""
