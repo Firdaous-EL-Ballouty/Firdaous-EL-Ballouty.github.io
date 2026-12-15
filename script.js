@@ -956,7 +956,7 @@ const experiencesData = [
             "Monte Carlo",
             "Simulation physique"
         ],
-        github: "https://github.com/Firdaous-EL-Ballouty/SAMP",
+        github: "https://github.com/Firdaous-EL-Ballouty/analyse-accidents",
     },
 
     {
@@ -1082,6 +1082,7 @@ const experiencesData = [
 // AFFICHAGE DES EXPÉRIENCES
 // ==========================================
 
+
 function displayExperiences(language = currentLanguage) {
     const container = document.getElementById("experiences-content");
 
@@ -1123,25 +1124,17 @@ function displayExperiences(language = currentLanguage) {
                     </p>
 
                     <div class="experience-tags">
-                    ${technologies.slice(0, 4).map(tech => `
-                    <span>${tech}</span>
-                    `).join("")}
+                        ${technologies.slice(0, 4).map(tech => `
+                            <span>${tech}</span>
+                        `).join("")}
                     </div>
-                    ${experience.github ? `
-                    <a class="experience-github-link"
-                    href="${experience.github}"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    ${language === "fr" ? "Voir sur GitHub" : "View on GitHub"} ↗
-                    </a>
-                    ` : ""}
-                    
+
                     <button
-                    class="experience-details-btn"
-                    data-experience-id="${experience.id}"
-                    type="button">
-                    ${language === "fr" ? "Voir les détails" : "View details"}
-                    <span aria-hidden="true">→</span>
+                        class="experience-details-btn"
+                        data-experience-id="${experience.id}"
+                        type="button">
+                        ${language === "fr" ? "Voir les détails" : "View details"}
+                        <span aria-hidden="true">→</span>
                     </button>
                 </div>
             </article>
@@ -1159,6 +1152,7 @@ function displayExperiences(language = currentLanguage) {
 // ==========================================
 // FENÊTRE DÉTAILLÉE D'UNE EXPÉRIENCE
 // ==========================================
+
 
 function openExperienceDetails(experienceId, language = currentLanguage) {
     const experience = experiencesData.find(item => item.id === experienceId);
@@ -1228,6 +1222,18 @@ function openExperienceDetails(experienceId, language = currentLanguage) {
                     ${technologies.map(tech => `<span>${tech}</span>`).join("")}
                 </div>
             </div>
+
+            ${experience.github ? `
+                <div class="experience-detail-section experience-github-section">
+                    <a class="experience-github-link"
+                       href="${experience.github}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        ${language === "fr" ? "Voir le code sur GitHub" : "View source code on GitHub"} ↗
+                    </a>
+                </div>
+            ` : ""}
+
         </div>
     `;
 
