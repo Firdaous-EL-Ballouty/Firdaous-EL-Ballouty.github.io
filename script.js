@@ -1123,17 +1123,25 @@ function displayExperiences(language = currentLanguage) {
                     </p>
 
                     <div class="experience-tags">
-                        ${technologies.slice(0, 4).map(tech => `
-                            <span>${tech}</span>
-                        `).join("")}
+                    ${technologies.slice(0, 4).map(tech => `
+                    <span>${tech}</span>
+                    `).join("")}
                     </div>
-
+                    ${experience.github ? `
+                    <a class="experience-github-link"
+                    href="${experience.github}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ${language === "fr" ? "Voir sur GitHub" : "View on GitHub"} ↗
+                    </a>
+                    ` : ""}
+                    
                     <button
-                        class="experience-details-btn"
-                        data-experience-id="${experience.id}"
-                        type="button">
-                        ${language === "fr" ? "Voir les détails" : "View details"}
-                        <span aria-hidden="true">→</span>
+                    class="experience-details-btn"
+                    data-experience-id="${experience.id}"
+                    type="button">
+                    ${language === "fr" ? "Voir les détails" : "View details"}
+                    <span aria-hidden="true">→</span>
                     </button>
                 </div>
             </article>
