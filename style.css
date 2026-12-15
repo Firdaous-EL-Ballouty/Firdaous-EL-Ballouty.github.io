@@ -1922,3 +1922,21 @@ body.modal-open {
 .experience-github-link:hover {
     color: #B69A70;
 }
+
+.experience-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    color: #17365D;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #B69A70;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.experience-github-link:hover {
+    color: #B69A70;
+}
