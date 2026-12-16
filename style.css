@@ -1924,3 +1924,37 @@ body.modal-open {
 }
 
 
+
+/* ==========================================
+   BOUTONS DE LA PAGE D'ACCUEIL
+========================================== */
+
+.home-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    background-color: #17365D;
+    color: #FFFFFF;
+    border: 1px solid #17365D;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cv-button:hover {
+    background-color: #FFFFFF;
+    color: #17365D;
+    transform: translateY(-2px);
+}
