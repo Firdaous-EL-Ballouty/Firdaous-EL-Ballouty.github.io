@@ -1925,8 +1925,9 @@ body.modal-open {
 
 
 
+
 /* ==========================================
-   BOUTONS DE LA PAGE D'ACCUEIL
+   BOUTONS CV ET ACCUEIL
 ========================================== */
 
 .home-buttons {
@@ -1942,7 +1943,8 @@ body.modal-open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 13px 25px;
+    gap: 9px;
+    padding: 13px 22px;
     background-color: #17365D;
     color: #FFFFFF;
     border: 1px solid #17365D;
@@ -1953,8 +1955,20 @@ body.modal-open {
     transition: all 0.3s ease;
 }
 
+.cv-button span {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 3px;
+}
+
 .cv-button:hover {
     background-color: #FFFFFF;
     color: #17365D;
     transform: translateY(-2px);
+}
+
+.cv-button:hover span {
+    border-color: #17365D;
 }
