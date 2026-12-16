@@ -12,6 +12,10 @@ const translations = {
         experience: "Expériences",
         education: "Formation",
         certifications: "Certifications",
+        navEngagements: "Engagements",
+        engagementsEyebrow: "ENGAGEMENT ASSOCIATIF ET ÉVÉNEMENTIEL",
+        engagementsTitle: "Engagements et activités extrascolaires",
+        engagementsSubtitle: "Des expériences associatives, culturelles et événementielles.",
         contact: "Contact",
 
         welcome: "PORTFOLIO PROFESSIONNEL & ACADÉMIQUE",
@@ -64,6 +68,10 @@ const translations = {
         experience: "Experience",
         education: "Education",
         certifications: "Certifications",
+        navEngagements: "Activities",
+        engagementsEyebrow: "COMMUNITY & EVENT INVOLVEMENT",
+        engagementsTitle: "Community Involvement & Extracurricular Activities",
+        engagementsSubtitle: "Experiences in community involvement, culture and events.",
         contact: "Contact",
 
         welcome: "PROFESSIONAL & ACADEMIC PORTFOLIO",
@@ -1081,6 +1089,179 @@ const experiencesData = [
 ];
 
 
+
+
+// ==========================================
+// ENGAGEMENTS ET ACTIVITÉS EXTRASCOLAIRES
+// ==========================================
+
+const engagementsData = [
+    {
+        id: "digigirlz",
+        title: "DigiGirlz",
+        period: "2019 - 2021",
+        roles: {
+            fr: [
+                "2019 et 2020 : Mentorée",
+                "2021 : Mentore"
+            ],
+            en: [
+                "2019 and 2020: Mentee",
+                "2021: Mentor"
+            ]
+        },
+        description: {
+            fr: "Participation au programme DigiGirlz d'abord en tant que mentorée, puis en tant que mentore.",
+            en: "Participation in the DigiGirlz program, first as a mentee and later as a mentor."
+        },
+        tags: {
+            fr: ["Mentorat", "Accompagnement", "Transmission"],
+            en: ["Mentoring", "Guidance", "Knowledge sharing"]
+        }
+    },
+    {
+        id: "maskoden-2022",
+        title: "MASKODEN",
+        period: "2022",
+        roles: {
+            fr: ["Actrice"],
+            en: ["Actress"]
+        },
+        description: {
+            fr: "Participation en tant qu'actrice à l'édition 2022 de MASKODEN.",
+            en: "Participation as an actress in the 2022 edition of MASKODEN."
+        },
+        tags: {
+            fr: ["Expression artistique", "Interprétation"],
+            en: ["Performing arts", "Acting"]
+        }
+    },
+    {
+        id: "maskoden-2023",
+        title: "MASKODEN",
+        period: "2023",
+        roles: {
+            fr: ["Organisation logistique et rédaction"],
+            en: ["Logistics and writing team"]
+        },
+        description: {
+            fr: "Participation à l'équipe d'organisation de l'édition 2023, avec des responsabilités en logistique et en rédaction.",
+            en: "Participation in the organizing team of the 2023 edition, contributing to logistics and writing."
+        },
+        tags: {
+            fr: ["Organisation", "Logistique", "Rédaction"],
+            en: ["Event organization", "Logistics", "Writing"]
+        }
+    },
+    {
+        id: "itday",
+        title: "ITDAY",
+        period: "2023",
+        roles: {
+            fr: ["Organisation logistique"],
+            en: ["Logistics team"]
+        },
+        description: {
+            fr: "Participation à l'organisation logistique de l'événement ITDAY.",
+            en: "Participation in the logistics organization of ITDAY."
+        },
+        tags: {
+            fr: ["Organisation", "Logistique"],
+            en: ["Organization", "Logistics"]
+        }
+    },
+    {
+        id: "tangier-film-festival",
+        title: "Tangier Film Festival",
+        period: "2025",
+        roles: {
+            fr: ["Animation"],
+            en: ["Event hosting"]
+        },
+        description: {
+            fr: "Participation à l'animation de l'événement et aux échanges avec les participants.",
+            en: "Participation in event hosting and interaction with attendees."
+        },
+        tags: {
+            fr: ["Animation", "Communication", "Relationnel"],
+            en: ["Event hosting", "Communication", "Interpersonal skills"]
+        }
+    },
+    {
+        id: "northsec",
+        title: "Northsec",
+        period: "2026",
+        roles: {
+            fr: ["Animation"],
+            en: ["Event hosting"]
+        },
+        description: {
+            fr: "Participation à l'animation de l'événement et aux échanges avec les participants.",
+            en: "Participation in event hosting and interaction with attendees."
+        },
+        tags: {
+            fr: ["Animation", "Communication", "Relationnel"],
+            en: ["Event hosting", "Communication", "Interpersonal skills"]
+        }
+    },
+    {
+        id: "art-for-change",
+        title: "Art for Change - Erasmus",
+        period: "2026",
+        roles: {
+            fr: ["Membre de l'équipe marocaine"],
+            en: ["Member of the Moroccan team"]
+        },
+        description: {
+            fr: "Participation au sein de l'équipe marocaine dans le cadre d'une semaine artistique et interculturelle au Maroc, accueillant un groupe espagnol.",
+            en: "Participation as a member of the Moroccan team in a week-long artistic and intercultural program in Morocco, welcoming a group from Spain."
+        },
+        tags: {
+            fr: ["Échange interculturel", "Collaboration", "Art"],
+            en: ["Intercultural exchange", "Collaboration", "Art"]
+        }
+    }
+];
+
+
+
+function displayEngagements(language = currentLanguage) {
+    const container = document.getElementById("engagements-content");
+
+    if (!container) return;
+
+    container.innerHTML = engagementsData.map((item, index) => `
+        <article class="engagement-card">
+            <div class="engagement-card-top">
+                <span class="engagement-number">
+                    0${index + 1}
+                </span>
+                <span class="engagement-period">
+                    ${item.period}
+                </span>
+            </div>
+
+            <div class="engagement-card-content">
+                <h3>${item.title}</h3>
+
+                <p class="engagement-role">
+                    ${item.roles[language].join(" · ")}
+                </p>
+
+                <p class="engagement-description">
+                    ${item.description[language]}
+                </p>
+
+                <div class="engagement-tags">
+                    ${item.tags[language].map(tag => `
+                        <span>${tag}</span>
+                    `).join("")}
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
 // ==========================================
 // AFFICHAGE DES EXPÉRIENCES
 // ==========================================
@@ -1786,6 +1967,7 @@ function updateLanguage(language) {
     displayFeaturedProjects(language);
     displayProjects(language);
     displayExperiences(language);
+    displayEngagements(language);
     displayCertifications(language);
     
     document.documentElement.lang = language;
