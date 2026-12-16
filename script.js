@@ -1338,14 +1338,14 @@ function displayEducation(language) {
 
     container.innerHTML = `
         <article class="education-card">
-            <span class="education-date">2021 - 2027</span>
+            <span class="education-date">2022 - 2027</span>
             <h3>${t.educationENSA}</h3>
             <p>${t.educationENSADegree}</p>
             <p>${t.educationENSAOption}</p>
         </article>
 
         <article class="education-card">
-            <span class="education-date">2022 - 2028</span>
+            <span class="education-date">2023 - 2028</span>
             <h3>${t.educationENCG}</h3>
             <p>${t.educationENCGDegree}</p>
             <p>${t.educationENCGLevel}</p>
