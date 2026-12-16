@@ -18,6 +18,7 @@ const translations = {
         subtitle: "Génie Industriel | Systèmes d'Information & Consulting",
         introduction: "Je m'intéresse à la transformation digitale, aux systèmes d'information et à l'analyse des données.",
         discover: "Découvrir mes projets",
+        downloadCV: "Télécharger mon CV",
 
         aboutTitle: "À propos de moi",
         aboutText: "Étudiante en dernière année du cycle ingénieur en Génie Industriel et Logistique, option Systèmes d'Information et Consulting à l'ENSA Tanger. En parallèle, je poursuis un cursus de cinq ans en Commerce International à l'ENCG Tanger. Cette double formation me permet d'aborder les problématiques des organisations sous un angle à la fois technique et business. Je m'intéresse particulièrement aux systèmes d'information, aux solutions ERP, à la transformation digitale, à l'analyse des données et à l'optimisation des processus métier.",
@@ -69,6 +70,7 @@ const translations = {
         subtitle: "Industrial Engineering | Information Systems & Consulting",
         introduction: "I am interested in digital transformation, information systems and data analytics.",
         discover: "Explore my projects",
+        downloadCV: "Download my CV",
 
         aboutTitle: "About Me",
         aboutText: "I am a final-year Industrial Engineering and Logistics student, specializing in Information Systems and Consulting at ENSA Tangier. Alongside this, I am pursuing a five-year degree program in International Business at ENCG Tangier. This dual academic background allows me to approach organizational challenges from both technical and business perspectives. My main interests include information systems, ERP solutions, digital transformation, data analytics and business process optimization.",
