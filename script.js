@@ -1967,8 +1967,8 @@ function updateLanguage(language) {
     displayFeaturedProjects(language);
     displayProjects(language);
     displayExperiences(language);
-    displayEngagements(language);
     displayCertifications(language);
+    displayEngagements(language);
     
     document.documentElement.lang = language;
 
