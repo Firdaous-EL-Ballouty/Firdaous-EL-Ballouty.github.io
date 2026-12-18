@@ -1375,6 +1375,7 @@ const skillsData = [
             en: "Information Systems Consulting & Business Processes"
         },
         items: [
+            { label: { fr: "Bizagi Modeler", en: "Bizagi Modeler" }, icon: "BIZAGI" },
             { label: { fr: "Analyse des besoins", en: "Requirements Analysis" }, tag: true },
             { label: { fr: "Analyse fonctionnelle", en: "Functional Analysis" }, tag: true },
             { label: { fr: "Étude Fit-Gap", en: "Fit-Gap Analysis" }, tag: true },
