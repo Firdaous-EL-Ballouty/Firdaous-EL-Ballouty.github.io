@@ -1498,95 +1498,242 @@ function getProjectGithub(project) {
 // Les logos Devicon sont utilisés lorsqu'ils existent.
 // Les autres compétences utilisent des initiales ou des symboles.
 
-const skillVisuals = [
-    // 01. Conseil SI et processus métiers
-    [
-        { symbol: "⌕", type: "text" },
-        { symbol: "FIT", type: "text" },
-        { symbol: "BPMN", type: "text" },
-        { symbol: "↗", type: "text" },
-        { symbol: "P2P", type: "text" },
-        { symbol: "MTO", type: "text" }
-    ],
+// ==========================================
+// DONNÉES ET AFFICHAGE DES COMPÉTENCES
+// ==========================================
 
-    // 02. ERP et transformation digitale
-    [
-        { symbol: "ODOO", type: "text" },
-        { symbol: "OCA", type: "text" },
-        { symbol: "AI", type: "text" },
-        { symbol: "SAP", type: "text" },
-        { symbol: "⇄", type: "text" },
-        { symbol: "IDoc", type: "text" }
-    ],
-
-    // 03. Data Analytics, programmation et IA
-    [
-        { symbol: "devicon-python-plain colored", type: "devicon" },
-        { symbol: "devicon-pandas-plain colored", type: "devicon" },
-        { symbol: "BI", type: "text" },
-        { symbol: "ML", type: "text" },
-        { symbol: "CV", type: "text" },
-        { symbol: "AI", type: "text" }
-    ],
-
-    // 04. Génie industriel et amélioration continue
-    [
-        { symbol: "LEAN", type: "text" },
-        { symbol: "5S", type: "text" },
-        { symbol: "FMEA", type: "text" },
-        { symbol: "⚙", type: "text" },
-        { symbol: "∑", type: "text" }
-    ],
-
-    // 05. Gestion de projet et outils collaboratifs
-    [
-        { symbol: "▦", type: "text" },
-        { symbol: "AGILE", type: "text" },
-        { symbol: "JIRA", type: "text" },
-        { symbol: "MSP", type: "text" },
-        { symbol: "✓", type: "text" }
-    ],
-
-    // 06. Communication et présentation
-    [
-        { symbol: "◎", type: "text" },
-        { symbol: "✦", type: "text" },
-        { symbol: "☏", type: "text" },
-        { symbol: "◉", type: "text" },
-        { symbol: "PPT", type: "text" }
-    ]
+const skillsData = [
+    {
+        title: {
+            fr: "Conseil SI et processus métiers",
+            en: "Information Systems Consulting & Business Processes"
+        },
+        items: [
+            { label: { fr: "Analyse des besoins", en: "Requirements Analysis" }, tag: true },
+            { label: { fr: "Analyse fonctionnelle", en: "Functional Analysis" }, tag: true },
+            { label: { fr: "Étude Fit-Gap", en: "Fit-Gap Analysis" }, tag: true },
+            { label: { fr: "Modélisation BPMN", en: "BPMN Modeling" }, tag: true },
+            { label: { fr: "Optimisation des processus", en: "Process Optimization" }, tag: true },
+            { label: { fr: "P2P / O2C", en: "P2P / O2C" }, tag: true },
+            { label: { fr: "MTO / MTS", en: "MTO / MTS" }, tag: true },
+            { label: { fr: "Digitalisation", en: "Digitalization" }, tag: true }
+        ]
+    },
+    {
+        title: {
+            fr: "ERP et transformation digitale",
+            en: "ERP & Digital Transformation"
+        },
+        items: [
+            { label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" }, icon: "ODOO" },
+            { label: { fr: "Odoo 20", en: "Odoo 20" }, icon: "ODOO" },
+            { label: { fr: "Modules OCA", en: "OCA Modules" }, icon: "OCA" },
+            { label: { fr: "Développements spécifiques", en: "Custom Developments" }, icon: "DEV" },
+            { label: { fr: "Agents IA dans Odoo", en: "AI Agents in Odoo" }, icon: "AI" },
+            { label: { fr: "SAP S/4HANA", en: "SAP S/4HANA" }, icon: "SAP" },
+            { label: { fr: "SAP Fiori", en: "SAP Fiori" }, icon: "SAP" },
+            { label: { fr: "SAP GUI", en: "SAP GUI" }, icon: "SAP" },
+            { label: { fr: "Productys Manager", en: "Productys Manager" }, icon: "PM" },
+            { label: { fr: "MES", en: "MES" }, icon: "MES" },
+            { label: { fr: "Migration de données", en: "Data Migration" }, tag: true },
+            { label: { fr: "Reprise de données", en: "Data Takeover" }, tag: true },
+            { label: { fr: "Échanges IDoc", en: "IDoc Exchanges" }, tag: true }
+        ]
+    },
+    {
+        title: {
+            fr: "Data Analytics, BI et programmation",
+            en: "Data Analytics, BI & Programming"
+        },
+        items: [
+            { label: { fr: "Python", en: "Python" }, devicon: "devicon-python-plain colored" },
+            { label: { fr: "SQL", en: "SQL" }, devicon: "devicon-azuresqldatabase-plain colored" },
+            { label: { fr: "MySQL", en: "MySQL" }, devicon: "devicon-mysql-plain colored" },
+            { label: { fr: "SQLite", en: "SQLite" }, devicon: "devicon-sqlite-plain colored" },
+            { label: { fr: "C", en: "C" }, devicon: "devicon-c-plain colored" },
+            { label: { fr: "HTML", en: "HTML" }, devicon: "devicon-html5-plain colored" },
+            { label: { fr: "Pandas", en: "Pandas" }, devicon: "devicon-pandas-plain colored" },
+            { label: { fr: "NumPy", en: "NumPy" }, icon: "NP" },
+            { label: { fr: "Power BI", en: "Power BI" }, icon: "BI" },
+            { label: { fr: "Power Query", en: "Power Query" }, icon: "PQ" },
+            { label: { fr: "DAX", en: "DAX" }, icon: "DAX" },
+            { label: { fr: "Excel avancé", en: "Advanced Excel" }, icon: "XL" },
+            { label: { fr: "VBA", en: "VBA" }, icon: "VBA" },
+            { label: { fr: "SPSS", en: "SPSS" }, icon: "SPSS" },
+            { label: { fr: "Nettoyage et transformation des données", en: "Data Cleaning & Transformation" }, tag: true },
+            { label: { fr: "Statistiques et visualisation", en: "Statistics & Visualization" }, tag: true }
+        ]
+    },
+    {
+        title: {
+            fr: "Intelligence artificielle",
+            en: "Artificial Intelligence"
+        },
+        items: [
+            { label: { fr: "Machine Learning", en: "Machine Learning" }, icon: "ML" },
+            { label: { fr: "Deep Learning", en: "Deep Learning" }, icon: "DL" },
+            { label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" }, icon: "AI" },
+            { label: { fr: "Computer Vision", en: "Computer Vision" }, icon: "CV" },
+            { label: { fr: "YOLOv8", en: "YOLOv8" }, icon: "YOLO" },
+            { label: { fr: "LSTM", en: "LSTM" }, icon: "LSTM" },
+            { label: { fr: "Isolation Forest", en: "Isolation Forest" }, icon: "IF" },
+            { label: { fr: "MediaPipe", en: "MediaPipe" }, icon: "MP" },
+            { label: { fr: "OpenCV", en: "OpenCV" }, icon: "CV" },
+            { label: { fr: "PyTorch Geometric / GNN", en: "PyTorch Geometric / GNN" }, icon: "GNN" },
+            { label: { fr: "Analyse prédictive", en: "Predictive Analytics" }, tag: true },
+            { label: { fr: "Simulation probabiliste et Monte Carlo", en: "Probabilistic & Monte Carlo Simulation" }, tag: true }
+        ]
+    },
+    {
+        title: {
+            fr: "Génie industriel et amélioration continue",
+            en: "Industrial Engineering & Continuous Improvement"
+        },
+        items: [
+            { label: { fr: "Lean Management", en: "Lean Management" }, tag: true },
+            { label: { fr: "Six Sigma", en: "Six Sigma" }, tag: true },
+            { label: { fr: "5S", en: "5S" }, tag: true },
+            { label: { fr: "VSM", en: "VSM" }, tag: true },
+            { label: { fr: "Kaizen", en: "Kaizen" }, tag: true },
+            { label: { fr: "AMDEC", en: "FMEA" }, tag: true },
+            { label: { fr: "QRQC, 8D et A3", en: "QRQC, 8D & A3" }, tag: true },
+            { label: { fr: "DMAIC et SIPOC", en: "DMAIC & SIPOC" }, tag: true },
+            { label: { fr: "Gemba et MSA", en: "Gemba & MSA" }, tag: true },
+            { label: { fr: "Cp / Cpk et DPMO", en: "Cp / Cpk & DPMO" }, tag: true },
+            { label: { fr: "GMAO", en: "CMMS" }, icon: "GMAO" },
+            { label: { fr: "TIA Portal", en: "TIA Portal" }, icon: "TIA" },
+            { label: { fr: "LabVIEW", en: "LabVIEW" }, icon: "LV" },
+            { label: { fr: "Arduino", en: "Arduino" }, devicon: "devicon-arduino-plain colored" }
+        ]
+    },
+    {
+        title: {
+            fr: "Optimisation, simulation et outils techniques",
+            en: "Optimization, Simulation & Technical Tools"
+        },
+        items: [
+            { label: { fr: "Programmation linéaire en nombres entiers", en: "Integer Linear Programming" }, tag: true },
+            { label: { fr: "Algorithmes génétiques", en: "Genetic Algorithms" }, tag: true },
+            { label: { fr: "Méthodes gloutonnes et programmation dynamique", en: "Greedy Algorithms & Dynamic Programming" }, tag: true },
+            { label: { fr: "AHP, TOPSIS et PROMETHEE", en: "AHP, TOPSIS & PROMETHEE" }, tag: true },
+            { label: { fr: "Arena", en: "Arena" }, icon: "ARENA" },
+            { label: { fr: "PyBullet", en: "PyBullet" }, icon: "PB" },
+            { label: { fr: "MATLAB", en: "MATLAB" }, icon: "MAT" },
+            { label: { fr: "Mathematica", en: "Mathematica" }, icon: "WM" },
+            { label: { fr: "CATIA V5", en: "CATIA V5" }, icon: "CATIA" },
+            { label: { fr: "FreeCAD", en: "FreeCAD" }, icon: "FC" },
+            { label: { fr: "Impact10", en: "Impact10" }, icon: "I10" },
+            { label: { fr: "Matplotlib", en: "Matplotlib" }, icon: "MPL" },
+            { label: { fr: "Streamlit", en: "Streamlit" }, icon: "ST" },
+            { label: { fr: "PyQt6", en: "PyQt6" }, icon: "QT" },
+            { label: { fr: "Tkinter", en: "Tkinter" }, icon: "TK" }
+        ]
+    },
+    {
+        title: {
+            fr: "Gestion de projet et outils collaboratifs",
+            en: "Project Management & Collaboration Tools"
+        },
+        items: [
+            { label: { fr: "Scrum", en: "Scrum" }, tag: true },
+            { label: { fr: "Méthodes agiles", en: "Agile Methods" }, tag: true },
+            { label: { fr: "User Stories", en: "User Stories" }, tag: true },
+            { label: { fr: "Critères d'acceptation", en: "Acceptance Criteria" }, tag: true },
+            { label: { fr: "Planning Poker", en: "Planning Poker" }, tag: true },
+            { label: { fr: "Sprint Planning", en: "Sprint Planning" }, tag: true },
+            { label: { fr: "Burndown Chart", en: "Burndown Chart" }, tag: true },
+            { label: { fr: "Jira", en: "Jira" }, icon: "JIRA" },
+            { label: { fr: "Microsoft Project", en: "Microsoft Project" }, icon: "MSP" },
+            { label: { fr: "PowerPoint", en: "PowerPoint" }, icon: "PPT" },
+            { label: { fr: "Word", en: "Word" }, icon: "DOC" },
+            { label: { fr: "Access", en: "Access" }, icon: "ACC" },
+            { label: { fr: "Canva", en: "Canva" }, icon: "CANVA" }
+        ]
+    },
+    {
+        title: {
+            fr: "Communication, business et management",
+            en: "Communication, Business & Management"
+        },
+        items: [
+            { label: { fr: "Communication professionnelle", en: "Professional Communication" }, tag: true },
+            { label: { fr: "Prise de parole en public", en: "Public Speaking" }, tag: true },
+            { label: { fr: "Animation et présentation", en: "Event Hosting & Presentation" }, tag: true },
+            { label: { fr: "Coordination", en: "Coordination" }, tag: true },
+            { label: { fr: "Commerce international", en: "International Business" }, tag: true },
+            { label: { fr: "Marketing", en: "Marketing" }, tag: true },
+            { label: { fr: "Négociation commerciale", en: "Business Negotiation" }, tag: true },
+            { label: { fr: "Analyse de marché", en: "Market Analysis" }, tag: true },
+            { label: { fr: "Comptabilité générale", en: "Financial Accounting" }, tag: true },
+            { label: { fr: "Notions de finance", en: "Finance Fundamentals" }, tag: true },
+            { label: { fr: "Management", en: "Management" }, tag: true }
+        ]
+    }
 ];
 
 function displaySkills(language) {
     const container = document.getElementById("skills-content");
     if (!container) return;
 
-    container.innerHTML = skillsData[language].map((category, categoryIndex) => `
-        <article class="skill-card">
-            <h3>${category.title}</h3>
+    container.innerHTML = skillsData.map((category, categoryIndex) => `
+        <article class="skill-category">
+            <h3 class="skill-category-title">${category.title[language]}</h3>
 
-            <div class="skill-items-grid">
-                ${category.items.map((item, itemIndex) => {
-                    const visual = skillVisuals[categoryIndex][itemIndex];
+            <div class="skill-carousel">
+                <button
+                    class="skill-arrow skill-arrow-left"
+                    type="button"
+                    aria-label="${language === "fr" ? "Défiler vers la gauche" : "Scroll left"}"
+                    data-direction="-1">
+                    &#8592;
+                </button>
 
-                    return `
-                        <div class="skill-item">
-                            <div class="skill-icon">
-                                ${
-                                    visual.type === "devicon"
-                                        ? `<i class="${visual.symbol}" aria-hidden="true"></i>`
-                                        : `<span aria-hidden="true">${visual.symbol}</span>`
-                                }
+                <div class="skill-items-track" id="skill-track-${categoryIndex}">
+                    ${category.items.map(item => {
+                        const label = item.label[language];
+
+                        if (item.tag) {
+                            return `
+                                <span class="skill-method-tag">${label}</span>
+                            `;
+                        }
+
+                        const visual = item.devicon
+                            ? `<i class="${item.devicon}" aria-hidden="true"></i>`
+                            : `<span class="skill-icon-text" aria-hidden="true">${item.icon}</span>`;
+
+                        return `
+                            <div class="skill-item">
+                                <div class="skill-icon">${visual}</div>
+                                <span class="skill-label">${label}</span>
                             </div>
-                            <span class="skill-label">${item}</span>
-                        </div>
-                    `;
-                }).join("")}
+                        `;
+                    }).join("")}
+                </div>
+
+                <button
+                    class="skill-arrow skill-arrow-right"
+                    type="button"
+                    aria-label="${language === "fr" ? "Défiler vers la droite" : "Scroll right"}"
+                    data-direction="1">
+                    &#8594;
+                </button>
             </div>
         </article>
     `).join("");
-}
 
+    container.querySelectorAll(".skill-arrow").forEach(button => {
+        button.addEventListener("click", () => {
+            const track = button.parentElement.querySelector(".skill-items-track");
+            const direction = Number(button.dataset.direction);
+
+            track.scrollBy({
+                left: direction * 300,
+                behavior: "smooth"
+            });
+        });
+    });
+}
 
 
 // ==========================================
