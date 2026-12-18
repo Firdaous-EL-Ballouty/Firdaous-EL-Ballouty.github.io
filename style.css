@@ -2113,6 +2113,27 @@ body.modal-open {
         padding: 22px;
     }
 
+   
+/* Centrage réel de la navigation sur grand écran */
+
+@media (min-width: 1201px) {
+    nav {
+        max-width: none;
+        width: 100%;
+        position: relative;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-wrap: nowrap;
+    }
+}
+
+
     .engagement-card-content h3 {
         font-size: 18px;
     }
