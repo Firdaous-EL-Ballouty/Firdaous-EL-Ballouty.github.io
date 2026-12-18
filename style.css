@@ -2906,3 +2906,18 @@ body.custom-cursor-enabled button {
     font-size: 30px;
     color: var(--navy);
 }
+
+/* Suppression du grand fond blanc de la section Compétences */
+
+#skills,
+#skills-content {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Fond transparent des catégories */
+.skill-category {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
