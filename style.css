@@ -2640,3 +2640,50 @@ body.custom-cursor-enabled button {
         scroll-behavior: auto;
     }
 }
+
+
+/* Cartes logiciels : logo au-dessus du nom */
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    flex: 0 0 125px;
+    min-height: 115px;
+}
+
+.skill-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.skill-icon i {
+    font-size: 38px;
+}
+
+.skill-icon-text {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.skill-label {
+    display: block;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Flèches simples */
+.skill-arrow {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
