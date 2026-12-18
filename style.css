@@ -2277,3 +2277,89 @@ body.custom-cursor-enabled button {
         display: none !important;
     }
 }
+
+
+/* ==========================================
+   COMPÉTENCES - AFFICHAGE EN TUILES
+========================================== */
+
+.skill-items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.skill-item {
+    min-width: 0;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 14px 9px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 20px rgba(23, 43, 77, 0.09);
+}
+
+.skill-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(23, 54, 93, 0.06);
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.skill-icon i {
+    font-size: 30px;
+}
+
+.skill-label {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+/* Adaptation tablette */
+@media (max-width: 900px) {
+    .skill-items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Adaptation mobile */
+@media (max-width: 480px) {
+    .skill-items-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .skill-item {
+        min-height: 105px;
+        padding: 12px 7px;
+    }
+
+    .skill-label {
+        font-size: 11px;
+    }
+}
