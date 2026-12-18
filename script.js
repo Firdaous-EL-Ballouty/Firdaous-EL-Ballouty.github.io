@@ -1464,7 +1464,7 @@ const skillsData = [
 { label: { fr: "SPSS", en: "SPSS" },
   logo: "https://icon2.cleanpng.com/20180523/ets/avqc736zy.webp", logoBg: "#E8EEF7" },
             { label: { fr: "Nettoyage et transformation des données", en: "Data Cleaning & Transformation" }, tag: true },
-            { label: { fr: "Statistiques et visualisation", en: "Statistics & Visualization" }, tag: true }
+            { label: { fr: "Statistiques et visualisation", en: "Statistics & Visualization" }, tag: true },
             { label: { fr: "DAX", en: "DAX" },tag : true },
         ]
     },
