@@ -2909,13 +2909,15 @@ body.custom-cursor-enabled button {
 
 /* Suppression du grand fond blanc de la section Compétences */
 
+/* Fond général de la section Compétences */
 #skills,
 #skills-content {
-    background: transparent !important;
+    background: #F5F1E8 !important;
     box-shadow: none !important;
+    border-radius: 20px;
 }
 
-/* Fond transparent des catégories */
+/* Catégories de compétences */
 .skill-category {
     background: transparent !important;
     box-shadow: none !important;
