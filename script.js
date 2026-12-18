@@ -1493,19 +1493,100 @@ function getProjectGithub(project) {
 // AFFICHAGE DES COMPÉTENCES
 // ==========================================
 
+
+// Visuels associés aux compétences :
+// Les logos Devicon sont utilisés lorsqu'ils existent.
+// Les autres compétences utilisent des initiales ou des symboles.
+
+const skillVisuals = [
+    // 01. Conseil SI et processus métiers
+    [
+        { symbol: "⌕", type: "text" },
+        { symbol: "FIT", type: "text" },
+        { symbol: "BPMN", type: "text" },
+        { symbol: "↗", type: "text" },
+        { symbol: "P2P", type: "text" },
+        { symbol: "MTO", type: "text" }
+    ],
+
+    // 02. ERP et transformation digitale
+    [
+        { symbol: "ODOO", type: "text" },
+        { symbol: "OCA", type: "text" },
+        { symbol: "AI", type: "text" },
+        { symbol: "SAP", type: "text" },
+        { symbol: "⇄", type: "text" },
+        { symbol: "IDoc", type: "text" }
+    ],
+
+    // 03. Data Analytics, programmation et IA
+    [
+        { symbol: "devicon-python-plain colored", type: "devicon" },
+        { symbol: "devicon-pandas-plain colored", type: "devicon" },
+        { symbol: "BI", type: "text" },
+        { symbol: "ML", type: "text" },
+        { symbol: "CV", type: "text" },
+        { symbol: "AI", type: "text" }
+    ],
+
+    // 04. Génie industriel et amélioration continue
+    [
+        { symbol: "LEAN", type: "text" },
+        { symbol: "5S", type: "text" },
+        { symbol: "FMEA", type: "text" },
+        { symbol: "⚙", type: "text" },
+        { symbol: "∑", type: "text" }
+    ],
+
+    // 05. Gestion de projet et outils collaboratifs
+    [
+        { symbol: "▦", type: "text" },
+        { symbol: "AGILE", type: "text" },
+        { symbol: "JIRA", type: "text" },
+        { symbol: "MSP", type: "text" },
+        { symbol: "✓", type: "text" }
+    ],
+
+    // 06. Communication et présentation
+    [
+        { symbol: "◎", type: "text" },
+        { symbol: "✦", type: "text" },
+        { symbol: "☏", type: "text" },
+        { symbol: "◉", type: "text" },
+        { symbol: "PPT", type: "text" }
+    ]
+];
+
 function displaySkills(language) {
     const container = document.getElementById("skills-content");
     if (!container) return;
 
-    container.innerHTML = skillsData[language].map(category => `
+    container.innerHTML = skillsData[language].map((category, categoryIndex) => `
         <article class="skill-card">
             <h3>${category.title}</h3>
-            <ul>
-                ${category.items.map(item => `<li>${item}</li>`).join("")}
-            </ul>
+
+            <div class="skill-items-grid">
+                ${category.items.map((item, itemIndex) => {
+                    const visual = skillVisuals[categoryIndex][itemIndex];
+
+                    return `
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                ${
+                                    visual.type === "devicon"
+                                        ? `<i class="${visual.symbol}" aria-hidden="true"></i>`
+                                        : `<span aria-hidden="true">${visual.symbol}</span>`
+                                }
+                            </div>
+                            <span class="skill-label">${item}</span>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
         </article>
     `).join("");
 }
+
 
 
 // ==========================================
