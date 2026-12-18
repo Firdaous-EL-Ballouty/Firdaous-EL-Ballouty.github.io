@@ -1397,13 +1397,13 @@ const skillsData = [
         },
         items: [
             {label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
-             logo: "https://zonalogo.com/assets/odoo-logo-png-svg.webp",
+             logo: "https://cdn.simpleicons.org/odoo",
              logoBg: "#FCE8E4"},
             { label: { fr: "Odoo 20", en: "Odoo 20" },
              logo: "https://cdn.simpleicons.org/odoo",
              logoBg: "#FCE8E4"},
             { label: { fr: "Modules OCA", en: "OCA Modules" },
-             logo: "https://zonalogo.com/assets/odoo-logo-png-svg.webp",
+             logo: "https://cdn.simpleicons.org/odoo",
              logoBg: "#FCE8E4"},
             { label: { fr: "SAP S/4HANA", en: "SAP S/4HANA" },
              logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL1Dj1rzp47HHr0mFEe-m9nZfge9mcdmKJpXS1RR-2Fw&s=10", logoBg: "#E2F0FA" },
@@ -1430,31 +1430,17 @@ const skillsData = [
         },
         items: [
             {label: { fr: "Python", en: "Python" },
-             logo: "https://cdn.simpleicons.org/python",
+             logo: "https://similarpng.com/_next/image/?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2021%2F12%2FPython-programming-logo-on-transparent-background-PNG.png&w=3840&q=75",
              logoBg: "#E8F1FA"},
             { label: { fr: "SQL", en: "SQL" }, devicon: "devicon-azuresqldatabase-plain colored" },
-            { label: { fr: "MySQL", en: "MySQL" }, devicon: "devicon-mysql-plain colored" },
-            { label: { fr: "SQLite", en: "SQLite" }, devicon: "devicon-sqlite-plain colored" },
-            { label: { fr: "C", en: "C" }, devicon: "devicon-c-plain colored" },
-            { label: { fr: "HTML", en: "HTML" }, devicon: "devicon-html5-plain colored" },
-            { label: { fr: "Pandas", en: "Pandas" }, devicon: "devicon-pandas-plain colored" },
-            { label: { fr: "Python", en: "Python" },
-  logo: "https://cdn.simpleicons.org/python", logoBg: "#E8F1FA" },
-
-{ label: { fr: "SQL", en: "SQL" },
-  logo: "https://api.iconify.design/mdi/database-search.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "MySQL", en: "MySQL" },
-  logo: "https://cdn.simpleicons.org/mysql", logoBg: "#E3F2F8" },
-
-{ label: { fr: "SQLite", en: "SQLite" },
-  logo: "https://cdn.simpleicons.org/sqlite", logoBg: "#E8F1FA" },
-
-{ label: { fr: "C", en: "C" },
-  logo: "https://cdn.simpleicons.org/c", logoBg: "#E8EEF7" },
-
-{ label: { fr: "HTML", en: "HTML" },
-  logo: "https://cdn.simpleicons.org/html5", logoBg: "#FCE9E2" },
+            { label: { fr: "MySQL", en: "MySQL" },
+             logo: "https://cdn.simpleicons.org/mysql", logoBg: "#E3F2F8" },
+            { label: { fr: "SQLite", en: "SQLite" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS34rDZg4TGkvDOeVb4AreeNyapCzaDOsYXZEVHI99ndN6wSD0Jk0dztTf&s=10", logoBg: "#E8F1FA" },
+            { label: { fr: "C", en: "C" },
+             logo: "https://www.pngfind.com/pngs/m/280-2802676_c-language-global-or-external-variables-with-examples.png", logoBg: "#E8EEF7" },
+            { label: { fr: "HTML", en: "HTML" },
+             logo: "https://cdn.simpleicons.org/html5", logoBg: "#FCE9E2" },
 
 { label: { fr: "Pandas", en: "Pandas" },
   logo: "https://cdn.simpleicons.org/pandas", logoBg: "#EEE9FA" },
@@ -1463,24 +1449,23 @@ const skillsData = [
   logo: "https://cdn.simpleicons.org/numpy", logoBg: "#E4F1F8" },
 
 { label: { fr: "Power BI", en: "Power BI" },
-  logo: "https://cdn.simpleicons.org/powerbi", logoBg: "#FFF4D6" },
+  logo: "https://zonalogo.com/assets/microsoft-power-bi-logo-png-svg.webp", logoBg: "#FFF4D6" },
 
 { label: { fr: "Power Query", en: "Power Query" },
-  logo: "https://api.iconify.design/mdi/table-arrow-right.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+  logo: "https://www.ted.com.my/wp-content/uploads/2022/01/power-query-level-2.png", logoBg: "#E8EEF7" },
 
-{ label: { fr: "DAX", en: "DAX" },
-  logo: "https://api.iconify.design/mdi/chart-box-outline.svg?color=%23172B4D", logoBg: "#FFF4D6" },
 
 { label: { fr: "Excel avancé", en: "Advanced Excel" },
-  logo: "https://cdn.simpleicons.org/microsoftexcel", logoBg: "#E2F2E9" },
+  logo: "https://e7.pngegg.com/pngimages/60/140/png-clipart-excel-logo-excel-logo-generated-tool-thumbnail.png", logoBg: "#E2F2E9" },
 
 { label: { fr: "VBA", en: "VBA" },
-  logo: "https://api.iconify.design/mdi/microsoft-excel.svg?color=%231C6B45", logoBg: "#E2F2E9" },
+  logo: "https://www.svgrepo.com/show/374159/vba.svg", logoBg: "#E2F2E9" },
 
 { label: { fr: "SPSS", en: "SPSS" },
-  logo: "https://api.iconify.design/mdi/chart-bell-curve-cumulative.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+  logo: "https://icon2.cleanpng.com/20180523/ets/avqc736zy.webp", logoBg: "#E8EEF7" },
             { label: { fr: "Nettoyage et transformation des données", en: "Data Cleaning & Transformation" }, tag: true },
             { label: { fr: "Statistiques et visualisation", en: "Statistics & Visualization" }, tag: true }
+            { label: { fr: "DAX", en: "DAX" },tag : true },
         ]
     },
     {
@@ -1489,39 +1474,30 @@ const skillsData = [
             en: "Artificial Intelligence"
         },
         items: [
-            { label: { fr: "Machine Learning", en: "Machine Learning" }, icon: "ML" },
-            { label: { fr: "Deep Learning", en: "Deep Learning" }, icon: "DL" },
-            { label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" }, icon: "AI" },
-            { label: { fr: "Machine Learning", en: "Machine Learning" },
-  logo: "https://api.iconify.design/mdi/brain.svg?color=%23172B4D", logoBg: "#EEE9FA" },
-
-{ label: { fr: "Deep Learning", en: "Deep Learning" },
-  logo: "https://api.iconify.design/mdi/brain-circuit.svg?color=%23172B4D", logoBg: "#EEE9FA" },
-
-{ label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" },
-  logo: "https://cdn.simpleicons.org/openai", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Computer Vision", en: "Computer Vision" },
-  logo: "https://api.iconify.design/mdi/eye-outline.svg?color=%23172B4D", logoBg: "#E5EFF8" },
+            
+           
 
 { label: { fr: "YOLOv8", en: "YOLOv8" },
-  logo: "https://cdn.simpleicons.org/ultralytics", logoBg: "#FCE9E2" },
+  logo: "hhttps://www.tuplio.com/tuplio/assets/images/brands-integrations/ml/yolo.svg", logoBg: "#FCE9E2" },
 
 { label: { fr: "LSTM", en: "LSTM" },
-  logo: "https://api.iconify.design/mdi/graph-outline.svg?color=%23172B4D", logoBg: "#EEE9FA" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqSbz-2u04aPLwFY4GPwStcbTL8aVZYTAGPSpPXyo8Gg&s", logoBg: "#EEE9FA" },
 
-{ label: { fr: "Isolation Forest", en: "Isolation Forest" },
-  logo: "https://api.iconify.design/mdi/tree-outline.svg?color=%23172B4D", logoBg: "#E5F1E8" },
 
 { label: { fr: "MediaPipe", en: "MediaPipe" },
-  logo: "https://cdn.simpleicons.org/mediapipe", logoBg: "#E5EFF8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4lcbp-XXK_bO_K9i3rNtXg5D5bYRVf01LEOA_k3Q7fksgLdpfgXoAmaU&s=10", logoBg: "#E5EFF8" },
 
 { label: { fr: "OpenCV", en: "OpenCV" },
-  logo: "https://cdn.simpleicons.org/opencv", logoBg: "#FCE9E2" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG7YcJQxw1UkK8tnBfMu5vILgDX6ZQ44jMOGUCRZi9cQ&s=10", logoBg: "#FCE9E2" },
 
 { label: { fr: "PyTorch Geometric / GNN", en: "PyTorch Geometric / GNN" },
-  logo: "https://cdn.simpleicons.org/pytorch", logoBg: "#FCE9E2" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7TWEKfv_LiplqI9sAfh3ksp9WlS3pK8-ATB1kD7R0reIvy2FSHgI1HCQl&s=10", logoBg: "#FCE9E2" },
+            { label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" }, tag : true },
             { label: { fr: "Analyse prédictive", en: "Predictive Analytics" }, tag: true },
+            { label: { fr: "Computer Vision", en: "Computer Vision" },tag : true},
+            { label: { fr: "Machine Learning", en: "Machine Learning" }, tag : true },
+            { label: { fr: "Deep Learning", en: "Deep Learning" },tag : true },
+            { label: { fr: "Isolation Forest", en: "Isolation Forest" },tag : true },
             { label: { fr: "Simulation probabiliste et Monte Carlo", en: "Probabilistic & Monte Carlo Simulation" }, tag: true }
         ]
     },
