@@ -2138,3 +2138,142 @@ body.modal-open {
         font-size: 18px;
     }
 }
+
+
+
+/* ==========================================
+   NOUVELLE INTERACTION - CURSEUR PERSONNALISÉ
+========================================== */
+
+/* Le curseur personnalisé sera activé par JavaScript */
+body.custom-cursor-enabled,
+body.custom-cursor-enabled a,
+body.custom-cursor-enabled button {
+    cursor: none;
+}
+
+/* Petit point central */
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+}
+
+/* Cercle qui suit la souris avec un léger retard */
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 35px;
+    height: 35px;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Réaction du curseur sur les éléments interactifs */
+.cursor-outline.is-hovering {
+    width: 55px;
+    height: 55px;
+    background: rgba(182, 154, 112, 0.12);
+    border-color: var(--gold);
+}
+
+
+/* ==========================================
+   INTERACTION DES CARTES DE PROJETS
+========================================== */
+
+.project-card,
+.featured-project-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+    will-change: transform;
+}
+
+.project-card:hover,
+.featured-project-card:hover {
+    transform: translateY(-10px) scale(1.025);
+    z-index: 5;
+    border-color: var(--gold);
+    box-shadow: 0 22px 45px rgba(23, 43, 77, 0.16);
+}
+
+/* Agrandissement des images */
+.project-card .project-image,
+.featured-project-visual img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-card:hover .project-image,
+.featured-project-card:hover .featured-project-visual img {
+    transform: scale(1.07);
+}
+
+/* Interaction du contenu */
+.project-card-content,
+.featured-project-content {
+    transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-card-content,
+.featured-project-card:hover .featured-project-content {
+    transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   ANIMATIONS ET ACCESSIBILITÉ
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card,
+    .featured-project-card {
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+
+    .project-card:hover,
+    .featured-project-card:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .featured-project-card,
+    .project-image,
+    .featured-project-visual img {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none !important;
+    }
+}
