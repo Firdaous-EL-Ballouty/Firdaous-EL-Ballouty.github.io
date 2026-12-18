@@ -4,16 +4,18 @@
 ============================== */
 
 :root {
-    --navy: #172B4D;
-    --navy-light: #243F66;
-    --gold: #B69A70;
-    --background: #F7F7F4;
+    --navy: #861B40;
+    --navy-light: #B32655;
+    --gold: #B32655;
+
+    --background: #F8F1F2;
     --white: #FFFFFF;
-    --text: #354052;
-    --muted: #718096;
-    --border: #DCE3EB;
-    --gold-light: #F4EFE7;
+    --text: #29252A;
+    --muted: #74656B;
+    --border: #E7C8D2;
+    --gold-light: #F8E9EE;
 }
+
 
 * {
     margin: 0;
