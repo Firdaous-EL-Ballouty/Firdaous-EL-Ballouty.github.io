@@ -2138,3 +2138,419 @@ body.modal-open {
         font-size: 18px;
     }
 }
+
+
+
+
+
+/* ==================================================
+   13. NOUVELLE COUCHE VISUELLE ET INTERACTIONS
+   Couleurs actuelles conservées
+================================================== */
+
+:root {
+    --motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* ---------- Navigation ---------- */
+
+header {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.92);
+    transition: box-shadow 0.3s ease;
+}
+
+header:hover {
+    box-shadow: 0 8px 30px rgba(23, 43, 77, 0.07);
+}
+
+.nav-links a {
+    position: relative;
+    padding: 8px 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s var(--motion-ease);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ---------- Titres des sections ---------- */
+
+section:not(#home) h2 {
+    letter-spacing: -0.8px;
+}
+
+section:not(#home) h2::after {
+    width: 65px;
+    transition: width 0.4s var(--motion-ease);
+}
+
+section:not(#home) h2:hover::after {
+    width: 105px;
+}
+
+/* ---------- Accueil ---------- */
+
+#home {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#home::before,
+#home::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#home::before {
+    width: 420px;
+    height: 420px;
+    top: -180px;
+    right: -100px;
+}
+
+#home::after {
+    width: 300px;
+    height: 300px;
+    bottom: -160px;
+    left: -70px;
+}
+
+#home h1 {
+    animation: heroReveal 0.9s var(--motion-ease) both;
+}
+
+#home h2 {
+    animation: heroReveal 0.9s 0.12s var(--motion-ease) both;
+}
+
+#home > p {
+    animation: heroReveal 0.9s 0.22s var(--motion-ease) both;
+}
+
+.home-buttons {
+    animation: heroReveal 0.9s 0.32s var(--motion-ease) both;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Cartes de projets principaux ---------- */
+
+.featured-project-card,
+.secondary-project-card {
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform 0.45s var(--motion-ease),
+        box-shadow 0.45s var(--motion-ease),
+        border-color 0.35s ease;
+}
+
+.featured-project-card {
+    border-radius: 15px;
+}
+
+.featured-project-card:hover {
+    transform: translateY(-10px) scale(1.025);
+    border-color: var(--gold);
+    box-shadow:
+        0 25px 55px rgba(23, 43, 77, 0.14),
+        0 5px 15px rgba(23, 43, 77, 0.06);
+    z-index: 3;
+}
+
+.secondary-project-card:hover {
+    transform: translateY(-8px) scale(1.025);
+    border-color: var(--gold);
+    box-shadow: 0 22px 45px rgba(23, 43, 77, 0.12);
+    z-index: 3;
+}
+
+/* Zoom des images */
+
+.featured-project-visual img,
+.secondary-project-image img {
+    transition: transform 0.7s var(--motion-ease);
+}
+
+.featured-project-card:hover .featured-project-visual img,
+.secondary-project-card:hover .secondary-project-image img {
+    transform: scale(1.09);
+}
+
+/* Reflet au survol */
+
+.featured-project-card::after,
+.secondary-project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(
+        125deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.17) 48%,
+        transparent 65%
+    );
+    transition: opacity 0.4s ease;
+}
+
+.featured-project-card:hover::after,
+.secondary-project-card:hover::after {
+    opacity: 1;
+}
+
+/* Technologies des projets */
+
+.project-tags span {
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.project-tags span:hover {
+    transform: translateY(-3px);
+    background: var(--navy);
+    color: white;
+}
+
+/* Boutons */
+
+.project-details-button,
+.cv-button,
+.main-button,
+#language-toggle {
+    transition:
+        transform 0.3s var(--motion-ease),
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.project-details-button:hover,
+.cv-button:hover,
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(23, 43, 77, 0.15);
+}
+
+/* ---------- Compétences avec icônes ---------- */
+
+#skills-content {
+    gap: 25px;
+}
+
+.skill-card {
+    border-radius: 15px;
+    padding: 28px;
+    transition:
+        transform 0.4s var(--motion-ease),
+        box-shadow 0.4s ease,
+        border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-9px) scale(1.015);
+    box-shadow: 0 20px 40px rgba(23, 43, 77, 0.11);
+}
+
+.skill-card h3 {
+    min-height: auto;
+    padding-bottom: 18px;
+}
+
+.skill-card ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.skill-card li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 9px 10px;
+    background: #F7F8FA;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.skill-card li:hover {
+    background: #EDF1F6;
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+
+.skill-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 6px;
+    background: white;
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.skill-icon img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.skill-icon-fallback {
+    background: var(--navy);
+    color: white;
+}
+
+/* ---------- Apparition au défilement ---------- */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s var(--motion-ease);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Curseur personnalisé ---------- */
+
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+}
+
+.cursor-outline {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--gold);
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.cursor-outline.cursor-hover {
+    width: 55px;
+    height: 55px;
+    background: rgba(182, 154, 112, 0.12);
+    border-color: var(--gold);
+}
+
+@media (pointer: fine) and (min-width: 901px) {
+    body.custom-cursor,
+    body.custom-cursor a,
+    body.custom-cursor button {
+        cursor: none;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        opacity: 1;
+    }
+}
+
+/* ---------- Responsive et accessibilité ---------- */
+
+@media (max-width: 900px) {
+    .skill-card ul {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-project-card:hover,
+    .secondary-project-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 600px) {
+    .skill-card ul {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-project-card:hover,
+    .secondary-project-card:hover,
+    .skill-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .featured-project-card,
+    .secondary-project-card,
+    .skill-card {
+        transition: none;
+    }
+
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+}
