@@ -2873,3 +2873,36 @@ body.custom-cursor-enabled button {
     }
 }
 
+/* Logos des logiciels */
+.skill-icon {
+    background: var(--icon-bg, #E8EEF7);
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+}
+
+.skill-icon i {
+    font-size: 36px;
+}
+
+.skill-item:hover .skill-icon {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(23, 43, 77, 0.13);
+}
+
+.skill-icon-fallback {
+    font-size: 30px;
+    color: var(--navy);
+}
