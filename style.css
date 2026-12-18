@@ -2363,3 +2363,280 @@ body.custom-cursor-enabled button {
         font-size: 11px;
     }
 }
+
+
+
+/* ==========================================
+   COMPÉTENCES - CATÉGORIES ET DÉFILEMENT
+========================================== */
+
+/* Une catégorie par ligne */
+#skills-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+/* Conteneur d'une catégorie */
+.skill-category {
+    min-width: 0;
+    padding: 24px 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.045);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: skillAppear 0.6s ease both;
+}
+
+.skill-category:hover {
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(23, 43, 77, 0.08);
+}
+
+/* Titre de la catégorie */
+.skill-category-title {
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Ligne de défilement */
+.skill-carousel {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+/* Zone contenant les logiciels et les tags */
+.skill-items-track {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 15px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 3px 14px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) #EEF1F4;
+}
+
+/* Barre de défilement */
+.skill-items-track::-webkit-scrollbar {
+    height: 5px;
+}
+
+.skill-items-track::-webkit-scrollbar-track {
+    background: #EEF1F4;
+    border-radius: 10px;
+}
+
+.skill-items-track::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+/* Carte d'un logiciel */
+.skill-item {
+    flex: 0 0 125px;
+    min-width: 125px;
+    min-height: 95px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+    background: #FAFBFC;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+}
+
+.skill-item:hover {
+    transform: translateY(-4px);
+    background: var(--white);
+    border-color: var(--gold);
+    box-shadow: 0 7px 17px rgba(23, 43, 77, 0.09);
+}
+
+/* Icône ou logo */
+.skill-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #EEF2F7;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.skill-icon i {
+    font-size: 27px;
+}
+
+/* Nom du logiciel */
+.skill-label {
+    min-width: 0;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Tags des méthodes et processus */
+.skill-method-tag {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 9px 14px;
+    color: var(--navy-light);
+    background: #F1F4F8;
+    border: 1px solid #E1E7EF;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.skill-method-tag:hover {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: translateY(-3px);
+}
+
+/* Flèches de navigation */
+.skill-arrow {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.skill-arrow:hover {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: scale(1.08);
+}
+
+.skill-arrow:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    .skill-category {
+        padding: 21px 18px;
+    }
+
+    .skill-item {
+        flex-basis: 118px;
+        min-width: 118px;
+    }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+    #skills-content {
+        gap: 20px;
+    }
+
+    .skill-category {
+        padding: 18px 13px;
+    }
+
+    .skill-category-title {
+        font-size: 15px;
+    }
+
+    .skill-carousel {
+        gap: 7px;
+    }
+
+    .skill-arrow {
+        flex-basis: 30px;
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .skill-items-track {
+        gap: 10px;
+    }
+
+    .skill-item {
+        flex-basis: 112px;
+        min-width: 112px;
+        min-height: 82px;
+        padding: 9px;
+        gap: 7px;
+    }
+
+    .skill-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .skill-icon i {
+        font-size: 23px;
+    }
+
+    .skill-label {
+        font-size: 11px;
+    }
+
+    .skill-method-tag {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .skill-category,
+    .skill-item,
+    .skill-method-tag,
+    .skill-arrow {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .skill-items-track {
+        scroll-behavior: auto;
+    }
+}
