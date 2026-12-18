@@ -1397,45 +1397,27 @@ const skillsData = [
         },
         items: [
             {label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
-             logo: "https://cdn.simpleicons.org/odoo",
+             logo: "https://zonalogo.com/assets/odoo-logo-png-svg.webp",
              logoBg: "#FCE8E4"},
             { label: { fr: "Odoo 20", en: "Odoo 20" },
              logo: "https://cdn.simpleicons.org/odoo",
              logoBg: "#FCE8E4"},
             { label: { fr: "Modules OCA", en: "OCA Modules" },
-             logo: "https://cdn.simpleicons.org/odoo",
+             logo: "https://zonalogo.com/assets/odoo-logo-png-svg.webp",
              logoBg: "#FCE8E4"},
-            
-            { label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
-             logo: "https://cdn.simpleicons.org/odoo",
-             logoBg: "#FCE8E4" },
-
-{ label: { fr: "Odoo 20", en: "Odoo 20" },
-  logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
-
-{ label: { fr: "Modules OCA", en: "OCA Modules" },
-  logo: "https://api.iconify.design/mdi/puzzle-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Développements spécifiques", en: "Custom Developments" },
-  logo: "https://api.iconify.design/mdi/code-braces.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Agents IA dans Odoo", en: "AI Agents in Odoo" },
-  logo: "https://api.iconify.design/mdi/robot-outline.svg?color=%23172B4D", logoBg: "#EEE9FA" },
-
-{ label: { fr: "SAP S/4HANA", en: "SAP S/4HANA" },
-  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
-
-{ label: { fr: "SAP Fiori", en: "SAP Fiori" },
-  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
-
-{ label: { fr: "SAP GUI", en: "SAP GUI" },
-  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
-
-{ label: { fr: "Productys Manager", en: "Productys Manager" },
-  logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "MES", en: "MES" },
-  logo: "https://api.iconify.design/mdi/cog-sync-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+            { label: { fr: "SAP S/4HANA", en: "SAP S/4HANA" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQL1Dj1rzp47HHr0mFEe-m9nZfge9mcdmKJpXS1RR-2Fw&s=10", logoBg: "#E2F0FA" },
+            { label: { fr: "SAP Fiori", en: "SAP Fiori" },
+             logo: "https://media.licdn.com/dms/image/v2/D4E12AQHR0XOlYnGGFQ/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1702456840574?e=2147483647&v=beta&t=MgqM318fM8nQCAmZ-6iXpMz13tzUJLOhbfpUFaCbFsU", logoBg: "#E2F0FA" },
+            { label: { fr: "SAP GUI", en: "SAP GUI" },
+             logo: "https://toppng.com/uploads/preview/sap-logo-vector-11573942505cqxaqpwu0h.png", logoBg: "#E2F0FA" },
+            { label: { fr: "Productys Manager", en: "Productys Manager" },
+             logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+            { label: { fr: "Productys Manager", en: "Productys Manager" },
+             logo: "https://productys.com/wp-content/uploads/2026/08/logo-MANAGER-1.webp", logoBg: "#E8EEF7" },
+            { label: { fr: "MES", en: "MES" },tag: true },
+            { label: { fr: "Agents IA dans Odoo", en: "AI Agents in Odoo" },tag: true},
+            { label: { fr: "Développements spécifiques", en: "Custom Developments" },tag: true},
             { label: { fr: "Migration de données", en: "Data Migration" }, tag: true },
             { label: { fr: "Reprise de données", en: "Data Takeover" }, tag: true },
             { label: { fr: "Échanges IDoc", en: "IDoc Exchanges" }, tag: true }
