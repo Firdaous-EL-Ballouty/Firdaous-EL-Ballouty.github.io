@@ -2040,3 +2040,80 @@ if (languageButton) {
 }
 
 updateLanguage("fr");
+
+
+/* ==========================================
+   CURSEUR PERSONNALISÉ
+========================================== */
+
+(function initCustomCursor() {
+
+    // Désactiver sur les appareils tactiles
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        return;
+    }
+
+    const dot = document.querySelector(".cursor-dot");
+    const outline = document.querySelector(".cursor-outline");
+
+    if (!dot || !outline) return;
+
+    document.body.classList.add("custom-cursor-enabled");
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let outlineX = mouseX;
+    let outlineY = mouseY;
+
+    // Position instantanée du petit point
+    document.addEventListener("mousemove", (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+    });
+
+    // Cercle fluide qui suit le point
+    function animateCursor() {
+
+        outlineX += (mouseX - outlineX) * 0.13;
+        outlineY += (mouseY - outlineY) * 0.13;
+
+        outline.style.left = `${outlineX}px`;
+        outline.style.top = `${outlineY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    // Agrandir le cercle sur les éléments interactifs
+    const interactiveSelector = `
+        a,
+        button,
+        .project-card,
+        .featured-project-card,
+        .skill-card,
+        input,
+        textarea,
+        select
+    `;
+
+    document.addEventListener("mouseover", (event) => {
+        if (event.target.closest(interactiveSelector)) {
+            outline.classList.add("is-hovering");
+        }
+    });
+
+    document.addEventListener("mouseout", (event) => {
+        if (
+            event.target.closest(interactiveSelector) &&
+            !event.relatedTarget?.closest(interactiveSelector)
+        ) {
+            outline.classList.remove("is-hovering");
+        }
+    });
+
+})();
