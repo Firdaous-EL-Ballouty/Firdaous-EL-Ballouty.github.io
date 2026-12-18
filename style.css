@@ -2687,3 +2687,24 @@ body.custom-cursor-enabled button {
     background: transparent;
     cursor: pointer;
 }
+
+
+
+/* Flèches visibles uniquement au survol du carrousel */
+.skill-arrow {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.skill-carousel:hover .skill-arrow,
+.skill-carousel:focus-within .skill-arrow {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.skill-arrow:hover {
+    transform: scale(1.2);
+}
