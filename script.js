@@ -1574,13 +1574,17 @@ function displaySkills(language) {
                     ${softwareItems.map(item => {
                         const label = item.label[language];
 
-                        const visual = item.devicon
+                        const visual = item.logo
+                            ? `<img src="${item.logo}" alt="" class="skill-logo" loading="lazy">`
+                            : item.devicon
                             ? `<i class="${item.devicon}" aria-hidden="true"></i>`
-                            : `<span class="skill-icon-text" aria-hidden="true">${item.icon || "•"}</span>`;
+                            : `<span class="skill-icon-fallback" aria-hidden="true">✦</span>`;
 
                         return `
                             <div class="skill-item">
-                                <div class="skill-icon">${visual}</div>
+                                <div class="skill-icon" style="--icon-bg: ${item.logoBg || '#E8EEF7'}">
+                                ${visual}
+                                </div>
                                 <span class="skill-label">${label}</span>
                             </div>
                         `;
