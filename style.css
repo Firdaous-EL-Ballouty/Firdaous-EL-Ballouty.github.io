@@ -15,8 +15,6 @@
     --gold-light: #F4EFE7;
 }
 
-
-
 * {
     margin: 0;
     padding: 0;
@@ -1863,4 +1861,280 @@ body.modal-open {
     line-height: 1.6;
 }
 
+.certification-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: #F7F7F4;
+    color: #596579;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
 
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #B69A70;
+    border-radius: 50%;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .certifications-section {
+        padding: 60px 5%;
+    }
+
+    .certifications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certification-card {
+        padding: 22px;
+    }
+}
+
+/* Liens et actions des expériences */
+
+.experience-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.experience-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #172B4D;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #B69A70;
+    padding-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.experience-github-link:hover {
+    color: #B69A70;
+}
+
+
+
+
+/* ==========================================
+   BOUTONS CV ET ACCUEIL
+========================================== */
+
+.home-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    background-color: #17365D;
+    color: #FFFFFF;
+    border: 1px solid #17365D;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cv-button span {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 3px;
+}
+
+.cv-button:hover {
+    background-color: #FFFFFF;
+    color: #17365D;
+    transform: translateY(-2px);
+}
+
+.cv-button:hover span {
+    border-color: #17365D;
+}
+
+
+
+/* ==========================================
+   ENGAGEMENTS ET ACTIVITÉS EXTRASCOLAIRES
+========================================== */
+
+.engagements-section {
+    padding: 80px 8%;
+}
+
+.engagements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* Carte */
+
+.engagement-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 270px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(23, 54, 93, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.engagement-card:hover {
+    transform: translateY(-6px);
+    border-color: #17365D;
+    box-shadow: 0 12px 28px rgba(23, 54, 93, 0.12);
+}
+
+/* En-tête de la carte */
+
+.engagement-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.engagement-number {
+    color: #17365D;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.engagement-period {
+    padding: 6px 12px;
+    color: #17365D;
+    background: #eef3f8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Contenu */
+
+.engagement-card-content h3 {
+    margin: 0 0 10px;
+    color: #17365D;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.engagement-role {
+    margin: 0 0 12px;
+    color: #31577f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.engagement-description {
+    margin: 0 0 20px;
+    color: #596579;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* Étiquettes */
+
+.engagement-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.engagement-tags span {
+    padding: 6px 10px;
+    color: #17365D;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+/* Tablettes */
+
+@media (max-width: 992px) {
+    .engagements-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .engagements-section {
+        padding: 65px 6%;
+    }
+}
+
+/* Mobiles */
+
+@media (max-width: 600px) {
+    .engagements-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .engagements-section {
+        padding: 50px 5%;
+    }
+
+    .engagement-card {
+        min-height: auto;
+        padding: 22px;
+    }
+
+   
+/* Centrage réel de la navigation sur grand écran */
+
+@media (min-width: 1201px) {
+    nav {
+        max-width: none;
+        width: 100%;
+        position: relative;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .nav-links {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-wrap: nowrap;
+    }
+}
+
+
+    .engagement-card-content h3 {
+        font-size: 18px;
+    }
+}
