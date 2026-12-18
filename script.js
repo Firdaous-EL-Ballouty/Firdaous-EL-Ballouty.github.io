@@ -1493,63 +1493,19 @@ function getProjectGithub(project) {
 // AFFICHAGE DES COMPÉTENCES
 // ==========================================
 
-
 function displaySkills(language) {
     const container = document.getElementById("skills-content");
     if (!container) return;
-
-    const iconMap = [
-        { match: ["python"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-        { match: ["sql"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-        { match: ["pandas"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" },
-        { match: ["odoo"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/odoo/odoo-original.svg" },
-        { match: ["sap"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sap/sap-original.svg" },
-        { match: ["jira"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" },
-        { match: ["excel", "vba"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftoffice/microsoftoffice-original.svg" },
-        { match: ["power bi"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powerbi/powerbi-original.svg" },
-        { match: ["opencv"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" },
-        { match: ["html"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-        { match: ["css"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-        { match: ["github"], url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" }
-    ];
-
-    function getSkillIcon(item) {
-        const normalized = item.toLowerCase();
-        const match = iconMap.find(icon =>
-            icon.match.some(keyword => normalized.includes(keyword))
-        );
-
-        if (match) {
-            return `
-                <span class="skill-icon">
-                    <img src="${match.url}" alt="" loading="lazy"
-                         onerror="this.style.display='none'; this.parentElement.classList.add('skill-icon-fallback'); this.parentElement.textContent='${item.substring(0, 2).toUpperCase()}';">
-                </span>
-            `;
-        }
-
-        return `
-            <span class="skill-icon skill-icon-fallback">
-                ${item.substring(0, 2).toUpperCase()}
-            </span>
-        `;
-    }
 
     container.innerHTML = skillsData[language].map(category => `
         <article class="skill-card">
             <h3>${category.title}</h3>
             <ul>
-                ${category.items.map(item => `
-                    <li>
-                        ${getSkillIcon(item)}
-                        <span>${item}</span>
-                    </li>
-                `).join("")}
+                ${category.items.map(item => `<li>${item}</li>`).join("")}
             </ul>
         </article>
     `).join("");
 }
-
 
 
 // ==========================================
@@ -2084,118 +2040,3 @@ if (languageButton) {
 }
 
 updateLanguage("fr");
-
-
-
-
-// ==========================================
-// ANIMATIONS INTERACTIVES DU PORTFOLIO
-// ==========================================
-
-document.addEventListener("DOMContentLoaded", (() => {
-
-    // 1. CURSEUR PERSONNALISÉ
-
-    if (window.matchMedia("(pointer: fine) and (min-width: 901px)").matches) {
-        document.body.classList.add("custom-cursor");
-
-        const dot = document.createElement("div");
-        dot.className = "cursor-dot";
-
-        const outline = document.createElement("div");
-        outline.className = "cursor-outline";
-
-        document.body.append(dot, outline);
-
-        let mouseX = 0;
-        let mouseY = 0;
-        let outlineX = 0;
-        let outlineY = 0;
-
-        document.addEventListener("mousemove", event => {
-            mouseX = event.clientX;
-            mouseY = event.clientY;
-
-            dot.style.transform =
-                `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
-        });
-
-        function animateCursor() {
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-
-            outline.style.transform =
-                `translate(${outlineX}px, ${outlineY}px) translate(-50%, -50%)`;
-
-            requestAnimationFrame(animateCursor);
-        }
-
-        animateCursor();
-
-        document.addEventListener("mouseover", event => {
-            if (event.target.closest("a, button, .featured-project-card, .secondary-project-card")) {
-                outline.classList.add("cursor-hover");
-            } else {
-                outline.classList.remove("cursor-hover");
-            }
-        });
-    }
-
-    // 2. EFFET DE PROFONDEUR SUR LES CARTES
-
-    const projectCards = document.querySelectorAll(
-        ".featured-project-card, .secondary-project-card"
-    );
-
-    projectCards.forEach(card => {
-
-        card.addEventListener("mousemove", event => {
-            if (window.innerWidth <= 900) return;
-
-            const rect = card.getBoundingClientRect();
-
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-
-            const rotateY = (x - 0.5) * 5;
-            const rotateX = (0.5 - y) * 5;
-
-            card.style.transform =
-                `perspective(1000px) translateY(-7px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.style.transform = "";
-        });
-    });
-
-    // 3. APPARITION AU DÉFILEMENT
-
-    const revealElements = document.querySelectorAll(
-        "section:not(#home) h2, .skill-card, .featured-project-card, .secondary-project-card, .experience-card, .certification-card, .engagement-card"
-    );
-
-    revealElements.forEach(element => {
-        element.classList.add("reveal-on-scroll");
-    });
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12
-        });
-
-        revealElements.forEach(element => observer.observe(element));
-    } else {
-        revealElements.forEach(element => {
-            element.classList.add("is-visible");
-        });
-    }
-
-})();
