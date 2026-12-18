@@ -1537,14 +1537,27 @@ const skillsData = [
     }
 ];
 
+
 function displaySkills(language) {
     const container = document.getElementById("skills-content");
     if (!container) return;
 
-    container.innerHTML = skillsData.map((category, categoryIndex) => `
-        <article class="skill-category">
-            <h3 class="skill-category-title">${category.title[language]}</h3>
+    const sectionLabels = [
+        { fr: "Compétences fonctionnelles", en: "Functional Skills" },
+        { fr: "Intégration et échanges", en: "Integration & Data Exchange" },
+        { fr: "Compétences analytiques", en: "Analytical Skills" },
+        { fr: "Domaines et techniques", en: "Domains & Techniques" },
+        { fr: "Méthodes et outils", en: "Methods & Tools" },
+        { fr: "Méthodes d'optimisation", en: "Optimization Methods" },
+        { fr: "Méthodes agiles", en: "Agile Methods" },
+        { fr: "Compétences transversales", en: "Transferable Skills" }
+    ];
 
+    container.innerHTML = skillsData.map((category, categoryIndex) => {
+        const softwareItems = category.items.filter(item => !item.tag);
+        const methodItems = category.items.filter(item => item.tag);
+
+        const softwareHTML = softwareItems.length ? `
             <div class="skill-carousel">
                 <button
                     class="skill-arrow skill-arrow-left"
@@ -1554,19 +1567,15 @@ function displaySkills(language) {
                     &#8592;
                 </button>
 
-                <div class="skill-items-track" id="skill-track-${categoryIndex}">
-                    ${category.items.map(item => {
+                <div class="skill-items-track"
+                     id="skill-track-${categoryIndex}"
+                     tabindex="0">
+                    ${softwareItems.map(item => {
                         const label = item.label[language];
-
-                        if (item.tag) {
-                            return `
-                                <span class="skill-method-tag">${label}</span>
-                            `;
-                        }
 
                         const visual = item.devicon
                             ? `<i class="${item.devicon}" aria-hidden="true"></i>`
-                            : `<span class="skill-icon-text" aria-hidden="true">${item.icon}</span>`;
+                            : `<span class="skill-icon-text" aria-hidden="true">${item.icon || "•"}</span>`;
 
                         return `
                             <div class="skill-item">
@@ -1585,12 +1594,44 @@ function displaySkills(language) {
                     &#8594;
                 </button>
             </div>
-        </article>
-    `).join("");
+        ` : "";
+
+        const methodsHTML = methodItems.length ? `
+            <div class="skill-methods">
+                <h4 class="skill-methods-title">
+                    ${sectionLabels[categoryIndex][language]}
+                </h4>
+
+                <div class="skill-methods-list">
+                    ${methodItems.map(item => `
+                        <span class="skill-method-tag">
+                            ${item.label[language]}
+                        </span>
+                    `).join("")}
+                </div>
+            </div>
+        ` : "";
+
+        return `
+            <article class="skill-category">
+                <h3 class="skill-category-title">
+                    <span class="skill-category-number">
+                        ${String(categoryIndex + 1).padStart(2, "0")}.
+                    </span>
+                    ${category.title[language]}
+                </h3>
+
+                ${softwareHTML}
+                ${methodsHTML}
+            </article>
+        `;
+    }).join("");
 
     container.querySelectorAll(".skill-arrow").forEach(button => {
         button.addEventListener("click", () => {
             const track = button.parentElement.querySelector(".skill-items-track");
+            if (!track) return;
+
             const direction = Number(button.dataset.direction);
 
             track.scrollBy({
@@ -1600,6 +1641,7 @@ function displaySkills(language) {
         });
     });
 }
+
 
 
 // ==========================================
