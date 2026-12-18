@@ -2921,3 +2921,19 @@ body.custom-cursor-enabled button {
     box-shadow: none !important;
     border: none !important;
 }
+
+
+/* Arrière-plan animé : réseau de points et de lignes */
+body {
+    isolation: isolate;
+}
+
+#network-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    display: block;
+}
