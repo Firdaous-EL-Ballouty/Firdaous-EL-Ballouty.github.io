@@ -2279,104 +2279,12 @@ body.custom-cursor-enabled button {
 }
 
 
-/* ==========================================
-   COMPÉTENCES - AFFICHAGE EN TUILES
-========================================== */
-
-.skill-items-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 22px;
-}
-
-.skill-item {
-    min-width: 0;
-    min-height: 112px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    padding: 14px 9px;
-    text-align: center;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--white);
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease,
-                border-color 0.3s ease;
-}
-
-.skill-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
-    box-shadow: 0 8px 20px rgba(23, 43, 77, 0.09);
-}
-
-.skill-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: rgba(23, 54, 93, 0.06);
-    color: var(--navy);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-.skill-icon i {
-    font-size: 30px;
-}
-
-.skill-label {
-    max-width: 100%;
-    font-size: 12px;
-    line-height: 1.45;
-    font-weight: 500;
-    overflow-wrap: anywhere;
-}
-
-/* Adaptation tablette */
-@media (max-width: 900px) {
-    .skill-items-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Adaptation mobile */
-@media (max-width: 480px) {
-    .skill-items-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .skill-item {
-        min-height: 105px;
-        padding: 12px 7px;
-    }
-
-    .skill-label {
-        font-size: 11px;
-    }
-}
 
 
 
-/* ==========================================
-   COMPÉTENCES - CATÉGORIES ET DÉFILEMENT
-========================================== */
 
-/* Une catégorie par ligne */
-#skills-content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    margin-top: 35px;
-}
+
+
 
 /* Conteneur d'une catégorie */
 .skill-category {
@@ -2642,63 +2550,229 @@ body.custom-cursor-enabled button {
 }
 
 
-/* Cartes logiciels : logo au-dessus du nom */
+
+/* ==========================================
+   COMPÉTENCES - PRÉSENTATION EN CARROUSELS
+========================================== */
+
+/* Une catégorie par ligne */
+#skills-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 35px;
+}
+
+/* Bloc de chaque catégorie */
+.skill-category {
+    min-width: 0;
+    padding: 25px 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.045);
+    animation: skillAppear 0.6s ease both;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-category:hover {
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px rgba(23, 43, 77, 0.08);
+}
+
+/* Titre numéroté */
+.skill-category-title {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+.skill-category-number {
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Carrousel */
+.skill-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Ligne horizontale des logiciels */
+.skill-items-track {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    gap: 16px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 4px 16px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) #EEF1F4;
+}
+
+/* Barre de défilement */
+.skill-items-track::-webkit-scrollbar {
+    height: 5px;
+}
+
+.skill-items-track::-webkit-scrollbar-track {
+    background: #EEF1F4;
+    border-radius: 10px;
+}
+
+.skill-items-track::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+/* Cartes individuelles des logiciels */
 .skill-item {
+    flex: 0 0 125px;
+    min-width: 125px;
+    min-height: 125px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
     gap: 12px;
-    flex: 0 0 125px;
-    min-height: 115px;
+    padding: 14px 10px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(23, 43, 77, 0.035);
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
+.skill-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 18px rgba(23, 43, 77, 0.09);
+}
+
+/* Zone du logo */
 .skill-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
+    border-radius: 11px;
+    background: #F1F4F8;
+    color: var(--navy);
 }
 
 .skill-icon i {
-    font-size: 38px;
+    font-size: 36px;
 }
 
 .skill-icon-text {
-    font-size: 22px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Nom du logiciel */
+.skill-label {
+    display: block;
+    width: 100%;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Sous-catégorie des compétences fonctionnelles */
+.skill-methods {
+    margin-top: 24px;
+    padding-top: 19px;
+    border-top: 1px solid #E9EDF1;
+}
+
+.skill-methods-title {
+    margin-bottom: 13px;
+    color: var(--navy);
+    font-size: 13px;
     font-weight: 700;
 }
 
-.skill-label {
-    display: block;
-    text-align: center;
-    line-height: 1.3;
+/* Liste des tags */
+.skill-methods-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
 }
 
-/* Flèches simples */
+.skill-method-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    padding: 8px 13px;
+    color: var(--navy-light);
+    background: #F1F4F8;
+    border: 1px solid #E1E7EF;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: all 0.25s ease;
+}
+
+.skill-method-tag:hover {
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: translateY(-2px);
+}
+
+/* Flèches circulaires */
 .skill-arrow {
-    font-size: 30px;
+    position: relative;
+    z-index: 2;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 27px;
     font-weight: 400;
     line-height: 1;
-    border: none;
-    background: transparent;
     cursor: pointer;
-}
-
-
-
-/* Flèches visibles uniquement au survol du carrousel */
-.skill-arrow {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    cursor: pointer;
-    z-index: 2;
+    transition: opacity 0.25s ease,
+                transform 0.25s ease,
+                background 0.25s ease,
+                color 0.25s ease;
 }
 
+/* Apparition au survol du carrousel */
 .skill-carousel:hover .skill-arrow,
 .skill-carousel:focus-within .skill-arrow {
     opacity: 1;
@@ -2706,5 +2780,96 @@ body.custom-cursor-enabled button {
 }
 
 .skill-arrow:hover {
-    transform: scale(1.2);
+    color: var(--white);
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: scale(1.1);
 }
+
+.skill-arrow:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    .skill-category {
+        padding: 22px 19px;
+    }
+
+    .skill-item {
+        flex-basis: 118px;
+        min-width: 118px;
+    }
+}
+
+/* Mobiles */
+@media (max-width: 600px) {
+    #skills-content {
+        gap: 20px;
+    }
+
+    .skill-category {
+        padding: 19px 13px;
+    }
+
+    .skill-category-title {
+        font-size: 15px;
+    }
+
+    .skill-carousel {
+        gap: 6px;
+    }
+
+    .skill-arrow {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+        font-size: 21px;
+    }
+
+    .skill-items-track {
+        gap: 10px;
+    }
+
+    .skill-item {
+        flex-basis: 108px;
+        min-width: 108px;
+        min-height: 112px;
+        padding: 10px 7px;
+    }
+
+    .skill-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .skill-icon i {
+        font-size: 30px;
+    }
+
+    .skill-label {
+        font-size: 11px;
+    }
+
+    .skill-method-tag {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .skill-category,
+    .skill-item,
+    .skill-method-tag,
+    .skill-arrow {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .skill-items-track {
+        scroll-behavior: auto;
+    }
+}
+
