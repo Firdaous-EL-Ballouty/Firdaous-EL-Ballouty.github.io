@@ -1412,8 +1412,6 @@ const skillsData = [
             { label: { fr: "SAP GUI", en: "SAP GUI" },
              logo: "https://toppng.com/uploads/preview/sap-logo-vector-11573942505cqxaqpwu0h.png", logoBg: "#E2F0FA" },
             { label: { fr: "Productys Manager", en: "Productys Manager" },
-             logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-            { label: { fr: "Productys Manager", en: "Productys Manager" },
              logo: "https://productys.com/wp-content/uploads/2026/08/logo-MANAGER-1.webp", logoBg: "#E8EEF7" },
             { label: { fr: "MES", en: "MES" },tag: true },
             { label: { fr: "Agents IA dans Odoo", en: "AI Agents in Odoo" },tag: true},
