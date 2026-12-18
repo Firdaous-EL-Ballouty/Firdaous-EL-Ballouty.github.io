@@ -1564,7 +1564,7 @@ function displaySkills(language) {
                     type="button"
                     aria-label="${language === "fr" ? "Défiler vers la gauche" : "Scroll left"}"
                     data-direction="-1">
-                    &#8592;
+                    <
                 </button>
 
                 <div class="skill-items-track"
@@ -1591,7 +1591,7 @@ function displaySkills(language) {
                     type="button"
                     aria-label="${language === "fr" ? "Défiler vers la droite" : "Scroll right"}"
                     data-direction="1">
-                    &#8594;
+                    >
                 </button>
             </div>
         ` : "";
