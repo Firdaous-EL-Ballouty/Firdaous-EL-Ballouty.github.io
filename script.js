@@ -1478,7 +1478,7 @@ const skillsData = [
            
 
 { label: { fr: "YOLOv8", en: "YOLOv8" },
-  logo: "hhttps://www.tuplio.com/tuplio/assets/images/brands-integrations/ml/yolo.svg", logoBg: "#FCE9E2" },
+  logo: "https://www.tuplio.com/tuplio/assets/images/brands-integrations/ml/yolo.svg", logoBg: "#FCE9E2" },
 
 { label: { fr: "LSTM", en: "LSTM" },
   logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqSbz-2u04aPLwFY4GPwStcbTL8aVZYTAGPSpPXyo8Gg&s", logoBg: "#EEE9FA" },
@@ -1507,6 +1507,7 @@ const skillsData = [
             en: "Industrial Engineering & Continuous Improvement"
         },
         items: [
+            { label: { fr: "GMAO", en: "CMMS" },tag: true },
             { label: { fr: "Lean Management", en: "Lean Management" }, tag: true },
             { label: { fr: "Six Sigma", en: "Six Sigma" }, tag: true },
             { label: { fr: "5S", en: "5S" }, tag: true },
@@ -1517,17 +1518,16 @@ const skillsData = [
             { label: { fr: "DMAIC et SIPOC", en: "DMAIC & SIPOC" }, tag: true },
             { label: { fr: "Gemba et MSA", en: "Gemba & MSA" }, tag: true },
             { label: { fr: "Cp / Cpk et DPMO", en: "Cp / Cpk & DPMO" }, tag: true },
-            { label: { fr: "GMAO", en: "CMMS" },
-  logo: "https://api.iconify.design/mdi/clipboard-cog-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+            
 
 { label: { fr: "TIA Portal", en: "TIA Portal" },
-  logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCqyL7SMkftNJnf01TNvuyssJ-BPQmfWwG_Z88-c_N8g&s=10", logoBg: "#E8EEF7" },
 
 { label: { fr: "LabVIEW", en: "LabVIEW" },
-  logo: "https://api.iconify.design/mdi/gauge.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+  logo: "https://toppng.com/uploads/preview/lv-labview-logo-115631769700oerl2vxr1.png", logoBg: "#E8EEF7" },
 
 { label: { fr: "Arduino", en: "Arduino" },
-  logo: "https://cdn.simpleicons.org/arduino", logoBg: "#DFF3F5" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRogftjT834281N8av6RMoEIVk0f2nLpnbzbO563nHcHA&s=10", logoBg: "#DFF3F5" },
         ]
     },
     {
