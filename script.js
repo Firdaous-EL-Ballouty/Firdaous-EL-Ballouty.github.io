@@ -1378,7 +1378,7 @@ const skillsData = [
         },
         items: [
             {label: { fr: "Bizagi Modeler", en: "Bizagi Modeler" },
-             logo: "https://api.iconify.design/mdi/sitemap.svg?color=%23172B4D",
+             logo: "https://img.utdstc.com/icon/4c9/33c/4c933cb96d4d64170e0c5e0e07e8e6fbc0ad8c2602728b6454f09ac1340e5f64:200",
              logoBg: "#E8EEF7"},
             { label: { fr: "Analyse des besoins", en: "Requirements Analysis" }, tag: true },
             { label: { fr: "Analyse fonctionnelle", en: "Functional Analysis" }, tag: true },
@@ -1407,7 +1407,8 @@ const skillsData = [
              logoBg: "#FCE8E4"},
             
             { label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
-  logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
+             logo: "https://cdn.simpleicons.org/odoo",
+             logoBg: "#FCE8E4" },
 
 { label: { fr: "Odoo 20", en: "Odoo 20" },
   logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
