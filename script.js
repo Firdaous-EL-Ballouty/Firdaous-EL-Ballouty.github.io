@@ -1369,188 +1369,305 @@ function getProjectGithub(project) {
 // ==========================================
 
 
-const skillLogoMap = {
-    // Conseil SI
-    "Bizagi Modeler": {
-        logo: "https://cdn.simpleicons.org/bizagi",
-        bg: "#EDE9FA"
-    },
 
-    // ERP et transformation digitale
-    "Odoo 18 Community": {
-        logo: "https://cdn.simpleicons.org/odoo",
-        bg: "#FCE8E2"
+const skillsData = [
+    {
+        title: {
+            fr: "Conseil SI et processus métiers",
+            en: "Information Systems Consulting & Business Processes"
+        },
+        items: [
+            {label: { fr: "Bizagi Modeler", en: "Bizagi Modeler" },
+             logo: "https://api.iconify.design/mdi/sitemap.svg?color=%23172B4D",
+             logoBg: "#E8EEF7"},
+            { label: { fr: "Analyse des besoins", en: "Requirements Analysis" }, tag: true },
+            { label: { fr: "Analyse fonctionnelle", en: "Functional Analysis" }, tag: true },
+            { label: { fr: "Étude Fit-Gap", en: "Fit-Gap Analysis" }, tag: true },
+            { label: { fr: "Modélisation BPMN", en: "BPMN Modeling" }, tag: true },
+            { label: { fr: "Optimisation des processus", en: "Process Optimization" }, tag: true },
+            { label: { fr: "P2P / O2C", en: "P2P / O2C" }, tag: true },
+            { label: { fr: "MTO / MTS", en: "MTO / MTS" }, tag: true },
+            { label: { fr: "Digitalisation", en: "Digitalization" }, tag: true }
+        ]
     },
-    "Odoo 20": {
-        logo: "https://cdn.simpleicons.org/odoo",
-        bg: "#FCE8E2"
-    },
-    "Modules OCA": {
-        logo: "https://cdn.simpleicons.org/odoo",
-        bg: "#FCE8E2"
-    },
-    "SAP S/4HANA": {
-        logo: "https://cdn.simpleicons.org/sap",
-        bg: "#E2F0FA"
-    },
-    "SAP Fiori": {
-        logo: "https://cdn.simpleicons.org/sap",
-        bg: "#E2F0FA"
-    },
-    "SAP GUI": {
-        logo: "https://cdn.simpleicons.org/sap",
-        bg: "#E2F0FA"
-    },
+    {
+        title: {
+            fr: "ERP et transformation digitale",
+            en: "ERP & Digital Transformation"
+        },
+        items: [
+            {label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
+             logo: "https://cdn.simpleicons.org/odoo",
+             logoBg: "#FCE8E4"},
+            { label: { fr: "Odoo 20", en: "Odoo 20" }, icon: "ODOO" },
+            { label: { fr: "Modules OCA", en: "OCA Modules" }, icon: "OCA" },
+            
+            { label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
+  logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
 
-    // Data Analytics et programmation
-    "Python": {
-        logo: "https://cdn.simpleicons.org/python",
-        bg: "#E8F1FA"
-    },
-    "SQL": {
-        devicon: "devicon-azuresqldatabase-plain colored",
-        bg: "#E5EFFA"
-    },
-    "MySQL": {
-        logo: "https://cdn.simpleicons.org/mysql",
-        bg: "#E4F2F7"
-    },
-    "SQLite": {
-        logo: "https://cdn.simpleicons.org/sqlite",
-        bg: "#E5F0FA"
-    },
-    "C": {
-        logo: "https://cdn.simpleicons.org/c",
-        bg: "#E5ECF8"
-    },
-    "HTML": {
-        logo: "https://cdn.simpleicons.org/html5",
-        bg: "#FCE9E2"
-    },
-    "Pandas": {
-        logo: "https://cdn.simpleicons.org/pandas",
-        bg: "#ECE9FA"
-    },
-    "NumPy": {
-        logo: "https://cdn.simpleicons.org/numpy",
-        bg: "#E5F1F8"
-    },
-    "Power BI": {
-        logo: "https://cdn.simpleicons.org/powerbi",
-        bg: "#FFF4D6"
-    },
-    "Power Query": {
-        logo: "https://cdn.simpleicons.org/powerbi",
-        bg: "#FFF4D6"
-    },
-    "DAX": {
-        logo: "https://cdn.simpleicons.org/powerbi",
-        bg: "#FFF4D6"
-    },
-    "Excel avancé": {
-        logo: "https://cdn.simpleicons.org/microsoftexcel",
-        bg: "#E3F3E9"
-    },
-    "VBA": {
-        logo: "https://cdn.simpleicons.org/microsoftexcel",
-        bg: "#E3F3E9"
-    },
+{ label: { fr: "Odoo 20", en: "Odoo 20" },
+  logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
 
-    // Intelligence artificielle
-    "YOLOv8": {
-        logo: "https://cdn.simpleicons.org/ultralytics",
-        bg: "#F0E9FA"
-    },
-    "MediaPipe": {
-        logo: "https://cdn.simpleicons.org/google",
-        bg: "#E8F0FE"
-    },
-    "OpenCV": {
-        logo: "https://cdn.simpleicons.org/opencv",
-        bg: "#FCE8E8"
-    },
-    "PyTorch Geometric / GNN": {
-        logo: "https://cdn.simpleicons.org/pytorch",
-        bg: "#FCE9E2"
-    },
+{ label: { fr: "Modules OCA", en: "OCA Modules" },
+  logo: "https://api.iconify.design/mdi/puzzle-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
 
-    // Génie industriel
-    "Arduino": {
-        logo: "https://cdn.simpleicons.org/arduino",
-        bg: "#E2F3F1"
-    },
-    "TIA Portal": {
-        logo: "https://cdn.simpleicons.org/siemens",
-        bg: "#E5EFFA"
-    },
-    "LabVIEW": {
-        logo: "https://cdn.simpleicons.org/labview",
-        bg: "#FCE9E2"
-    },
+{ label: { fr: "Développements spécifiques", en: "Custom Developments" },
+  logo: "https://api.iconify.design/mdi/code-braces.svg?color=%23172B4D", logoBg: "#E8EEF7" },
 
-    // Optimisation, simulation et outils techniques
-    "Arena": {
-        bg: "#E9EEF7"
-    },
-    "PyBullet": {
-        logo: "https://cdn.simpleicons.org/python",
-        bg: "#E8F1FA"
-    },
-    "MATLAB": {
-        logo: "https://cdn.simpleicons.org/mathworks",
-        bg: "#E5F0F8"
-    },
-    "Mathematica": {
-        logo: "https://cdn.simpleicons.org/wolframmathematica",
-        bg: "#FCE9E2"
-    },
-    "CATIA V5": {
-        logo: "https://cdn.simpleicons.org/dassaultsystemes",
-        bg: "#E6EBF8"
-    },
-    "FreeCAD": {
-        logo: "https://cdn.simpleicons.org/freecad",
-        bg: "#E8EEF7"
-    },
-    "Matplotlib": {
-        logo: "https://cdn.simpleicons.org/python",
-        bg: "#E8F1FA"
-    },
-    "Streamlit": {
-        logo: "https://cdn.simpleicons.org/streamlit",
-        bg: "#FCE8E8"
-    },
-    "PyQt6": {
-        logo: "https://cdn.simpleicons.org/qt",
-        bg: "#E5F3EA"
-    },
+{ label: { fr: "Agents IA dans Odoo", en: "AI Agents in Odoo" },
+  logo: "https://api.iconify.design/mdi/robot-outline.svg?color=%23172B4D", logoBg: "#EEE9FA" },
 
-    // Gestion de projet et outils collaboratifs
-    "Jira": {
-        logo: "https://cdn.simpleicons.org/jira",
-        bg: "#E5EDFF"
+{ label: { fr: "SAP S/4HANA", en: "SAP S/4HANA" },
+  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
+
+{ label: { fr: "SAP Fiori", en: "SAP Fiori" },
+  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
+
+{ label: { fr: "SAP GUI", en: "SAP GUI" },
+  logo: "https://cdn.simpleicons.org/sap", logoBg: "#E2F0FA" },
+
+{ label: { fr: "Productys Manager", en: "Productys Manager" },
+  logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "MES", en: "MES" },
+  logo: "https://api.iconify.design/mdi/cog-sync-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+            { label: { fr: "Migration de données", en: "Data Migration" }, tag: true },
+            { label: { fr: "Reprise de données", en: "Data Takeover" }, tag: true },
+            { label: { fr: "Échanges IDoc", en: "IDoc Exchanges" }, tag: true }
+        ]
     },
-    "Microsoft Project": {
-        logo: "https://cdn.simpleicons.org/microsoftproject",
-        bg: "#E5EFFA"
+    {
+        title: {
+            fr: "Data Analytics, BI et programmation",
+            en: "Data Analytics, BI & Programming"
+        },
+        items: [
+            {label: { fr: "Python", en: "Python" },
+             logo: "https://cdn.simpleicons.org/python",
+             logoBg: "#E8F1FA"},
+            { label: { fr: "SQL", en: "SQL" }, devicon: "devicon-azuresqldatabase-plain colored" },
+            { label: { fr: "MySQL", en: "MySQL" }, devicon: "devicon-mysql-plain colored" },
+            { label: { fr: "SQLite", en: "SQLite" }, devicon: "devicon-sqlite-plain colored" },
+            { label: { fr: "C", en: "C" }, devicon: "devicon-c-plain colored" },
+            { label: { fr: "HTML", en: "HTML" }, devicon: "devicon-html5-plain colored" },
+            { label: { fr: "Pandas", en: "Pandas" }, devicon: "devicon-pandas-plain colored" },
+            { label: { fr: "Python", en: "Python" },
+  logo: "https://cdn.simpleicons.org/python", logoBg: "#E8F1FA" },
+
+{ label: { fr: "SQL", en: "SQL" },
+  logo: "https://api.iconify.design/mdi/database-search.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "MySQL", en: "MySQL" },
+  logo: "https://cdn.simpleicons.org/mysql", logoBg: "#E3F2F8" },
+
+{ label: { fr: "SQLite", en: "SQLite" },
+  logo: "https://cdn.simpleicons.org/sqlite", logoBg: "#E8F1FA" },
+
+{ label: { fr: "C", en: "C" },
+  logo: "https://cdn.simpleicons.org/c", logoBg: "#E8EEF7" },
+
+{ label: { fr: "HTML", en: "HTML" },
+  logo: "https://cdn.simpleicons.org/html5", logoBg: "#FCE9E2" },
+
+{ label: { fr: "Pandas", en: "Pandas" },
+  logo: "https://cdn.simpleicons.org/pandas", logoBg: "#EEE9FA" },
+
+{ label: { fr: "NumPy", en: "NumPy" },
+  logo: "https://cdn.simpleicons.org/numpy", logoBg: "#E4F1F8" },
+
+{ label: { fr: "Power BI", en: "Power BI" },
+  logo: "https://cdn.simpleicons.org/powerbi", logoBg: "#FFF4D6" },
+
+{ label: { fr: "Power Query", en: "Power Query" },
+  logo: "https://api.iconify.design/mdi/table-arrow-right.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "DAX", en: "DAX" },
+  logo: "https://api.iconify.design/mdi/chart-box-outline.svg?color=%23172B4D", logoBg: "#FFF4D6" },
+
+{ label: { fr: "Excel avancé", en: "Advanced Excel" },
+  logo: "https://cdn.simpleicons.org/microsoftexcel", logoBg: "#E2F2E9" },
+
+{ label: { fr: "VBA", en: "VBA" },
+  logo: "https://api.iconify.design/mdi/microsoft-excel.svg?color=%231C6B45", logoBg: "#E2F2E9" },
+
+{ label: { fr: "SPSS", en: "SPSS" },
+  logo: "https://api.iconify.design/mdi/chart-bell-curve-cumulative.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+            { label: { fr: "Nettoyage et transformation des données", en: "Data Cleaning & Transformation" }, tag: true },
+            { label: { fr: "Statistiques et visualisation", en: "Statistics & Visualization" }, tag: true }
+        ]
     },
-    "PowerPoint": {
-        logo: "https://cdn.simpleicons.org/microsoftpowerpoint",
-        bg: "#FCE9E2"
+    {
+        title: {
+            fr: "Intelligence artificielle",
+            en: "Artificial Intelligence"
+        },
+        items: [
+            { label: { fr: "Machine Learning", en: "Machine Learning" }, icon: "ML" },
+            { label: { fr: "Deep Learning", en: "Deep Learning" }, icon: "DL" },
+            { label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" }, icon: "AI" },
+            { label: { fr: "Machine Learning", en: "Machine Learning" },
+  logo: "https://api.iconify.design/mdi/brain.svg?color=%23172B4D", logoBg: "#EEE9FA" },
+
+{ label: { fr: "Deep Learning", en: "Deep Learning" },
+  logo: "https://api.iconify.design/mdi/brain-circuit.svg?color=%23172B4D", logoBg: "#EEE9FA" },
+
+{ label: { fr: "Agents intelligents et LLM", en: "Intelligent Agents & LLMs" },
+  logo: "https://cdn.simpleicons.org/openai", logoBg: "#E8EEF7" },
+
+{ label: { fr: "Computer Vision", en: "Computer Vision" },
+  logo: "https://api.iconify.design/mdi/eye-outline.svg?color=%23172B4D", logoBg: "#E5EFF8" },
+
+{ label: { fr: "YOLOv8", en: "YOLOv8" },
+  logo: "https://cdn.simpleicons.org/ultralytics", logoBg: "#FCE9E2" },
+
+{ label: { fr: "LSTM", en: "LSTM" },
+  logo: "https://api.iconify.design/mdi/graph-outline.svg?color=%23172B4D", logoBg: "#EEE9FA" },
+
+{ label: { fr: "Isolation Forest", en: "Isolation Forest" },
+  logo: "https://api.iconify.design/mdi/tree-outline.svg?color=%23172B4D", logoBg: "#E5F1E8" },
+
+{ label: { fr: "MediaPipe", en: "MediaPipe" },
+  logo: "https://cdn.simpleicons.org/mediapipe", logoBg: "#E5EFF8" },
+
+{ label: { fr: "OpenCV", en: "OpenCV" },
+  logo: "https://cdn.simpleicons.org/opencv", logoBg: "#FCE9E2" },
+
+{ label: { fr: "PyTorch Geometric / GNN", en: "PyTorch Geometric / GNN" },
+  logo: "https://cdn.simpleicons.org/pytorch", logoBg: "#FCE9E2" },
+            { label: { fr: "Analyse prédictive", en: "Predictive Analytics" }, tag: true },
+            { label: { fr: "Simulation probabiliste et Monte Carlo", en: "Probabilistic & Monte Carlo Simulation" }, tag: true }
+        ]
     },
-    "Word": {
-        logo: "https://cdn.simpleicons.org/microsoftword",
-        bg: "#E5EDFA"
+    {
+        title: {
+            fr: "Génie industriel et amélioration continue",
+            en: "Industrial Engineering & Continuous Improvement"
+        },
+        items: [
+            { label: { fr: "Lean Management", en: "Lean Management" }, tag: true },
+            { label: { fr: "Six Sigma", en: "Six Sigma" }, tag: true },
+            { label: { fr: "5S", en: "5S" }, tag: true },
+            { label: { fr: "VSM", en: "VSM" }, tag: true },
+            { label: { fr: "Kaizen", en: "Kaizen" }, tag: true },
+            { label: { fr: "AMDEC", en: "FMEA" }, tag: true },
+            { label: { fr: "QRQC, 8D et A3", en: "QRQC, 8D & A3" }, tag: true },
+            { label: { fr: "DMAIC et SIPOC", en: "DMAIC & SIPOC" }, tag: true },
+            { label: { fr: "Gemba et MSA", en: "Gemba & MSA" }, tag: true },
+            { label: { fr: "Cp / Cpk et DPMO", en: "Cp / Cpk & DPMO" }, tag: true },
+            { label: { fr: "GMAO", en: "CMMS" },
+  logo: "https://api.iconify.design/mdi/clipboard-cog-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "TIA Portal", en: "TIA Portal" },
+  logo: "https://api.iconify.design/mdi/factory.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "LabVIEW", en: "LabVIEW" },
+  logo: "https://api.iconify.design/mdi/gauge.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "Arduino", en: "Arduino" },
+  logo: "https://cdn.simpleicons.org/arduino", logoBg: "#DFF3F5" },
+        ]
     },
-    "Access": {
-        logo: "https://cdn.simpleicons.org/microsoftaccess",
-        bg: "#F9E5E8"
+    {
+        title: {
+            fr: "Optimisation, simulation et outils techniques",
+            en: "Optimization, Simulation & Technical Tools"
+        },
+        items: [
+            { label: { fr: "Programmation linéaire en nombres entiers", en: "Integer Linear Programming" }, tag: true },
+            { label: { fr: "Algorithmes génétiques", en: "Genetic Algorithms" }, tag: true },
+            { label: { fr: "Méthodes gloutonnes et programmation dynamique", en: "Greedy Algorithms & Dynamic Programming" }, tag: true },
+            { label: { fr: "AHP, TOPSIS et PROMETHEE", en: "AHP, TOPSIS & PROMETHEE" }, tag: true },
+            { label: { fr: "Arena", en: "Arena" }, icon: "ARENA" },
+            { label: { fr: "PyBullet", en: "PyBullet" }, icon: "PB" },
+            { label: { fr: "MATLAB", en: "MATLAB" }, icon: "MAT" },
+            { label: { fr: "Mathematica", en: "Mathematica" }, icon: "WM" },
+            { label: { fr: "Arena", en: "Arena" },
+  logo: "https://api.iconify.design/mdi/chart-timeline-variant.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "PyBullet", en: "PyBullet" },
+  logo: "https://api.iconify.design/mdi/robot-industrial-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "MATLAB", en: "MATLAB" },
+  logo: "https://cdn.simpleicons.org/mathworks", logoBg: "#FCE9E2" },
+
+{ label: { fr: "Mathematica", en: "Mathematica" },
+  logo: "https://cdn.simpleicons.org/wolframmathematica", logoBg: "#E8EEF7" },
+
+{ label: { fr: "CATIA V5", en: "CATIA V5" },
+  logo: "https://api.iconify.design/mdi/cube-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "FreeCAD", en: "FreeCAD" },
+  logo: "https://cdn.simpleicons.org/freecad", logoBg: "#E8EEF7" },
+
+{ label: { fr: "Impact10", en: "Impact10" },
+  logo: "https://api.iconify.design/mdi/chart-box-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "Matplotlib", en: "Matplotlib" },
+  logo: "https://cdn.simpleicons.org/matplotlib", logoBg: "#E5EFF8" },
+
+{ label: { fr: "Streamlit", en: "Streamlit" },
+  logo: "https://cdn.simpleicons.org/streamlit", logoBg: "#FCE9E2" },
+
+{ label: { fr: "PyQt6", en: "PyQt6" },
+  logo: "https://api.iconify.design/mdi/application-brackets-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+
+{ label: { fr: "Tkinter", en: "Tkinter" },
+  logo: "https://api.iconify.design/mdi/window-maximize.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+        ]
     },
-    "Canva": {
-        logo: "https://cdn.simpleicons.org/canva",
-        bg: "#E5F4F7"
+    {
+        title: {
+            fr: "Gestion de projet et outils collaboratifs",
+            en: "Project Management & Collaboration Tools"
+        },
+        items: [
+            { label: { fr: "Scrum", en: "Scrum" }, tag: true },
+            { label: { fr: "Méthodes agiles", en: "Agile Methods" }, tag: true },
+            { label: { fr: "User Stories", en: "User Stories" }, tag: true },
+            { label: { fr: "Critères d'acceptation", en: "Acceptance Criteria" }, tag: true },
+            { label: { fr: "Planning Poker", en: "Planning Poker" }, tag: true },
+            { label: { fr: "Sprint Planning", en: "Sprint Planning" }, tag: true },
+            { label: { fr: "Burndown Chart", en: "Burndown Chart" }, tag: true },
+            { label: { fr: "Jira", en: "Jira" },
+  logo: "https://cdn.simpleicons.org/jira", logoBg: "#E5EFF8" },
+
+{ label: { fr: "Microsoft Project", en: "Microsoft Project" },
+  logo: "https://api.iconify.design/mdi/microsoft-project.svg?color=%23172B4D", logoBg: "#E5EFF8" },
+
+{ label: { fr: "PowerPoint", en: "PowerPoint" },
+  logo: "https://cdn.simpleicons.org/microsoftpowerpoint", logoBg: "#FCE9E2" },
+
+{ label: { fr: "Word", en: "Word" },
+  logo: "https://cdn.simpleicons.org/microsoftword", logoBg: "#E5EFF8" },
+
+{ label: { fr: "Access", en: "Access" },
+  logo: "https://cdn.simpleicons.org/microsoftaccess", logoBg: "#F8E5E8" },
+
+{ label: { fr: "Canva", en: "Canva" },
+  logo: "https://cdn.simpleicons.org/canva", logoBg: "#E5F3F8" },
+        ]
+    },
+    {
+        title: {
+            fr: "Communication, business et management",
+            en: "Communication, Business & Management"
+        },
+        items: [
+            { label: { fr: "Communication professionnelle", en: "Professional Communication" }, tag: true },
+            { label: { fr: "Prise de parole en public", en: "Public Speaking" }, tag: true },
+            { label: { fr: "Animation et présentation", en: "Event Hosting & Presentation" }, tag: true },
+            { label: { fr: "Coordination", en: "Coordination" }, tag: true },
+            { label: { fr: "Commerce international", en: "International Business" }, tag: true },
+            { label: { fr: "Marketing", en: "Marketing" }, tag: true },
+            { label: { fr: "Négociation commerciale", en: "Business Negotiation" }, tag: true },
+            { label: { fr: "Analyse de marché", en: "Market Analysis" }, tag: true },
+            { label: { fr: "Comptabilité générale", en: "Financial Accounting" }, tag: true },
+            { label: { fr: "Notions de finance", en: "Finance Fundamentals" }, tag: true },
+            { label: { fr: "Management", en: "Management" }, tag: true }
+        ]
     }
-};
+];
+
 
 
 
