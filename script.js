@@ -1399,8 +1399,10 @@ const skillsData = [
             {label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
              logo: "https://cdn.simpleicons.org/odoo",
              logoBg: "#FCE8E4"},
-            { label: { fr: "Odoo 20", en: "Odoo 20" }, icon: "ODOO" },
-            { label: { fr: "Modules OCA", en: "OCA Modules" }, icon: "OCA" },
+            { label: { fr: "Odoo 20", en: "Odoo 20" },logo: "https://cdn.simpleicons.org/odoo",
+             logoBg: "#FCE8E4"},
+            { label: { fr: "Modules OCA", en: "OCA Modules" }, logo: "https://cdn.simpleicons.org/odoo",
+             logoBg: "#FCE8E4",
             
             { label: { fr: "Odoo 18 Community", en: "Odoo 18 Community" },
   logo: "https://cdn.simpleicons.org/odoo", logoBg: "#FCE8E4" },
