@@ -2336,3 +2336,160 @@ updateLanguage("fr");
     });
 
 })();
+
+
+(function initNetworkBackground() {
+
+    const canvas = document.getElementById("network-background");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationId;
+
+    const mouse = {
+        x: null,
+        y: null,
+        radius: 140
+    };
+
+    const colors = {
+        navy: "23, 54, 93",
+        gold: "182, 154, 112"
+    };
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createParticles();
+        drawNetwork();
+    }
+
+    function createParticles() {
+        particles = [];
+
+        const count = Math.min(
+            Math.floor((width * height) / 11000),
+            110
+        );
+
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                radius: Math.random() * 1.5 + 1
+            });
+        }
+    }
+
+    function drawNetwork() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Déplacement doux des particules
+        particles.forEach(p => {
+
+            if (!reduceMotion) {
+                p.x += p.vx;
+                p.y += p.vy;
+            }
+
+            // Réapparition de l'autre côté de l'écran
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            if (p.y < 0) p.y = height;
+            if (p.y > height) p.y = 0;
+
+            // Interaction avec la souris
+            if (mouse.x !== null && !reduceMotion) {
+                const dx = p.x - mouse.x;
+                const dy = p.y - mouse.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < mouse.radius && distance > 0) {
+                    const force = (mouse.radius - distance) / mouse.radius;
+                    p.x += (dx / distance) * force * 1.2;
+                    p.y += (dy / distance) * force * 1.2;
+                }
+            }
+        });
+
+        // Dessiner les lignes entre les particules proches
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+
+                const p1 = particles[i];
+                const p2 = particles[j];
+
+                const dx = p1.x - p2.x;
+                const dy = p1.y - p2.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 130) {
+                    const opacity = (1 - distance / 130) * 0.22;
+
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.strokeStyle = `rgba(${colors.navy}, ${opacity})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // Dessiner les points
+        particles.forEach((p, index) => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+            const color = index % 5 === 0
+                ? colors.gold
+                : colors.navy;
+
+            ctx.fillStyle = `rgba(${color}, 0.38)`;
+            ctx.fill();
+        });
+    }
+
+    function animate() {
+        drawNetwork();
+        animationId = requestAnimationFrame(animate);
+    }
+
+    document.addEventListener("mousemove", event => {
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+    });
+
+    document.addEventListener("mouseleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+
+    if (!reduceMotion) {
+        animate();
+    }
+
+})();
