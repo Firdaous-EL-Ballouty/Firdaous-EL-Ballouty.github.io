@@ -1540,42 +1540,29 @@ const skillsData = [
             { label: { fr: "Algorithmes génétiques", en: "Genetic Algorithms" }, tag: true },
             { label: { fr: "Méthodes gloutonnes et programmation dynamique", en: "Greedy Algorithms & Dynamic Programming" }, tag: true },
             { label: { fr: "AHP, TOPSIS et PROMETHEE", en: "AHP, TOPSIS & PROMETHEE" }, tag: true },
-            { label: { fr: "Arena", en: "Arena" }, icon: "ARENA" },
-            { label: { fr: "PyBullet", en: "PyBullet" }, icon: "PB" },
-            { label: { fr: "MATLAB", en: "MATLAB" }, icon: "MAT" },
-            { label: { fr: "Mathematica", en: "Mathematica" }, icon: "WM" },
+            
             { label: { fr: "Arena", en: "Arena" },
-  logo: "https://api.iconify.design/mdi/chart-timeline-variant.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "PyBullet", en: "PyBullet" },
-  logo: "https://api.iconify.design/mdi/robot-industrial-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "MATLAB", en: "MATLAB" },
-  logo: "https://cdn.simpleicons.org/mathworks", logoBg: "#FCE9E2" },
-
-{ label: { fr: "Mathematica", en: "Mathematica" },
-  logo: "https://cdn.simpleicons.org/wolframmathematica", logoBg: "#E8EEF7" },
-
-{ label: { fr: "CATIA V5", en: "CATIA V5" },
-  logo: "https://api.iconify.design/mdi/cube-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "FreeCAD", en: "FreeCAD" },
-  logo: "https://cdn.simpleicons.org/freecad", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Impact10", en: "Impact10" },
-  logo: "https://api.iconify.design/mdi/chart-box-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Matplotlib", en: "Matplotlib" },
-  logo: "https://cdn.simpleicons.org/matplotlib", logoBg: "#E5EFF8" },
-
-{ label: { fr: "Streamlit", en: "Streamlit" },
-  logo: "https://cdn.simpleicons.org/streamlit", logoBg: "#FCE9E2" },
-
-{ label: { fr: "PyQt6", en: "PyQt6" },
-  logo: "https://api.iconify.design/mdi/application-brackets-outline.svg?color=%23172B4D", logoBg: "#E8EEF7" },
-
-{ label: { fr: "Tkinter", en: "Tkinter" },
-  logo: "https://api.iconify.design/mdi/window-maximize.svg?color=%23172B4D", logoBg: "#E8EEF7" },
+             logo: "https://img-c.udemycdn.com/course/480x270/6588071_0797_4.jpg?w=3840&q=75", logoBg: "#E8EEF7" },
+            { label: { fr: "PyBullet", en: "PyBullet" },
+             logo: "https://pybullet-industrial.readthedocs.io/en/latest/_static/header_logo.png", logoBg: "#E8EEF7" },
+            { label: { fr: "MATLAB", en: "MATLAB" },
+             logo: "https://icon2.cleanpng.com/20181113/zfu/kisspng-logo-karlovac-brand-graphic-design-font-matlab-1713923161456.webp", logoBg: "#FCE9E2" },
+            { label: { fr: "Mathematica", en: "Mathematica" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVipKMzCn0J1Rrxky4ZVryKJJp1N54LwyKDpgxA8NyxW397sQFb1diODg&s=10", logoBg: "#E8EEF7" },
+            { label: { fr: "CATIA V5", en: "CATIA V5" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL51Ouu8Pq25UPF4LPTxd6lDTghd6TECTjbBGuGhpFKQ&s=10", logoBg: "#E8EEF7" },
+            { label: { fr: "FreeCAD", en: "FreeCAD" },
+             logo: "https://repository-images.githubusercontent.com/5736080/982c5fba-1a6f-4547-a430-96fbb275e6d0", logoBg: "#E8EEF7" },
+            { label: { fr: "Impact10", en: "Impact10" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNjg-GcyNB3oyK9BuFnD7YOQgUQ2dECJtQ7L6QMUs9_w&s=10", logoBg: "#E8EEF7" },
+            { label: { fr: "Matplotlib", en: "Matplotlib" },
+             logo: "https://miro.medium.com/1*I0t-fLjyUZ3XnJLRW1B-uQ.png", logoBg: "#E5EFF8" },
+            { label: { fr: "Streamlit", en: "Streamlit" },
+             logo: "https://cdn.simpleicons.org/streamlit", logoBg: "#FCE9E2" },
+            { label: { fr: "PyQt6", en: "PyQt6" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTf8e1Pqx8iRF1Kb9MImgEC2Ie-KFcnj3n_te1qzHvDB3lCXI_M8ech5M&s=10", logoBg: "#E8EEF7" },
+            { label: { fr: "Tkinter", en: "Tkinter" },
+             logo: "https://w7.pngwing.com/pngs/679/344/png-transparent-wing-ide-integrated-development-environment-python-computer-software-eric-raspberry-miscellaneous-monochrome-computer-program-thumbnail.png", logoBg: "#E8EEF7" },
         ]
     },
     {
@@ -1595,19 +1582,17 @@ const skillsData = [
   logo: "https://cdn.simpleicons.org/jira", logoBg: "#E5EFF8" },
 
 { label: { fr: "Microsoft Project", en: "Microsoft Project" },
-  logo: "https://api.iconify.design/mdi/microsoft-project.svg?color=%23172B4D", logoBg: "#E5EFF8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVUD0Rri2yQiULox_JfN0lj_9cuzZZXpTUVlXpkJJIkXNZXUaJibtp_19t&s=10", logoBg: "#E5EFF8" },
 
 { label: { fr: "PowerPoint", en: "PowerPoint" },
-  logo: "https://cdn.simpleicons.org/microsoftpowerpoint", logoBg: "#FCE9E2" },
+  logo: "https://i.pinimg.com/originals/cf/74/19/cf741943a09cb0a856a6522677dcaac0.jpg?nii=t", logoBg: "#FCE9E2" },
 
 { label: { fr: "Word", en: "Word" },
-  logo: "https://cdn.simpleicons.org/microsoftword", logoBg: "#E5EFF8" },
+  logo: "https://static.vecteezy.com/system/resources/thumbnails/017/396/823/small/microsoft-word-mobile-apps-logo-free-png.png", logoBg: "#E5EFF8" },
 
 { label: { fr: "Access", en: "Access" },
-  logo: "https://cdn.simpleicons.org/microsoftaccess", logoBg: "#F8E5E8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJtCbMbbbHPF6hJKaxdQcKb17xjCsMPo3C4EXUQ5qIsaQf0niJ_BzlRau3&s=10", logoBg: "#F8E5E8" },
 
-{ label: { fr: "Canva", en: "Canva" },
-  logo: "https://cdn.simpleicons.org/canva", logoBg: "#E5F3F8" },
         ]
     },
     {
