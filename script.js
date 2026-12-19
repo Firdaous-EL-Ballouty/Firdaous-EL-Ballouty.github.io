@@ -1586,10 +1586,10 @@ const skillsData = [
   logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6nxFohQQIA1T9esyEizB5ol4dMkoD3Lb6MgBHIBokYQ&s=10", logoBg: "#E5EFF8" },
 
 { label: { fr: "PowerPoint", en: "PowerPoint" },
-  logo: "https://static.vecteezy.com/system/resources/thumbnails/038/600/538/small/powerpoint-icon-microsoft-logo-office-app-presentation-computer-file-program-symbol-work-application-concept-document-free-vector.jpg", logoBg: "#FCE9E2" },
+  logo: "https://www.logo.wine/a/logo/Microsoft_PowerPoint/Microsoft_PowerPoint-Logo.wine.svg", logoBg: "#FCE9E2" },
 
 { label: { fr: "Word", en: "Word" },
-  logo: "https://static.vecteezy.com/system/resources/thumbnails/017/396/823/small/microsoft-word-mobile-apps-logo-free-png.png", logoBg: "#E5EFF8" },
+  logo: "https://download.logo.wine/logo/Microsoft_Word/Microsoft_Word-Logo.wine.png", logoBg: "#E5EFF8" },
 
 { label: { fr: "Access", en: "Access" },
   logo: "https://www.logo.wine/a/logo/Microsoft_Access/Microsoft_Access-Logo.wine.svg", logoBg: "#F8E5E8" },
