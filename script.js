@@ -1434,11 +1434,14 @@ const skillsData = [
             { label: { fr: "MySQL", en: "MySQL" },
              logo: "https://cdn.simpleicons.org/mysql", logoBg: "#E3F2F8" },
             { label: { fr: "SQLite", en: "SQLite" },
-             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS34rDZg4TGkvDOeVb4AreeNyapCzaDOsYXZEVHI99ndN6wSD0Jk0dztTf&s=10", logoBg: "#E8F1FA" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzi9irf1MmIt8Xcvt31Ra2sY0IHU0xRNLA3ubUrx-RXA&s=10", logoBg: "#E8F1FA" },
             { label: { fr: "C", en: "C" },
              logo: "https://www.pngfind.com/pngs/m/280-2802676_c-language-global-or-external-variables-with-examples.png", logoBg: "#E8EEF7" },
             { label: { fr: "HTML", en: "HTML" },
              logo: "https://cdn.simpleicons.org/html5", logoBg: "#FCE9E2" },
+            { label: { fr: "PostgreSQL", en: "PostgreSQL" },
+             logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrfTk_KbMLyRjIG-IcuHiGp8OBl-AYJnnLpAAoOZegXw&s=10", logoBg: "#FCE9E2" },
+            
 
 { label: { fr: "Pandas", en: "Pandas" },
   logo: "https://cdn.simpleicons.org/pandas", logoBg: "#EEE9FA" },
@@ -1454,7 +1457,7 @@ const skillsData = [
 
 
 { label: { fr: "Excel avancé", en: "Advanced Excel" },
-  logo: "https://e7.pngegg.com/pngimages/60/140/png-clipart-excel-logo-excel-logo-generated-tool-thumbnail.png", logoBg: "#E2F2E9" },
+  logo: "https://png.pngtree.com/element_our/sm/20180627/sm_5b33460f04516.jpg", logoBg: "#E2F2E9" },
 
 { label: { fr: "VBA", en: "VBA" },
   logo: "https://www.svgrepo.com/show/374159/vba.svg", logoBg: "#E2F2E9" },
@@ -1544,7 +1547,7 @@ const skillsData = [
             { label: { fr: "PyBullet", en: "PyBullet" },
              logo: "https://pybullet-industrial.readthedocs.io/en/latest/_static/header_logo.png", logoBg: "#E8EEF7" },
             { label: { fr: "MATLAB", en: "MATLAB" },
-             logo: "https://icon2.cleanpng.com/20181113/zfu/kisspng-logo-karlovac-brand-graphic-design-font-matlab-1713923161456.webp", logoBg: "#FCE9E2" },
+             logo: "https://w7.pngwing.com/pngs/710/577/png-transparent-matlab-symbol-thumbnail.png", logoBg: "#FCE9E2" },
             { label: { fr: "Mathematica", en: "Mathematica" },
              logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVipKMzCn0J1Rrxky4ZVryKJJp1N54LwyKDpgxA8NyxW397sQFb1diODg&s=10", logoBg: "#E8EEF7" },
             { label: { fr: "CATIA V5", en: "CATIA V5" },
