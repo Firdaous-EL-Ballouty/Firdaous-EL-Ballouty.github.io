@@ -1583,16 +1583,16 @@ const skillsData = [
   logo: "https://cdn.simpleicons.org/jira", logoBg: "#E5EFF8" },
 
 { label: { fr: "Microsoft Project", en: "Microsoft Project" },
-  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVUD0Rri2yQiULox_JfN0lj_9cuzZZXpTUVlXpkJJIkXNZXUaJibtp_19t&s=10", logoBg: "#E5EFF8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStHPyxJugs9NHpK63cMSqOFbpNkN1ac8kJufr5cJE3_Q&s=10", logoBg: "#E5EFF8" },
 
 { label: { fr: "PowerPoint", en: "PowerPoint" },
-  logo: "https://i.pinimg.com/originals/cf/74/19/cf741943a09cb0a856a6522677dcaac0.jpg?nii=t", logoBg: "#FCE9E2" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-xFMV7m_al_G3uMvqvYPmjtZjPqBQqBMhTAkawEIIwQ&s=10", logoBg: "#FCE9E2" },
 
 { label: { fr: "Word", en: "Word" },
   logo: "https://static.vecteezy.com/system/resources/thumbnails/017/396/823/small/microsoft-word-mobile-apps-logo-free-png.png", logoBg: "#E5EFF8" },
 
 { label: { fr: "Access", en: "Access" },
-  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJtCbMbbbHPF6hJKaxdQcKb17xjCsMPo3C4EXUQ5qIsaQf0niJ_BzlRau3&s=10", logoBg: "#F8E5E8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOqMdm3O4Iu2RHXNBaukerUFgpCDdlA1ZwBnvpCSV8pA&s=10", logoBg: "#F8E5E8" },
 
         ]
     },
