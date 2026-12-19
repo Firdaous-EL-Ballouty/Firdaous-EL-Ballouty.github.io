@@ -25,7 +25,7 @@ const translations = {
         downloadCV: "Télécharger mon CV",
 
         aboutTitle: "À propos de moi",
-        aboutText: "Étudiante en dernière année du cycle ingénieur en Génie Industriel et Logistique, option Systèmes d'Information et Consulting à l'ENSA Tanger. En parallèle, je poursuis un cursus de cinq ans en Commerce International à l'ENCG Tanger. Cette double formation me permet d'aborder les problématiques des organisations sous un angle à la fois technique et business. Je m'intéresse particulièrement aux systèmes d'information, aux solutions ERP, à la transformation digitale, à l'analyse des données et à l'optimisation des processus métier.",
+        aboutText: "Élève-ingénieure en dernière année de Génie Industriel et Logistique à l’ENSA Tanger, je poursuis en parallèle un cursus en Commerce International à l’ENCG Tanger.À la croisée de l’ingénierie, du business et de la technologie, je m’intéresse au conseil en systèmes d’information, à la transformation digitale et aux applications de la Data et de l’IA pour améliorer la performance des organisations.Recherche de stage PFE | Février 2027 | Mobilité France entière",
 
         skillsTitle: "Compétences",
         projectsTitle: "Projets académiques",
@@ -81,7 +81,7 @@ const translations = {
         downloadCV: "Download my CV",
 
         aboutTitle: "About Me",
-        aboutText: "I am a final-year Industrial Engineering and Logistics student, specializing in Information Systems and Consulting at ENSA Tangier. Alongside this, I am pursuing a five-year degree program in International Business at ENCG Tangier. This dual academic background allows me to approach organizational challenges from both technical and business perspectives. My main interests include information systems, ERP solutions, digital transformation, data analytics and business process optimization.",
+        aboutText: "Final-year Industrial Engineering and Logistics student at ENSA Tangier, simultaneously pursuing studies in International Business at ENCG Tangier.At the intersection of engineering, business, and technology, I am interested in Information Systems Consulting, Digital Transformation, and leveraging Data and AI to enhance organizational performance.**Seeking a Final-Year Internship (PFE) | February 2027 | Open to opportunities throughout France**",
 
         skillsTitle: "Skills",
         projectsTitle: "Academic Projects",
