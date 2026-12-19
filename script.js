@@ -1583,16 +1583,16 @@ const skillsData = [
   logo: "https://cdn.simpleicons.org/jira", logoBg: "#E5EFF8" },
 
 { label: { fr: "Microsoft Project", en: "Microsoft Project" },
-  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStHPyxJugs9NHpK63cMSqOFbpNkN1ac8kJufr5cJE3_Q&s=10", logoBg: "#E5EFF8" },
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6nxFohQQIA1T9esyEizB5ol4dMkoD3Lb6MgBHIBokYQ&s=10", logoBg: "#E5EFF8" },
 
 { label: { fr: "PowerPoint", en: "PowerPoint" },
-  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-xFMV7m_al_G3uMvqvYPmjtZjPqBQqBMhTAkawEIIwQ&s=10", logoBg: "#FCE9E2" },
+  logo: "https://static.vecteezy.com/system/resources/thumbnails/038/600/538/small/powerpoint-icon-microsoft-logo-office-app-presentation-computer-file-program-symbol-work-application-concept-document-free-vector.jpg", logoBg: "#FCE9E2" },
 
 { label: { fr: "Word", en: "Word" },
   logo: "https://static.vecteezy.com/system/resources/thumbnails/017/396/823/small/microsoft-word-mobile-apps-logo-free-png.png", logoBg: "#E5EFF8" },
 
 { label: { fr: "Access", en: "Access" },
-  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOqMdm3O4Iu2RHXNBaukerUFgpCDdlA1ZwBnvpCSV8pA&s=10", logoBg: "#F8E5E8" },
+  logo: "https://www.logo.wine/a/logo/Microsoft_Access/Microsoft_Access-Logo.wine.svg", logoBg: "#F8E5E8" },
 
         ]
     },
