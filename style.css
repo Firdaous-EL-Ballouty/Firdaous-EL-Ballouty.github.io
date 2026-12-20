@@ -3186,3 +3186,139 @@ body {
         font-size: 15px;
     }
 }
+
+
+
+/* =================================
+   AJUSTEMENT FINAL DE L'ACCUEIL
+================================= */
+
+/* Réduire la hauteur de la zone bleu marine */
+#home {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 45px 0 55px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Organisation générale */
+#home .home-content {
+    max-width: 1120px;
+    width: 100%;
+    padding: 20px 5%;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 45px;
+    align-items: center;
+}
+
+/* Partie texte */
+#home .home-text {
+    min-width: 0;
+    text-align: left;
+}
+
+/* Nom sur une seule ligne */
+#home .home-text h1 {
+    font-size: clamp(32px, 3.2vw, 46px);
+    line-height: 1.2;
+    white-space: nowrap;
+    margin: 15px 0 22px;
+}
+
+/* Titre professionnel */
+#home .home-text h2 {
+    font-size: 21px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+/* Présentation */
+#home .home-text > p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Boutons */
+#home .home-buttons {
+    margin-top: 25px;
+    gap: 14px;
+}
+
+/* Photo plus petite */
+#home .home-photo {
+    width: 230px;
+    justify-self: center;
+}
+
+#home .profile-photo {
+    width: 210px;
+    height: 270px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    border-width: 2px;
+    border-radius: 18px;
+}
+
+/* Adaptation tablette et mobile */
+@media (max-width: 900px) {
+    #home .home-content {
+        grid-template-columns: minmax(0, 1fr) 200px;
+        gap: 25px;
+    }
+
+    #home .home-text h1 {
+        font-size: 34px;
+    }
+
+    #home .home-photo {
+        width: 200px;
+    }
+
+    #home .profile-photo {
+        width: 190px;
+        height: 245px;
+    }
+}
+
+@media (max-width: 650px) {
+    #home {
+        padding: 35px 0 45px !important;
+    }
+
+    #home .home-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 20px 7%;
+    }
+
+    #home .home-text {
+        text-align: center;
+    }
+
+    #home .home-text h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        white-space: normal;
+    }
+
+    #home .home-text h2,
+    #home .home-text > p {
+        text-align: center;
+    }
+
+    #home .home-buttons {
+        justify-content: center;
+    }
+
+    #home .home-photo {
+        width: 180px;
+    }
+
+    #home .profile-photo {
+        width: 180px;
+        height: 225px;
+    }
+}
