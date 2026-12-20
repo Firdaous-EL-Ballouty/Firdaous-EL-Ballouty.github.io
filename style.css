@@ -3129,3 +3129,12 @@ body {
         height: 270px;
     }
 }
+
+/* Ajustement de la photo */
+.profile-photo {
+    width: 280px;
+    height: 350px;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
