@@ -3029,7 +3029,51 @@ body {
 }
 
 
-/* Photo de profil - Accueil */
+
+/* ACCUEIL : présentation en deux colonnes */
+
+#home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+}
+
+.home-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 5%;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.home-text {
+    text-align: left;
+}
+
+.home-text h1 {
+    text-align: left;
+}
+
+.home-text h2 {
+    text-align: left;
+}
+
+.home-text > p {
+    text-align: left;
+    line-height: 1.8;
+}
+
+.home-buttons {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+/* Photo */
 .home-photo {
     display: flex;
     justify-content: center;
@@ -3037,13 +3081,15 @@ body {
 }
 
 .profile-photo {
-    width: 280px;
-    height: 340px;
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 420px;
     object-fit: cover;
     object-position: center 35%;
     border: 3px solid var(--gold);
-    border-radius: 18px;
-    box-shadow: 0 12px 30px rgba(23, 54, 93, 0.15);
+    border-radius: 22px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
     transition: transform 0.3s ease;
 }
 
@@ -3051,7 +3097,33 @@ body {
     transform: translateY(-5px);
 }
 
+/* Version mobile */
 @media (max-width: 768px) {
+
+    #home {
+        text-align: center;
+    }
+
+    .home-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 7%;
+    }
+
+    .home-text {
+        text-align: center;
+    }
+
+    .home-text h1,
+    .home-text h2,
+    .home-text > p {
+        text-align: center;
+    }
+
+    .home-buttons {
+        justify-content: center;
+    }
+
     .profile-photo {
         width: 220px;
         height: 270px;
