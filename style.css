@@ -2939,3 +2939,91 @@ body {
     pointer-events: none;
     display: block;
 }
+
+/* SECTION CV */
+.cv-section {
+    padding: 80px 5%;
+    background: #F5F1E8;
+    scroll-margin-top: 90px;
+}
+
+.cv-container {
+    max-width: 1000px;
+    margin: 35px auto 0;
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(23, 54, 93, 0.08);
+}
+
+.cv-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 25px;
+    border-bottom: 1px solid #EAE6DE;
+}
+
+.cv-file-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cv-file-info > span {
+    background: #F5F1E8;
+    color: var(--navy);
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.cv-file-info h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.cv-file-info p {
+    color: #777;
+    font-size: 12px;
+    margin: 0;
+}
+
+.cv-download-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.cv-download-button:hover {
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+
+.cv-viewer {
+    display: block;
+    width: 100%;
+    height: 850px;
+    border: none;
+    background: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .cv-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cv-viewer {
+        height: 600px;
+    }
+}
