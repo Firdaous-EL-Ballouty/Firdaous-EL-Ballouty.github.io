@@ -3027,3 +3027,33 @@ body {
         height: 600px;
     }
 }
+
+
+/* Photo de profil - Accueil */
+.home-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-photo {
+    width: 280px;
+    height: 340px;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(23, 54, 93, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.profile-photo:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .profile-photo {
+        width: 220px;
+        height: 270px;
+    }
+}
