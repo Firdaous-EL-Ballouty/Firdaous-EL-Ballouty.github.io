@@ -1,181 +1,286 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Firdaous El Ballouty, génie industriel et systèmes d'information</title>
-<meta name="author" content="Firdaous El Ballouty">
-<meta name="description" content="Élève-ingénieure à l'ENSA Tanger, je relie l'atelier au système d'information : ERP, MES, données et aide à la décision. Stage PFE dès février 2027, France entière.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Firdaous El Ballouty, génie industriel et systèmes d'information">
-<meta property="og:description" content="ERP, MES, données et aide à la décision. Stage PFE dès février 2027, France entière.">
-<meta property="og:url" content="https://firdaous-el-ballouty.github.io/">
-<meta property="og:image" content="https://firdaous-el-ballouty.github.io/assets/images/firdaous.jpeg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M16%2017l13%206-13%206-13-6z%22%20fill%3D%22%23c93f18%22%2F%3E%3Cpath%20d%3D%22M16%2010l13%206-13%206-13-6z%22%20fill%3D%22%23ffc845%22%2F%3E%3Cpath%20d%3D%22M16%203l13%206-13%206-13-6z%22%20fill%3D%22%231c62d6%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Firdaous EL BALLOUTY">
+    <meta name="description" content="Portfolio de Firdaous EL BALLOUTY, élève-ingénieure en génie industriel et systèmes d'information. Stage PFE dès février 2027, France entière.">
+    <title>Firdaous EL BALLOUTY | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 </head>
+
 <body>
-<a class="skip" href="#projets" data-en="Skip to projects">Aller aux projets</a>
+    <canvas id="network-background" aria-hidden="true"></canvas>
+    <!-- Curseur personnalisé -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+    <header>
+        <nav>
+            <a href="#home" class="logo">FEB.</a>
 
-<header class="top">
-  <a class="brand" href="#accueil">Firdaous El Ballouty</a>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav">
-    <a href="#profil" data-en="Profile">Profil</a>
-    <a href="#projets" data-en="Projects">Projets</a>
-    <a href="#defi" data-en="Truck challenge">Défi camion</a>
-    <a href="#experiences" data-en="Experience">Expériences</a>
-    <a href="#competences" data-en="Skills">Compétences</a>
-    <a href="#formation" data-en="Education">Formation</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="lang" type="button" aria-label="Switch to English">EN</button>
-</header>
+            <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
 
-<main>
-<section class="factory" id="accueil">
-  <div class="stage">
-    <svg id="plant" viewBox="0 0 640 760" role="img" aria-label="Usine en cinq étages : atelier, exécution, ERP, données, décision" data-en-label="Five-storey factory: shop floor, execution, ERP, data, decision"></svg>
-    <div class="floors" role="group" aria-label="Étages" data-en-label="Floors"></div>
-  </div>
-  <div class="steps">
-    <article class="step hero" data-step="0">
-      <img class="face" src="assets/images/firdaous.jpeg" width="84" height="84" alt="">
-      <h1>Firdaous El&nbsp;Ballouty</h1>
-      <p class="lead" data-en="Engineering student in industrial engineering and information systems. I connect what happens on the shop floor to what gets decided in the office.">Élève-ingénieure en génie industriel et systèmes d'information. Je relie ce qui se passe à l'atelier à ce qui se décide au bureau.</p>
-      <p class="open" data-en="Looking for a final-year internship from February 2027, anywhere in France">En recherche d'un stage PFE dès février 2027, partout en France</p>
-      <p class="actions">
-        <a class="btn" href="#projets" data-en="See my projects">Voir mes projets</a>
-        <a class="btn ghost" href="assets/documents/CV_Firdaous_EL_BALLOUTY.pdf.pdf" target="_blank" rel="noopener" data-en="Open my CV (PDF, French)">Ouvrir mon CV (PDF)</a>
-      </p>
-      <p class="hint" data-en="Scroll to open the factory floor by floor.">Faites défiler pour ouvrir l'usine étage par étage.</p>
-    </article>
-    <article class="step" data-step="1">
-      <h2 data-en="It all starts on the shop floor">Tout commence à l'atelier</h2>
-      <p data-en="At Lear Corporation, I wrote a Python tool that turns UCS files into structured cutting sheets and flags inconsistencies. In class, I programmed an S7-1200 PLC and simulated a production line in Arena.">Chez Lear Corporation, j'ai développé un outil Python qui convertit les fichiers UCS en fiches de coupe structurées et signale les incohérences. En projet, j'ai programmé un automate S7-1200 et simulé une ligne de production sous Arena.</p>
-      <p><a href="#experiences" data-en="Read about the Lear internship">Lire le stage chez Lear</a></p>
-    </article>
-    <article class="step" data-step="2">
-      <h2 data-en="The MES follows every order">Le MES suit chaque ordre</h2>
-      <p data-en="On Productys Manager, I modelled a site with three production lines, its equipment, stoppage causes and batches, up to the launch of a manufacturing order.">Sur Productys Manager, j'ai modélisé un site et ses trois lignes de production, avec équipements, causes d'arrêt et lots, jusqu'au lancement d'un ordre de fabrication.</p>
-      <p><button class="link" data-open="mes-productys" data-en="Open the MES project">Ouvrir le projet MES</button></p>
-    </article>
-    <article class="step" data-step="3">
-      <h2 data-en="The ERP makes departments talk">L'ERP fait parler les services entre eux</h2>
-      <p data-en="Purchasing, sales, inventory, manufacturing, invoicing: I configured them in Odoo 18 for a food company, then added an assistant that answers questions and acts once the user confirms.">Achats, ventes, stocks, fabrication, facturation : je les ai configurés dans Odoo 18 pour une entreprise agroalimentaire, puis j'y ai ajouté un assistant qui répond aux questions et agit après confirmation.</p>
-      <p><button class="link" data-open="odoo-chatbot" data-en="Open the Odoo assistant project">Ouvrir le projet d'assistant Odoo</button></p>
-    </article>
-    <article class="step" data-step="4">
-      <h2 data-en="Data gives an early warning">Les données préviennent avant la panne</h2>
-      <p data-en="With SAMP, I analysed 21 sensors from NASA's engine dataset to detect anomalies and estimate remaining useful life, with an average error of 64 cycles.">Avec SAMP, j'ai analysé 21 capteurs du jeu de données moteurs de la NASA pour détecter les anomalies et estimer la durée de vie restante, avec une erreur moyenne de 64 cycles.</p>
-      <p><button class="link" data-open="samp" data-en="Open the SAMP project">Ouvrir le projet SAMP</button></p>
-    </article>
-    <article class="step" data-step="5">
-      <h2 data-en="At the top, someone decides">Tout en haut, on décide</h2>
-      <p data-en="Which products go in which truck? With 24 products and 5 trucks, my optimisation model reaches 91.25% of the available value. My business degree at ENCG helps me explain that kind of result to those who decide.">Quels produits dans quel camion ? Avec 24 références et 5 camions, mon modèle atteint 91,25 % de la valeur disponible. Mon cursus en commerce à l'ENCG m'aide à expliquer ce type de résultat à ceux qui décident.</p>
-      <p><a href="#defi" data-en="Try loading the truck yourself">Essayer de charger le camion</a></p>
-    </article>
-  </div>
-</section>
+            <div class="nav-links" id="nav-links">
+                <a href="#home" data-i18n="home">Accueil</a>
+                <a href="#about" data-i18n="about">À propos</a>
+                <a href="#skills" data-i18n="skills">Compétences</a>
+                <a href="#projects" data-i18n="projects">Projets</a>
+                <a href="#experience" data-i18n="experience">Expériences</a>
+                <a href="#education" data-i18n="education">Formation</a>
+                <a href="#certifications" data-i18n="certifications">Certifications</a>
+                <a href="#engagements" data-i18n="navEngagements">Engagements</a>
+                <a href="#contact" data-i18n="contact">Contact</a>
+            </div>
 
-<section class="wrap profile" id="profil">
-  <img src="assets/images/firdaous.jpeg" width="400" height="400" alt="Portrait de Firdaous El Ballouty">
-  <div>
-    <h2 data-en="Two schools, one trade">Deux écoles, un même métier</h2>
-    <p class="big" data-en="I am in my final year of industrial engineering and logistics at ENSA Tangier, and I study international business at ENCG Tangier in parallel.">Je termine mon cycle d'ingénieur en génie industriel et logistique à l'ENSA Tanger et je suis en parallèle un cursus en commerce international à l'ENCG Tanger.</p>
-    <p data-en="At the crossroads of engineering, business and technology, I am aiming for information systems consulting: understanding a need, modelling the process, then choosing and setting up the right tool. Data and AI interest me when they improve how an organisation performs.">À la croisée de l'ingénierie, du business et de la technologie, je vise le conseil en systèmes d'information : comprendre un besoin, modéliser le processus, puis choisir et paramétrer le bon outil. La data et l'IA m'intéressent quand elles améliorent la performance d'une organisation.</p>
-    <dl class="facts">
-      <div><dt data-en="Looking for">Recherche</dt><dd data-en="Final-year internship (PFE)">Stage de fin d'études (PFE)</dd></div>
-      <div><dt data-en="Available">Disponible</dt><dd data-en="February 2027">Février 2027</dd></div>
-      <div><dt data-en="Location">Mobilité</dt><dd data-en="All of France">France entière</dd></div>
-      <div><dt data-en="Languages">Langues</dt><dd data-en="Arabic (native), French and English (fluent), Spanish and German (beginner)">Arabe (natif), français et anglais (courant), espagnol et allemand (débutant)</dd></div>
-    </dl>
-  </div>
-</section>
+            <button id="language-toggle" type="button">EN</button>
+        </nav>
+    </header>
 
-<section class="projects" id="projets">
-  <div class="wrap">
-    <h2 data-en="Projects">Projets</h2>
-    <p class="sub" data-en="Each colour matches a floor of the factory. Pick one to filter.">Chaque couleur correspond à un étage de l'usine. Choisissez-en un pour filtrer.</p>
-    <div class="filters" role="group" aria-label="Filtrer les projets" data-en-label="Filter projects"></div>
-    <div id="features"></div>
-    <div id="cards"></div>
-    <h3 id="more-title" data-en="Other work">Autres travaux</h3>
-    <div id="more"></div>
-  </div>
-</section>
+    <main>
 
-<section class="dock" id="defi">
-  <div class="wrap">
-    <h2 data-en="Can you beat my solver?">Battrez-vous mon solveur ?</h2>
-    <p class="sub" data-en="Fill the truck with as much value as you can without exceeding pallets, weight or volume. It is a small version, with made-up goods, of my MMKP project (24 products, 5 trucks).">Chargez le camion avec le plus de valeur possible sans dépasser les palettes, le poids ni le volume. C'est une version réduite, avec des marchandises inventées, de mon projet MMKP (24 références, 5 camions).</p>
-    <svg id="truck" viewBox="0 0 1000 270" role="img" aria-label="Camion en cours de chargement" data-en-label="Truck being loaded"></svg>
-    <div class="gauges" id="gauges"></div>
-    <div class="goods" id="goods"></div>
-    <div class="verdict">
-      <p id="verdict" aria-live="polite"></p>
-      <button class="btn" id="solve" type="button" data-en="Show the best load">Montrer le chargement optimal</button>
-      <button class="btn ghost" id="empty" type="button" data-en="Empty the truck">Vider le camion</button>
-      <button class="link" data-open="mmkp" data-en="Open the real project">Ouvrir le vrai projet</button>
+        
+
+        
+<section id="home">
+
+    <div class="home-content">
+
+        <!-- Colonne gauche : présentation -->
+        <div class="home-text">
+
+            <p data-i18n="welcome">
+                PORTFOLIO PROFESSIONNEL & ACADÉMIQUE
+            </p>
+
+            <h1>Firdaous EL BALLOUTY</h1>
+
+            <h2 data-i18n="subtitle">
+                Génie Industriel | Systèmes d'Information & Consulting
+            </h2>
+
+            <p data-i18n="introduction">
+                Je m'intéresse à la transformation digitale, aux systèmes d'information et à l'analyse des données.
+            </p>
+
+            <p class="home-status" data-i18n="status">
+                Recherche de stage PFE, février 2027, France entière
+            </p>
+
+            <div class="home-buttons">
+
+                <a href="#cv" class="cv-button">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="20" height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6"/>
+                        <path d="M8 13h8"/>
+                        <path d="M8 17h8"/>
+                    </svg>
+                    <span data-i18n="seeCV">Consulter mon CV</span>
+                </a>
+
+                <a href="#projects" class="main-button" data-i18n="discover">
+                    Découvrir mes projets
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Colonne droite : photo -->
+        <div class="home-photo">
+            <img src="assets/images/firdaous.jpeg"
+                 alt="Firdaous EL BALLOUTY"
+                 class="profile-photo">
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<section class="wrap" id="experiences">
-  <h2 data-en="Experience">Expériences</h2>
-  <div id="jobs"></div>
+
+
+        <!-- NOUVEAU : L'USINE EN CINQ ÉTAGES -->
+        <section id="factory">
+            <h2 data-i18n="factoryTitle">Mon profil en cinq étages</h2>
+            <p data-i18n="factoryIntro">Dans une entreprise, l'information monte étage par étage : l'atelier produit, le MES suit la production, l'ERP organise l'activité, les données expliquent, puis la direction décide. J'ai travaillé à chacun de ces niveaux. Cliquez sur un étage pour voir tous les stages, projets et outils qui s'y rattachent.</p>
+            <div class="factory-layout">
+                <svg id="plant" viewBox="0 0 600 760" role="img" aria-label="Usine en cinq étages"></svg>
+                <div id="floors"></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 data-i18n="aboutTitle">À propos de moi</h2>
+            <p data-i18n="aboutText"></p>
+            <p data-i18n="aboutText2"></p>
+            <p class="about-goal" data-i18n="aboutGoal"></p>
+        </section>
+
+        <section id="skills">
+            <h2 data-i18n="skillsTitle">Compétences</h2>
+            <div id="skills-content"></div>
+        </section>
+
+        <!-- PROJETS -->
+        <section id="projects">
+               <h2 data-i18n="projectsTitle">Explorer les projets</h2>
+               <div id="project-filters"></div>
+            <div id="featured-projects-content"></div>
+            <div id="projects-content"></div>
+        </section>
+
+        <!-- NOUVEAU : LE DÉFI CAMION -->
+        <section id="challenge">
+            <h2 data-i18n="challengeTitle">Défi : chargez le camion</h2>
+            <p data-i18n="challengeIntro"></p>
+            <svg id="truck" viewBox="0 0 1000 270" role="img" aria-label="Camion en cours de chargement"></svg>
+            <div id="gauges"></div>
+            <div id="goods"></div>
+            <p id="verdict" aria-live="polite"></p>
+            <div class="challenge-actions">
+                <button id="solve" class="project-details-button" type="button" data-i18n="solve">Montrer le chargement optimal</button>
+                <button id="empty" class="challenge-secondary" type="button" data-i18n="empty">Vider le camion</button>
+                <button id="open-mmkp" class="challenge-secondary" type="button" data-i18n="openMmkp">Voir le vrai projet</button>
+            </div>
+        </section>
+
+        <section id="experience" class="experience-section">
+                <div class="section-heading">
+                        <span class="section-eyebrow" data-i18n="experienceEyebrow">
+                                PARCOURS PROFESSIONNEL
+                            </span>
+                        <h2 data-i18n="experienceTitle">
+                                Expériences professionnelles
+                            </h2>
+                        <p data-i18n="experienceSubtitle">
+                                Des expériences mêlant développement technique, analyse et découverte du monde professionnel.
+                              </p>
+                    </div>
+
+                <div id="experiences-content" class="experiences-grid"></div>
+        </section>
+
+
+
+        <section id="education">
+    <h2 data-i18n="educationTitle">Formation académique</h2>
+    <div id="education-content"></div>
+        </section>
+        
+<section id="certifications" class="certifications-section">
+    <div class="section-heading">
+        <span class="section-eyebrow" data-i18n="certificationsEyebrow">
+            DÉVELOPPEMENT PROFESSIONNEL
+        </span>
+        <h2 data-i18n="certificationsTitle">Certifications</h2>
+        <p data-i18n="certificationsSubtitle">
+            Des certifications pour approfondir mes compétences en systèmes SAP.
+        </p>
+    </div>
+
+    <div id="certifications-content" class="certifications-grid"></div>
+</section>
+        
+<!-- ENGAGEMENTS ET ACTIVITÉS EXTRASCOLAIRES -->
+<section id="engagements" class="engagements-section">
+
+    <div class="section-heading">
+        <span class="section-eyebrow" data-i18n="engagementsEyebrow">
+            ENGAGEMENT ASSOCIATIF ET ÉVÉNEMENTIEL
+        </span>
+
+        <h2 data-i18n="engagementsTitle">
+            Engagements et activités extrascolaires
+        </h2>
+
+        <p data-i18n="engagementsSubtitle">
+            Des expériences associatives, culturelles et événementielles.
+        </p>
+    </div>
+
+    <div id="engagements-content" class="engagements-grid"></div>
+
 </section>
 
-<section class="skills" id="competences">
-  <div class="wrap">
-    <h2 data-en="Skills, floor by floor">Compétences, étage par étage</h2>
-    <div id="skillrows"></div>
-  </div>
+        
+        <section id="cv" class="cv-section">
+
+    <div class="section-header">
+        <h2 data-i18n="cvTitle">Mon CV</h2>
+        <p data-i18n="cvIntro">Découvrez mon parcours académique et professionnel.</p>
+    </div>
+
+    <div class="cv-container">
+
+        <div class="cv-toolbar">
+            <div class="cv-file-info">
+                <span>FR</span>
+                <div>
+                    <h3>Firdaous EL BALLOUTY</h3>
+                    <p>Curriculum Vitae - PDF</p>
+                </div>
+            </div>
+
+            <a href="assets/documents/CV_Firdaous_EL_BALLOUTY.pdf.pdf"
+               class="cv-download-button"
+               download>
+                <span data-i18n="downloadCV">Télécharger mon CV</span>
+            </a>
+        </div>
+
+        <iframe
+            src="assets/documents/CV_Firdaous_EL_BALLOUTY.pdf.pdf"
+            class="cv-viewer"
+            title="CV de Firdaous EL BALLOUTY">
+        </iframe>
+
+    </div>
+
 </section>
 
-<section class="wrap" id="formation">
-  <h2 data-en="Education">Formation</h2>
-  <div class="schools">
-    <article>
-      <h3 data-en="ENSA Tangier, National School of Applied Sciences">ENSA Tanger, École Nationale des Sciences Appliquées</h3>
-      <p data-en="State engineering degree in industrial engineering and logistics, information systems and consulting track">Diplôme d'ingénieur d'État en génie industriel et logistique, option systèmes d'information et consulting</p>
-      <p class="when" data-en="2022 to 2027">2022 à 2027</p>
-    </article>
-    <article>
-      <h3 data-en="ENCG Tangier, National School of Business and Management">ENCG Tanger, École Nationale de Commerce et de Gestion</h3>
-      <p data-en="Grande École programme in international business, currently in year three of five">Programme Grande École en commerce international, niveau actuel Bac+3</p>
-      <p class="when" data-en="2023 to 2028">2023 à 2028</p>
-    </article>
-    <article>
-      <h3 data-en="Two SAP certifications in preparation">Deux certifications SAP en préparation</h3>
-      <p data-en="Project Manager, SAP Activate. Implementation Consultant, End-to-End Business Processes in SAP.">Project Manager, SAP Activate. Implementation Consultant, End-to-End Business Processes in SAP.</p>
-      <p class="when" data-en="In progress">En cours</p>
-    </article>
-  </div>
-  <h3 class="eng" data-en="Outside class">En dehors des cours</h3>
-  <ul id="engagements"></ul>
-</section>
-</main>
+        
+        
+        <section id="contact">
+            <h2 data-i18n="contactTitle">Me contacter</h2>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2 data-en="Do you have an internship in ERP, data or IS consulting?">Un stage en ERP, data ou conseil SI à proposer ?</h2>
-    <p class="mail"><a href="mailto:elballouty.firdaous@gmail.com">elballouty.firdaous@gmail.com</a>
-      <button class="btn light" id="copy" type="button" data-en="Copy address">Copier l'adresse</button></p>
-    <p class="social">
-      <a href="https://www.linkedin.com/in/firdaous-el-ballouty-a5a5a0362" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/Firdaous-EL-Ballouty" target="_blank" rel="noopener">GitHub</a>
-      <a href="assets/documents/CV_Firdaous_EL_BALLOUTY.pdf.pdf" target="_blank" rel="noopener" data-en="CV (PDF, French)">CV (PDF)</a>
-    </p>
-    <p class="copy">© 2026 Firdaous El Ballouty</p>
-  </div>
-</footer>
+            <p data-i18n="contactText">
+                N'hésitez pas à me contacter pour échanger sur des opportunités académiques et professionnelles.
+            </p>
 
-<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
-<script src="script.js"></script>
+            <a href="mailto:elballouty.firdaous@gmail.com">
+                elballouty.firdaous@gmail.com
+            </a>
+
+            <p>
+                <a href="https://www.linkedin.com/in/firdaous-el-ballouty-a5a5a0362/"
+                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                |
+                <a href="https://github.com/Firdaous-EL-Ballouty"
+                   target="_blank" rel="noopener noreferrer">GitHub</a>
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p data-i18n="footer">
+            © 2026 Firdaous EL BALLOUTY. Tous droits réservés.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
